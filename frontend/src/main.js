@@ -221,22 +221,18 @@ async function readOnPhone(images) { // fallback when offline or the AI is unava
 // Several photos of one pack (front, back, sides) are read together, so the ingredients and the batch number can be on different sides.
 const MAX_SHOTS = 4;
 let shots = [], photoBusy = false, photoReading = false;
-const photoSubmit = Object.assign(document.createElement('button'), {
-  type: 'submit', id: 'submitShots', className: 'submit', hidden: true, disabled: true
-});
-$('#addShots').after(photoSubmit);
-const submitPhotoText = { mr: 'फोटो तपासा', hi: 'फ़ोटो जाँचें', en: 'Submit photos for checking' };
 function renderShots() {
   $('#shots').hidden = !shots.length;
   $('#shots').innerHTML = shots.map((s, i) => `<figure><img src="${s}" alt="${t('photoN')} ${i + 1}"><button type="button" data-drop="${i}" aria-label="${t('removePhoto')} ${i + 1}">×</button></figure>`).join('');
   $('#addShots').hidden = shots.length >= MAX_SHOTS;
   $('#picLabel').dataset.t = shots.length ? 'addPhoto' : 'takePhoto';
   $('#picLabel').textContent = t($('#picLabel').dataset.t);
-  $('#photo [data-pick="pic"]').className = shots.length ? 'btn2 gal photo-btn' : 'submit photo-btn';
-  photoSubmit.hidden = !shots.length;
-  photoSubmit.disabled = photoBusy || !shots.length;
-  photoSubmit.textContent = photoReading ? t('reading') : (submitPhotoText[lang] || submitPhotoText.en);
-  photoSubmit.style.opacity = photoBusy ? '0.65' : '';
+  $('#cameraBtn').className = shots.length ? 'btn2 gal photo-btn' : 'submit photo-btn'; // once a photo is in, "Check" is the main button
+  const go = $('#submitShots');
+  go.hidden = !shots.length;
+  go.disabled = photoBusy;
+  go.dataset.t = photoReading ? 'reading' : 'scanPhotos';
+  go.textContent = t(go.dataset.t);
   $('#photo').setAttribute('aria-busy', String(photoBusy));
   document.querySelectorAll('#photo [data-pick], #shots [data-drop]').forEach(b => { b.disabled = photoBusy; });
 }
