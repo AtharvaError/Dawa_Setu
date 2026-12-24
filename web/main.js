@@ -1,6 +1,7 @@
 import { makeMatcher, parseIngredients, judgeClaim } from '../shared/matcher.js';
 import { mountBhai } from './bhai.js';
 import { RAW, FDA, NEON, T, ddmmyyyy } from '../shared/strings.js';
+import { smsVerdict } from '../shared/sms.js';
 import banned from '../data/build/banned_fdc.json';
 import h2 from '../data/build/schedule_h2.json';
 import nlem from '../data/build/nlem.json';
@@ -105,7 +106,9 @@ function renderCombo(ingredients, form, brand) {
   // "Not sure" (usually a brand name like Dolo 650): the composition is printed on the back of the strip, so offer the camera.
   // A photo taken here joins any earlier one of the same pack and both are read together.
   const back = r.level === 'unsure' ? `<div class="chips"><button type="button" data-backphoto>${t('backPhoto')}</button></div>` : '';
-  const save = r.input.length && r.level !== 'unsure' ? `<div class="chips"><button type="button" data-save>${t('save')}</button></div>` : '';
+  // The phone's own SMS app, pre-filled with the same short verdict the SMS line sends: no account, works on any plan.
+  const save = r.input.length && r.level !== 'unsure' ? `<div class="chips"><button type="button" data-save>${t('save')}</button>
+      <a class="sms" href="sms:?&body=${encodeURIComponent(smsVerdict(m, lang, { names: r.input, form }))}">${t('smsSend')}</a></div>` : '';
   const shown = r.level === 'banned' ? r.hits.filter(h => h.level === 'banned') : r.hits; // an exact ban hides the near-misses
   const hits = shown.slice(0, 5).map(h => `<div class="hit">
       <b>${esc(h.row.text)}</b>
