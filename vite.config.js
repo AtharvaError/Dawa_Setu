@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { loadEnv } from 'vite';
 import { transformHtml, llms, dataDates } from './scripts/seo.mjs';
@@ -31,7 +32,10 @@ const seo = {
   generateBundle() { this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llms() }); },
 };
 
+// `vite preview` sends the same security headers as Vercel, so the policy is tested before it ships.
+const headers = Object.fromEntries(JSON.parse(fs.readFileSync('vercel.json', 'utf8')).headers[0].headers.map(h => [h.key, h.value]));
+
 export default ({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
-  return { root: 'web', build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: { main: 'web/index.html', impact: 'web/impact.html' } } }, plugins: [api, seo], define: { __DATA_DATES__: JSON.stringify(dataDates()) } };
+  return { root: 'web', build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: { main: 'web/index.html', impact: 'web/impact.html' } } }, server: { headers }, preview: { headers }, plugins: [api, seo], define: { __DATA_DATES__: JSON.stringify(dataDates()) } };
 };
