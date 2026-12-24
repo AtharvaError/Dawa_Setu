@@ -2,7 +2,9 @@
 // Used by api/whatsapp-meta.js. WhatsApp is paused until Meta unlocks the business portfolio (error 131031).
 import { makeMatcher, parseIngredients } from './matcher.js';
 import { RAW, FDA, T, ddmmyyyy } from './strings.js';
-import { readLabel } from '../api/read-label.js';
+import { readLabel, readText } from '../api/read-label.js';
+import { routeCheck, aiNamesOk } from '../web/bhai.js';
+import { smsLang, smsVerdict } from './sms.js';
 import banned from '../data/build/banned_fdc.json' with { type: 'json' };
 import h2 from '../data/build/schedule_h2.json' with { type: 'json' };
 import nlem from '../data/build/nlem.json' with { type: 'json' };
@@ -14,6 +16,24 @@ const getMatcher = async () => matcher ??= makeMatcher({
   banned, h2, nlem, janAushadhi, synonyms,
   alerts: (await import('../data/build/alerts.json', { with: { type: 'json' } })).default,
 });
+
+// One SMS in, one short SMS out. Typed names are read the same way as in the Bhai chat: known names straight to the
+// matcher, misspelt or Devanagari ones through the AI name reader (never with a phone number in them), and a name nobody
+// can confirm (a brand like Crocin) ends at "not sure", never at "safe".
+const GREETING = /^\s*(hi|hii|hello|help|start|namaste|marathi|hindi|english|नमस्कार|नमस्ते|मराठी|हिंदी|हिन्दी|\?)\s*$/i;
+export async function smsReply(text) {
+  const m = await getMatcher(), lang = smsLang(text), found = m.readLabelText(text);
+  if (found.batch) return smsVerdict(m, lang, { batch: found.batch, maker: found.manufacturer || '' });
+  if (GREETING.test(text) || !/\p{L}/u.test(text)) return smsVerdict(m, lang);
+  const route = routeCheck(m, text, true);
+  if (route.action === 'confirm') return smsVerdict(m, lang, { names: route.names, form: route.form || '' });
+  if (route.action === 'ai') {
+    const r = await readText(text).catch(() => null);
+    if (r?.names?.length && aiNamesOk(m, r.names, route.parts)) return smsVerdict(m, lang, { names: r.names, form: route.form || '' });
+    if (r?.names?.length || r?.brand) return smsVerdict(m, lang, { names: [...(r.names || []), r.brand].filter(Boolean) });
+  }
+  return smsVerdict(m, lang, { names: route.parts || [text] }); // unknown words: "not sure", with how to send the composition
+}
 
 // ponytail: no per-user memory, so the language comes from the message itself (default Marathi); add a KV store if users ask.
 export function pickLang(text) {
