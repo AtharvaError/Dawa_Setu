@@ -16,7 +16,7 @@ export function smsVerdict(m, lang, { names = [], form = '', batch = '', maker =
   const out = ['Dawa Setu'];
   if (batch) {
     const r = m.checkBatch(batch, maker);
-    const a = [...r.hits].sort((x, y) => (y.makerMatch === true) - (x.makerMatch === true) || (y.alert.type === 'spurious') - (x.alert.type === 'spurious'))[0]?.alert;
+    const a = r.hits[0]?.alert; // strongest first
     out.push(`${t(r.level === 'alert' ? a.type : r.level)}: ${batch}`);
     out.push(a ? `${a.product} · CDSCO ${a.month}\n${t('next1')} FDA ${FDA.num}` : t('smsBatchNone'));
   } else if (names.length) {

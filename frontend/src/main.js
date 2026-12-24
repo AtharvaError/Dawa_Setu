@@ -152,11 +152,11 @@ function renderCombo(ingredients, form, brand) {
     ${['banned', 'close', 'stayed'].includes(r.level) ? altCard(r.input) : ''}`;
 }
 
-function renderBatch(batch, maker) {
-  const r = m.checkBatch(batch, maker);
+function renderBatch(batch, maker, ingredients = []) {
+  const r = m.checkBatch(batch, maker, ingredients);
   count('batch', r.level);
-  // Show the strongest alert first; the heading names it (fake / failed test) only when the maker matches.
-  const hits = [...r.hits].sort((a, b) => (b.makerMatch === true) - (a.makerMatch === true) || (b.alert.type === 'spurious') - (a.alert.type === 'spurious'));
+  // Strongest alert first (checkBatch sorts); the heading names it (fake / failed test) only when the maker matches.
+  const hits = r.hits;
   const kind = r.level === 'alert' ? hits[0].alert.type : r.level;
   return `<div class="result ${r.level === 'alert' ? 'banned' : r.level}">${speakBtn(kind)}<h3>${t(kind)}</h3><p>${t('say_' + kind)}</p>${asOf()}
     ${hits.slice(0, 5).map(({ alert: a }) => `<div class="hit"><b>${esc(a.product)}</b>
@@ -299,7 +299,8 @@ async function readShots() {
   const many = shots.length > 1 ? ' ' + fmt(t('photosRead'), { n: shots.length }) : '';
   last = () => show(`<p class="note">${t(note)}${many}</p>` + (cut ? `<p class="note">${t('cutPhoto')}</p>` : '') +
     (names.length ? renderCombo(judged, label.form || '', label.brand || '') : `<p class="note">${t('empty')}</p>`) +
-    (label.batch ? renderBatch(label.batch, label.manufacturer || '') : ''));
+    // A cut-off ingredient list can't rule an alert's medicine out, so it is compared only when the read is complete.
+    (label.batch ? renderBatch(label.batch, label.manufacturer || '', cut ? [] : names) : ''));
   last();
 }
 

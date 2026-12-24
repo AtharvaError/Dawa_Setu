@@ -215,7 +215,7 @@
     .result { border-radius: 16px; padding: 16px; margin: 0 0 14px; border: 2px solid; background: #fff; animation: rise .35s ease-out; }
     .result h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; display: flex; align-items: center; gap: 10px; }
     .result.banned > h3::before, .result.restricted > h3::before, .result.stayed > h3::before, .result.close > h3::before, .result.possible > h3::before,
-    .result.unsure > h3::before, .result.clear > h3::before, .result.none > h3::before, .result.other_maker > h3::before {
+    .result.unsure > h3::before, .result.clear > h3::before, .result.none > h3::before, .result.other_maker > h3::before, .result.other_product > h3::before {
       content: ""; flex: none; width: 34px; height: 34px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'12'%20fill%3D'%231e6b34'%2F%3E%3Cpath%20d%3D'M7%2012.5l3.2%203.2L17%209'%20stroke%3D'%23fff'%20stroke-width%3D'2.6'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; animation: stamp .45s cubic-bezier(.2,1.4,.4,1); }
     .result.banned > h3::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'12'%20fill%3D'%23b3261e'%2F%3E%3Cpath%20d%3D'M8%208l8%208M16%208l-8%208'%20stroke%3D'%23fff'%20stroke-width%3D'2.6'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"); }
     .result.restricted > h3::before, .result.stayed > h3::before, .result.close > h3::before, .result.possible > h3::before, .result.unsure > h3::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'12'%20fill%3D'%238a5300'%2F%3E%3Cpath%20d%3D'M12%206.5v7M12%2017.5v.01'%20stroke%3D'%23fff'%20stroke-width%3D'2.6'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"); }
@@ -225,7 +225,7 @@
     .banned { border-color: var(--red); background: var(--red-bg); } .banned h3 { color: var(--red); }
     .restricted, .stayed, .close, .possible, .unsure { border-color: var(--amber); background: var(--amber-bg); }
     .restricted h3, .stayed h3, .close h3, .possible h3, .unsure h3 { color: var(--amber); }
-    .clear, .none, .other_maker { border-color: var(--green); background: var(--green-bg); } .clear h3, .none h3, .other_maker h3 { color: var(--green); }
+    .clear, .none, .other_maker, .other_product { border-color: var(--green); background: var(--green-bg); } .clear h3, .none h3, .other_maker h3, .other_product h3 { color: var(--green); }
     .info { border-color: #8197c9; background: var(--seal-bg); }
     /* Each government order reads as a document: white sheet, seal-blue rule at the top */
     .hit { background: #fff; border: 1px solid rgba(22,35,63,.12); border-top: 3px solid var(--seal); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 15.5px;

@@ -163,8 +163,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
       pending = null; nav.replaceChildren(); button(w[4], reset);
       try { await loadAlerts(code); } catch { if (id === turn) answer(w[16]); return; }
       if (id !== turn) return;
-      const r = matcher().checkBatch(code, text);
-      const hits = [...r.hits].sort((a,b) => Number(b.makerMatch === true) - Number(a.makerMatch === true));
+      const r = matcher().checkBatch(code, text), hits = r.hits; // strongest first
       const key = r.level === 'alert' ? hits[0].alert.type : r.level;
       return answer([translate(key), translate('say_' + key), ...hits.slice(0, 3).map(({alert:a}) =>
         [a.product, a.batch, a.maker, 'CDSCO', a.month, a.lab].join(' · '))].join('\n'));

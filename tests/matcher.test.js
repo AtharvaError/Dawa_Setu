@@ -134,3 +134,9 @@ test('the Jan Aushadhi list spelling "Nimesulid" is the same medicine, so it is 
   assert.equal(m.checkCombo(['nimesulid']).level, m.checkCombo(['nimesulide']).level);
   assert.notEqual(m.checkCombo(['nimesulid']).level, 'clear');
 });
+test('a batch alert for another medicine of the same company is not read as an alert on this pack', () => {
+  assert.equal(m.checkBatch('TJPE802', 'Unicure India', ['Nimesulide', 'Paracetamol']).level, 'other_product');
+  assert.equal(m.checkBatch('TJPE802', 'Unicure India', ['Pantoprazole']).level, 'alert');
+  assert.equal(m.checkBatch('TJPE802', 'Unicure India').level, 'alert'); // ingredients unknown: unchanged
+  assert.equal(m.checkBatch('TJPE802', '', ['Nimesulide']).level, 'other_product');
+});

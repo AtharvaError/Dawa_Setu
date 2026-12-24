@@ -93,18 +93,24 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
   }
   const makerWords = s => new Set(String(s).toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(w => w.length >= 3 && !MAKER_NOISE.has(w)));
 
-  // -> { level: 'alert'|'possible'|'other_maker'|'none', hits:[{alert, makerMatch}] }
-  function checkBatch(batch, maker = '') {
+  // -> { level: 'alert'|'possible'|'other_maker'|'other_product'|'none', hits:[{alert, makerMatch, productMatch}] }, strongest first.
+  // ingredients: the pack's, when known (a photo). One company can reuse a batch code across its medicines, so an alert for
+  // Pantoprazole is not about a Nimesulide pack. Unknown on either side (no ingredients, a product name we can't read) = null.
+  function checkBatch(batch, maker = '', ingredients = []) {
     const found = byBatch.get(bkey(batch)) ?? [];
-    const mine = makerWords(maker);
+    const mine = makerWords(maker), pack = set(ingredients);
     const hits = found.map(a => {
       const theirs = makerWords(a.maker);
       const unknown = !mine.size || !theirs.size || /under investigation/i.test(a.maker);
-      return { alert: a, makerMatch: unknown ? null : [...mine].some(w => theirs.has(w)) };
-    });
-    const level = !hits.length ? 'none'
-      : hits.some(h => h.makerMatch === true) ? 'alert'
-      : hits.some(h => h.makerMatch === null) ? 'possible' : 'other_maker';
+      const inAlert = pack.size ? set(readLabelText(a.product).ingredients) : new Set();
+      return { alert: a, makerMatch: unknown ? null : [...mine].some(w => theirs.has(w)),
+        productMatch: inAlert.size ? [...pack].some(i => inAlert.has(i)) : null };
+    }).sort((x, y) => (x.productMatch === false) - (y.productMatch === false) || (y.makerMatch === true) - (x.makerMatch === true)
+      || (y.alert.type === 'spurious') - (x.alert.type === 'spurious'));
+    const ours = hits.filter(h => h.productMatch !== false);
+    const level = !hits.length ? 'none' : !ours.length ? 'other_product'
+      : ours.some(h => h.makerMatch === true) ? 'alert'
+      : ours.some(h => h.makerMatch === null) ? 'possible' : 'other_maker';
     return { level, hits };
   }
 
