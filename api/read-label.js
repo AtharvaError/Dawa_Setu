@@ -8,6 +8,8 @@
 const providers = () => [
   { url: 'https://api.openai.com/v1/chat/completions', key: process.env.OPENAI_API_KEY, model: process.env.OPENAI_MODEL || 'gpt-5-mini' },
   { url: 'https://api.experientiallabs.ai/v1/chat/completions', key: process.env.EXPLABS_API_KEY, model: process.env.EXPLABS_MODEL || 'gpt-6-luna' },
+  // Neon AI Gateway (OpenAI-compatible, one Neon credential). Last: it answers only once the Neon account has AI credits.
+  { url: process.env.NEON_AI_GATEWAY_BASE_URL + '/v1/chat/completions', key: process.env.NEON_AI_GATEWAY_TOKEN, model: process.env.NEON_AI_MODEL || 'llama-4-maverick' },
 ].filter(p => p.key);
 const MAX_CHARS = 1_500_000; // per photo; the browser shrinks photos to ~1200 px, well under this
 const MAX_PHOTOS = 4; // front, back and sides of one pack; 4 x ~400 KB stays under Vercel's 4.5 MB body limit

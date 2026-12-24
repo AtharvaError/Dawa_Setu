@@ -153,6 +153,10 @@
       background: radial-gradient(ellipse at 50% 60%, #f4f6fb 0%, var(--seal-bg) 100%);
       box-shadow: inset 0 2px 6px rgba(22,35,63,.22), 0 0 0 2px var(--seal); }
 
+    .live { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 12px; border-radius: 99px;
+      background: var(--seal-bg); color: var(--seal); font-size: 15px; }
+    .live b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #1e9e5a;
+      vertical-align: 1px; animation: pulse 1.6s infinite; }
     /* Tool panel + result */
     .tool { display: grid; gap: 18px; padding: 18px 0 44px; }
     .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin: 0; box-shadow: 0 16px 40px -30px rgba(22,35,63,.5); }
@@ -364,6 +368,7 @@
           <div>
             <h2 data-t="checkTitle"></h2>
             <p data-t="checkLead"></p>
+            <p class="live" id="live" hidden><b data-t="liveTag"></b> <span id="liveText"></span></p>
           </div>
           <div class="strip" role="tablist" aria-label="Ways to check">
             <div class="cell"><button class="pocket" role="tab" data-panel="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="pkPhoto"></span></button></div>

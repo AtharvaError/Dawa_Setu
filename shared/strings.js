@@ -1,5 +1,11 @@
 // UI text in Marathi, Hindi and English, shared by the web app and the WhatsApp bot.
-export const RAW = 'https://github.com/AtharvaError/Dawa_Setu/blob/main/data/raw/';
+// The official PDFs every verdict cites, in a public Neon Object Storage bucket (no login needed to read them).
+export const RAW = 'https://br-green-breeze-bl52xjv0.storage.c-17.us-east-1.aws.neon.tech/notices/';
+// Public Neon endpoints (not secrets): the data API Function and the Realtime socket. See neon.ts and neon/data.ts.
+export const NEON = {
+  api: 'https://br-green-breeze-bl52xjv0-data.compute.c-17.us-east-1.aws.neon.tech',
+  realtime: 'wss://ep-wild-unit-bl8s0jjq.rt.c-17.us-east-1.aws.neon.tech/',
+};
 export const FDA = { tel: 'tel:1800222365', num: '1800-222-365', web: 'https://complaints.mahafda.in/' };
 
 export const T = {
@@ -27,6 +33,7 @@ export const T = {
     footCode: 'मुक्त स्रोत कोड (GitHub)',
     ctaCheck: 'आत्ता तपासा', ctaHow: 'हे कसे चालते', stat1: 'बंदी असलेली मिश्रणे', stat2: 'बनावट व कमी दर्जाच्या बॅचचे इशारे', stat3: 'इंटरनेटशिवायही चालते',
     demoBan: 'बंदी असलेले औषध', demoRead: 'पाकीट वाचत आहे',
+    liveLine: 'आज {n} तपासण्या · {b} मध्ये बंदी किंवा नकली औषध सापडले', liveTag: 'थेट',
     checkTitle: 'औषध तपासा', checkLead: 'एक मार्ग निवडा. उत्तर काही सेकंदांत, आदेश क्रमांकासह.',
     probTitle: 'चुकीचे औषध घरापर्यंत पोहोचते', probLead: 'गावात दुकानदार देईल ते औषध घेतले जाते. बंदी आलेली मिश्रणे, बनावट बॅच आणि खोटे मेसेज तपासायला कोणतेच सोपे साधन नाही.',
     probWho: 'कमी व मध्यम उत्पन्नाच्या देशांतील दर 10 पैकी 1 औषध कमी दर्जाचे किंवा बनावट असते.', probWhoSrc: 'जागतिक आरोग्य संघटना (WHO), 2017',
@@ -106,6 +113,7 @@ export const T = {
     footCode: 'ओपन सोर्स कोड (GitHub)',
     ctaCheck: 'अभी जांचें', ctaHow: 'यह कैसे काम करता है', stat1: 'प्रतिबंधित मिश्रण', stat2: 'नकली व घटिया बैच की चेतावनियां', stat3: 'बिना इंटरनेट भी चलता है',
     demoBan: 'प्रतिबंधित दवा', demoRead: 'पैकेट पढ़ रहा है',
+    liveLine: 'आज {n} जाँचें · {b} में प्रतिबंधित या नकली दवा मिली', liveTag: 'लाइव',
     checkTitle: 'दवा जांचें', checkLead: 'एक तरीका चुनें। जवाब कुछ सेकंड में, आदेश संख्या के साथ।',
     probTitle: 'गलत दवा घर तक पहुंच जाती है', probLead: 'गांव में दुकानदार जो दे, वही दवा ली जाती है। प्रतिबंधित मिश्रण, नकली बैच और झूठे मैसेज जांचने का कोई आसान तरीका नहीं है।',
     probWho: 'कम और मध्यम आय वाले देशों में हर 10 में से 1 दवा घटिया या नकली होती है।', probWhoSrc: 'विश्व स्वास्थ्य संगठन (WHO), 2017',
@@ -185,6 +193,7 @@ export const T = {
     footCode: 'Open-source code (GitHub)',
     ctaCheck: 'Check a medicine', ctaHow: 'How it works', stat1: 'banned combinations', stat2: 'fake and failed-quality batch alerts', stat3: 'Works without internet',
     demoBan: 'Banned medicine', demoRead: 'Reading the pack',
+    liveLine: '{n} checks today · {b} found a banned or fake medicine', liveTag: 'Live',
     checkTitle: 'Check a medicine', checkLead: 'Pick one way. The answer takes seconds and comes with the order number.',
     probTitle: 'Unsafe medicine reaches the home', probLead: 'In a village, you take what the shop hands you. Banned combinations, fake batches and false forwards are hard for anyone to check.',
     probWho: 'In low- and middle-income countries, 1 in 10 medical products is substandard or falsified.', probWhoSrc: 'World Health Organization, 2017',

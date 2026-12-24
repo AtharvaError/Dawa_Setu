@@ -1,6 +1,6 @@
 import { makeMatcher, parseIngredients } from '../shared/matcher.js';
 import { mountBhai } from './bhai.js';
-import { RAW, FDA, T, ddmmyyyy } from '../shared/strings.js';
+import { RAW, FDA, NEON, T, ddmmyyyy } from '../shared/strings.js';
 import banned from '../data/build/banned_fdc.json';
 import h2 from '../data/build/schedule_h2.json';
 import nlem from '../data/build/nlem.json';
@@ -14,9 +14,28 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const $ = s => document.querySelector(s);
 
 let m = makeMatcher({ banned, alerts: [], h2, nlem, janAushadhi, synonyms });
-let withAlerts = null; // the 2.8 MB alert list loads only on the first batch check
-const loadAlerts = () => withAlerts ??= import('../data/build/alerts.json').then(({ default: alerts }) =>
+let withAlerts = null; // the 2.8 MB alert list loads only when it is needed
+const loadAll = () => withAlerts ??= import('../data/build/alerts.json').then(({ default: alerts }) =>
   (m = makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })));
+// Online, Neon Postgres returns just this batch's alerts (a few KB on 3G); offline or on any error, the bundled full list.
+async function loadAlerts(batch) {
+  if (withAlerts || !batch || !navigator.onLine) return loadAll();
+  const r = await fetch(`${NEON.api}/batch?no=${encodeURIComponent(batch)}`, { signal: AbortSignal.timeout(6000) })
+    .then(r => r.json()).catch(() => null);
+  if (!r?.ok) return loadAll();
+  m = makeMatcher({ banned, alerts: r.alerts, h2, nlem, janAushadhi, synonyms });
+}
+
+// Anonymous count of each verdict shown (tool, verdict, official names only), once per page load. Never blocks the answer.
+const counted = new Set();
+let liveRows = []; // today's checks by verdict, from Neon Realtime (see the end of this file)
+function count(kind, level, names = []) {
+  const key = [kind, level, ...names].join('|');
+  if (!navigator.onLine || counted.has(key)) return;
+  counted.add(key);
+  fetch(`${NEON.api}/check`, { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ kind, level, names: names.slice(0, 8) }), keepalive: true }).catch(() => {});
+}
 
 let last = null; // re-render the last result when the language changes
 function setLang(l) {
@@ -25,6 +44,7 @@ function setLang(l) {
   document.querySelectorAll('[data-alt]').forEach(el => { el.alt = t(el.dataset.alt); });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   if (typeof renderMeds === 'function') renderMeds();
+  if (liveRows.length) renderLive();
   if (last) last();
 }
 
@@ -64,6 +84,7 @@ let current = null; // the medicine on screen, for "save"
 function renderCombo(ingredients, form, brand) {
   const r = m.checkCombo(ingredients, form);
   current = { ingredients: r.input, form, brand };
+  count('combo', r.level, r.level === 'unsure' ? [] : r.input);
   // Missing word: a ban that names one form only ("injection") decides the answer, so ask for that one detail.
   const forms = form ? [] : [...new Set(r.hits.filter(h => h.match === 'other_form').map(h => h.row.form))];
   const ask = forms.length ? `<div class="result info">${speakBtn('askForm')}<h3>❓ ${t('askForm')}</h3><p>${t('say_askForm')}</p>
@@ -95,6 +116,7 @@ function renderCombo(ingredients, form, brand) {
 
 function renderBatch(batch, maker) {
   const r = m.checkBatch(batch, maker);
+  count('batch', r.level);
   // Show the strongest alert first; the heading names it (fake / failed test) only when the maker matches.
   const hits = [...r.hits].sort((a, b) => (b.makerMatch === true) - (a.makerMatch === true) || (b.alert.type === 'spurious') - (a.alert.type === 'spurious'));
   const kind = r.level === 'alert' ? hits[0].alert.type : r.level;
@@ -203,7 +225,7 @@ async function readShots() {
   $('#brand').value = label.brand || '';
   $('#bno').value = label.batch || '';
   $('#maker').value = label.manufacturer || '';
-  if (label.batch) await loadAlerts();
+  if (label.batch) await loadAlerts(label.batch);
   const many = shots.length > 1 ? ' ' + fmt(t('photosRead'), { n: shots.length }) : '';
   last = () => show(`<p class="note">${t(note)}${many}</p>` +
     (names.length ? renderCombo(names, label.form || '', label.brand || '') : `<p class="note">${t('empty')}</p>`) +
@@ -215,7 +237,7 @@ $('#batch').addEventListener('submit', async e => {
   e.preventDefault();
   const batch = $('#bno').value.trim(), maker = $('#maker').value.trim();
   show(`<p>${t('loading')}</p>`);
-  await loadAlerts();
+  await loadAlerts(batch);
   last = () => show(renderBatch(batch, maker));
   last();
 });
@@ -297,6 +319,7 @@ function renderClaim({ names = [], claim, summary }) {
     else if (a.alone) [cls, head, body, list] = ['banned', t('claimTrue'), t('say_claimTrue'), [a.alone]];
     else if (a.combos.length) [cls, head, body, list] = ['close', t('claimMisleading'), fmt(t('say_claimMisleading'), { n, c: a.combos.length }), a.combos.slice(0, 3)];
     else [cls, head, body] = ['clear', t('claimNoBan'), fmt(t('say_claimNoBan'), { n })];
+    count('msg', cls, a.known ? [n] : []);
     const share = `${head}: ${n}\n${body}\n${list.map(r => `• ${r.text} (${r.notice}, ${ddmmyyyy(r.date)})`).join('\n')}\n${t('fixSource')}`;
     return `<div class="result ${cls}">${sayBtn(head + '. ' + body)}<h3>${esc(head)}: ${esc(n)}</h3><p>${esc(body)}</p>
       ${list.length ? `<b>${cls === 'close' ? t('combosEg') : ''}</b>` : ''}
@@ -337,4 +360,18 @@ setLang(lang);
 document.documentElement.classList.add('js');
 const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: .25 });
 document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
-mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy });
+mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy, count });
+
+// Live line: today's checks across all users, pushed by Neon Realtime (no polling). Online only; the SDK loads on demand.
+// ponytail: the sealed query is for the day the page opened; it rolls over on the next page load.
+function renderLive() {
+  const n = liveRows.reduce((s, r) => s + r.n, 0), b = liveRows.filter(r => ['banned', 'alert'].includes(r.level)).reduce((s, r) => s + r.n, 0);
+  $('#live').hidden = !n;
+  $('#liveText').textContent = fmt(t('liveLine'), { n, b });
+}
+if (navigator.onLine) import('@neon/realtime/client').then(({ createRealtimeClient }) => {
+  const seal = () => fetch(`${NEON.api}/live`, { method: 'POST' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const sub = createRealtimeClient({ url: NEON.realtime }).subscribe({ sealer: { seal } });
+  sub.onChange(s => { liveRows = s.data ?? []; renderLive(); });
+  sub.autoRenew();
+}).catch(() => {});

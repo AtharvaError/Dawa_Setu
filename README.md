@@ -109,7 +109,13 @@ Sample data: none needed. The demo inputs are below.
 ## Tech
 - **Front end:** plain HTML + JavaScript, built with Vite; tesseract.js for offline OCR; Web Speech API; a hand-written service worker.
 - **Back end:** Vercel serverless functions (`api/`): `read-label.js` (AI proxy; the key stays on the server; 10 requests/min per IP) and `whatsapp-meta.js` (paused).
-- **AI:** OpenAI chat-completions API with vision; Experiential Labs gateway as fallback. The model reads only; it never decides.
+- **AI:** OpenAI chat-completions API with vision; Experiential Labs gateway, then the Neon AI Gateway (`llama-4-maverick`) as fallbacks. The model reads only; it never decides.
+- **Neon** (config in [`neon.ts`](neon.ts), project in aws-us-east-1):
+  - **Postgres:** all six official datasets as tables ([`neon/schema.sql`](neon/schema.sql)): 705 banned combinations, 7,521 CDSCO alerts, 299 H2 brands, 427 NLEM medicines, 2,453 Jan Aushadhi products. Plus an anonymous `checks` table (tool, verdict, official ingredient names; nothing else). Loaded by `scripts/neon-seed.mjs`.
+  - **Functions:** [`neon/data.ts`](neon/data.ts), the data API next to the database: `/batch` (alert lookup with the same O→0, I→1, B→8 misread rules as the matcher), `/stats`, `/check`, `/live`. Online, a batch check asks it for a few KB instead of downloading the 2.8 MB alert list.
+  - **Object Storage:** the 21 government PDFs every verdict cites, in a public bucket, so "Read the order" opens without a GitHub login.
+  - **Realtime:** the "Live: N checks today" line on the checker updates over a sealed live SQL query, with no polling.
+  - Offline, the app still answers from the bundled JSON; Neon is never required to get a verdict.
 - **Matching:** `shared/matcher.js` is pure functions, shared by the web app and the bot.
 - **Data pipeline:** `scripts/build_*.py` turn the official PDFs/HTML in `data/raw/` into the JSON in `data/build/` (see [`data/SOURCES.md`](data/SOURCES.md)).
 - **Tests:** `node --test tests/` covers the matcher rules, label parsing, the AI fallback and the bot.
@@ -123,6 +129,8 @@ npm run dev          # http://localhost:5173
 To use the AI photo reader locally, create `.env.local` with `OPENAI_API_KEY=...` and/or `EXPLABS_API_KEY=...` (never commit it). Without a key, the app uses on-phone OCR.
 
 Deploying: import the repo on Vercel and add the same variables under Settings → Environment Variables.
+
+Neon: `npm i -g neon`, then `neon deploy --env .env.local` (provisions `neon.ts` and writes the Neon variables to `.env.local`), then `node --env-file=.env.local scripts/neon-seed.mjs` to load the tables and PDFs. For the AI Gateway fallback, also add `NEON_AI_GATEWAY_BASE_URL` and `NEON_AI_GATEWAY_TOKEN` on Vercel.
 
 ---
 
@@ -138,7 +146,8 @@ CDSCO banned-drug list and Section 26A gazettes (1983–2026), CDSCO monthly NSQ
 - Not built (yet): glare-removal from multiple frames, and automatic reading of new gazette PDFs into rules. New notices are added with the `scripts/` converters and reviewed by a person.
 
 ## Privacy
-- No accounts, no database, no tracking. Nothing the user types or photographs is stored.
+- No accounts, no tracking. Nothing the user types or photographs is stored.
+- The only thing written to the database is an anonymous count per check: which tool, the verdict, and the official ingredient names the matcher recognised. Never the typed text, a photo, a phone number or an IP. The data API rejects anything that isn't a short official-style name.
 - Photos go to the AI provider only to read the text. The app asks users to photograph only the medicine pack, never a prescription with a name on it.
 - No Aadhaar, bank details or OTPs are asked for or collected.
 

@@ -66,7 +66,7 @@ export async function readName(name, send = fetch) {
   } catch { return []; }
 }
 
-export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate }) {
+export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate, count = () => {} }) {
   const panel = document.createElement('section'); // a .panel: opened from its own pocket like the other tools
   panel.className = 'panel'; panel.hidden = true;
   panel.id = 'bhai';
@@ -140,6 +140,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
       return answer(w[20], forms.map(f => [f, () => { line(f, true); check(names, f); }]));
     }
     evidence = r.hits.map(h => h.row);
+    count('chat', r.level, r.input);
     const details = evidence.slice(0, 3).map(row => [row.text, row.form, row.condition, row.notice, formatDate(row.date)].filter(Boolean).join(' · '));
     answer([names.join(' + '), translate(r.level), translate('say_' + r.level), ...details].join('\n'));
   }
@@ -158,7 +159,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
       const code = pending.code;
       if (!/[\p{L}]/u.test(text) || text.length > 100) return answer(w[11]);
       pending = null; nav.replaceChildren(); button(w[4], reset);
-      try { await loadAlerts(); } catch { if (id === turn) answer(w[16]); return; }
+      try { await loadAlerts(code); } catch { if (id === turn) answer(w[16]); return; }
       if (id !== turn) return;
       const r = matcher().checkBatch(code, text);
       const hits = [...r.hits].sort((a,b) => Number(b.makerMatch === true) - Number(a.makerMatch === true));
