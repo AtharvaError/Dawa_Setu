@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /impact.html
+
+Sitemap: https://dawa-setu-two.vercel.app/sitemap.xml

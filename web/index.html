@@ -4,11 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c1530">
-  <meta name="description" content="Check if a medicine is banned, restricted or under a fake-batch alert, using Government of India lists. Marathi, Hindi, English. Works offline.">
+  <meta name="description" content="Check if a medicine is banned, restricted or under a fake-batch alert, using Government of India lists. Marathi, Hindi, English. Free, no login, works offline.">
+  <link rel="canonical" href="https://dawa-setu-two.vercel.app/">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <!-- Link previews (WhatsApp, Telegram, X): medicine news in Bharat travels by forward -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dawa Setu · दवा सेतू">
+  <meta property="og:url" content="https://dawa-setu-two.vercel.app/">
+  <meta property="og:title" content="दवा सेतू · Is this medicine banned or fake?">
+  <meta property="og:description" content="Photo, voice or batch number. Answers from Government of India lists, with the order number. Marathi, Hindi, English. Free, no login.">
+  <meta property="og:image" content="https://dawa-setu-two.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dawa Setu: check if a medicine is banned, using Government of India lists">
+  <meta property="og:locale" content="mr_IN"><meta property="og:locale:alternate" content="hi_IN"><meta property="og:locale:alternate" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" href="/img/strip.webp">
-  <title>Dawa Setu · दवा सेतू</title>
+  <title>दवा सेतू · Dawa Setu: is this medicine banned or fake? Check with Government of India lists</title>
   <style>
     /* Tokens: night indigo and seal blue for the brand, mint for "the app is working".
        Red / amber / green are for verdicts only. No web fonts: Android's own Noto keeps it light on 3G. */
@@ -243,6 +256,10 @@
     .sources div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
     .sources dt { font-weight: 800; font-size: 24px; color: var(--seal); font-variant-numeric: tabular-nums; }
     .sources dd { margin: 0; }
+    .faq { max-width: 70ch; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .faq summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+    .faq p { margin: 8px 0 0; color: var(--ink-2); }
     .never { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
     .never li { padding-left: 34px; position: relative; max-width: 60ch; }
     .never li::before { content: "✕"; position: absolute; left: 0; top: 0; width: 24px; height: 24px; display: grid; place-items: center;
@@ -483,6 +500,16 @@
           <ul class="never">
             <li data-t="never1"></li><li data-t="never2"></li><li data-t="never3"></li><li data-t="never4"></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="wrap">
+        <h2 data-t="faqTitle"></h2>
+        <p class="lead" data-t="faqLead"></p>
+        <div class="faq">
+          <!--FAQ-->
         </div>
       </div>
     </section>

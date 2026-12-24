@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { loadEnv } from 'vite';
+import { transformHtml, llms } from './scripts/seo.mjs';
 
 // Dev only: serve api/*.js (Vercel web handlers) from the Vite server, reading keys from .env.local (never committed).
 const api = {
@@ -22,7 +23,15 @@ const api = {
   },
 };
 
+// Marathi text, FAQ and structured data written into index.html at build, so the page reads before its script runs
+// (slow 3G, link previews, AI crawlers); llms.txt is generated from the same FAQ.
+const seo = {
+  name: 'seo',
+  transformIndexHtml: (html, ctx) => (ctx.filename.endsWith('index.html') ? transformHtml(html) : html),
+  generateBundle() { this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llms() }); },
+};
+
 export default ({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
-  return { root: 'web', build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: { main: 'web/index.html', impact: 'web/impact.html' } } }, plugins: [api] };
+  return { root: 'web', build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: { main: 'web/index.html', impact: 'web/impact.html' } } }, plugins: [api, seo] };
 };
