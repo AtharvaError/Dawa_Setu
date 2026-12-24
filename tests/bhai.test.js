@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readName } from '../frontend/src/bhai.js';
+import { readName, photoNames } from '../frontend/src/bhai.js';
 import { intent, YES } from '../shared/routing.js';
 
 test('Bhai routes mixed-language questions and prioritizes clinical boundaries', () => {
@@ -38,4 +38,14 @@ test('naming a medicine turns "is it safe?" into a ban check; dose questions sta
 test('a typed yes in Hinglish, Marathi or Hindi confirms the read; a question does not', () => {
   for (const y of ['haan', 'Haa', 'ho', 'होय', 'हाँ', 'हां', 'yes', 'ok', 'ji haan', 'बरोबर']) assert.ok(YES.test(y), y);
   for (const n of ['haan kya safe hai', 'nahi', 'नाही', 'paracetamol', 'how']) assert.ok(!YES.test(n), n);
+});
+
+test('Bhai photo checks require a legible, complete composition and valid names', () => {
+  const ingredients = [{ name: 'Nimesulide' }, { name: 'Paracetamol' }];
+  assert.deepEqual(photoNames({ ingredients, complete: true, legible: true }), ['Nimesulide', 'Paracetamol']);
+  assert.deepEqual(photoNames({ ingredients: ['Paracetamol'] }), ['Paracetamol']); // device OCR still requires user confirmation
+  for (const label of [null, { ingredients, complete: false }, { ingredients, legible: false },
+    { ingredients: ['Paracetamol', null] }, { ingredients: [' '] }, { ingredients: Array(13).fill('Paracetamol') }]) {
+    assert.deepEqual(photoNames(label), []);
+  }
 });
