@@ -62,10 +62,11 @@ export async function POST(request) {
   const { SMS_WEBHOOK_KEY: key, SMS_GATEWAY_USER: user, SMS_GATEWAY_PASS: pass } = process.env;
   if (!key || !user || !pass) return new Response('not configured', { status: 503 });
   const raw = await request.text();
-  if (raw.length > 20_000 || !validSmsSignature(raw, request.headers.get('x-timestamp'), request.headers.get('x-signature'), key)) return new Response('forbidden', { status: 403 });
+  if (raw.length > 20_000 || !validSmsSignature(raw, request.headers.get('x-timestamp'), request.headers.get('x-signature'), key)) { console.warn('sms: bad signature (check SMS_WEBHOOK_KEY)'); return new Response('forbidden', { status: 403 }); }
 
   const { event, payload = {} } = JSON.parse(raw);
   const messages = event === 'sms:received' ? [payload] : event === 'sms:batch:received' ? payload.messages || [] : [];
+  console.log('sms: received', messages.length, event); // counts only: never the number or the text
   // ponytail: no dedupe; if a reply takes too long the phone may retry and send a second copy. Add a seen-id store if it shows up.
   for (const msg of messages) {
     const from = msg.sender ?? msg.phoneNumber, text = String(msg.message || '').slice(0, 300);
@@ -76,6 +77,7 @@ export async function POST(request) {
       body: JSON.stringify({ textMessage: { text: await smsReply(text) }, phoneNumbers: [from] }),
     }).catch(() => null);
     if (!r?.ok) console.error('sms send failed', r?.status); // never log the number or the text
+    else console.log('sms: reply sent');
   }
   return new Response('ok'); // 200 for every signed delivery, otherwise the phone keeps retrying for two days
 }
