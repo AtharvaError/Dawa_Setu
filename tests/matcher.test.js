@@ -1,0 +1,94 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { makeMatcher, parseIngredients } from '../shared/matcher.js';
+
+const j = f => JSON.parse(fs.readFileSync(new URL('../data/build/' + f, import.meta.url), 'utf8'));
+const m = makeMatcher({ banned: j('banned_fdc.json'), alerts: j('alerts.json'), h2: j('schedule_h2.json'),
+  nlem: j('nlem.json'), janAushadhi: j('jan_aushadhi.json'), synonyms: j('synonyms.json') });
+const top = (x, form) => m.checkCombo(x, form).hits[0];
+const has = (x, notice, level) => m.checkCombo(x).hits.some(h => h.row.notice === notice && (!level || h.level === level));
+
+test('norm strips salts, strengths and pharmacopoeia tags', () => {
+  assert.equal(m.norm('Chlorpheniramine Maleate IP 2mg'), 'chlorpheniramine');
+  assert.equal(m.norm('Diclofenac Potassium'), 'diclofenac');
+  assert.equal(m.norm('Paracetamol (Acetaminophen)'), 'paracetamol');
+});
+test('norm keeps mineral salts whole and maps synonyms', () => {
+  assert.equal(m.norm('Sodium Citrate'), 'sodium citrate');
+  assert.equal(m.norm('Acetaminophen'), 'paracetamol');
+  assert.equal(m.norm('Albuterol'), 'salbutamol');
+});
+test('exact banned FDC cites its gazette notice', () => {
+  const h = top(['Aceclofenac', 'Paracetamol', 'Rabeprazole']);
+  assert.equal(h.level, 'banned');
+  assert.equal(h.row.notice, 'S.O. 4379(E)');
+  assert.equal(h.row.date, '2018-09-07');
+});
+test('order, case and salt names do not matter', () => {
+  assert.equal(top(['Rabeprazole Sodium', 'paracetamol', 'ACECLOFENAC']).row.notice, 'S.O. 4379(E)');
+});
+test('ban on A+B does not cover A+B+C: close, not banned', () => {
+  assert.ok(has(['Nimesulide', 'Diclofenac', 'Vitamin C'], 'S.O. 4380(E)', 'close'));
+  assert.ok(!has(['Nimesulide', 'Diclofenac', 'Vitamin C'], 'S.O. 4380(E)', 'banned'));
+});
+test('"Analgin with any other drug" class rule', () => {
+  assert.equal(top(['Analgin', 'Paracetamol']).row.notice, 'G.S.R. 405(E)');
+  assert.equal(top(['Analgin', 'Paracetamol']).level, 'banned');
+});
+test('corticosteroid class rule (internal use only) is a close match', () => {
+  assert.ok(m.checkCombo(['Betamethasone', 'Neomycin']).hits.some(h => h.row.notice === 'G.S.R. 738(E)' && h.level === 'close'));
+});
+test('CPM + Phenylephrine restriction applies to every formulation containing both', () => {
+  assert.ok(has(['Chlorpheniramine Maleate', 'Phenylephrine HCl', 'Paracetamol'], 'S.O. 4595(E)', 'restricted'));
+  assert.match(m.checkCombo(['CPM', 'Phenylephrine']).hits.find(h => h.row.notice === 'S.O. 4595(E)').row.condition, /four years/);
+});
+test('rescinded S.O. 4616(E) is never reported', () => {
+  assert.ok(!has(['Paracetamol', 'Caffeine', 'Phenylephrine', 'Chlorpheniramine'], 'S.O. 4616(E)'));
+});
+test('Madras HC stay is reported as stayed', () => {
+  assert.equal(m.checkCombo(['Phenylpropanolamine']).level, 'stayed');
+});
+test('single-drug ban with a condition is restricted, with the condition', () => {
+  const h = top(['Nimesulide']);
+  assert.equal(h.level, 'restricted');
+  assert.match(h.row.condition, /children below 12/);
+});
+test('animal-use ban does not flag human diclofenac', () => {
+  assert.equal(m.checkCombo(['Diclofenac']).level, 'clear');
+});
+test('plain paracetamol is clear', () => {
+  assert.equal(m.checkCombo(['Paracetamol']).level, 'clear');
+});
+test('form-specific ban: banned only when the pack says that form', () => {
+  assert.ok(has(['Nimesulide', 'Paracetamol'], 'S.O. 2394(E)', 'close'));
+  assert.equal(m.checkCombo(['Nimesulide', 'Paracetamol'], 'Dispersible Tablets').hits.find(h => h.row.notice === 'S.O. 2394(E)').level, 'banned');
+});
+test('every hit carries a notice, a date and a source file', () => {
+  for (const x of [['Aceclofenac', 'Paracetamol', 'Rabeprazole'], ['Analgin', 'Paracetamol'], ['Nimesulide']]) {
+    for (const h of m.checkCombo(x).hits) assert.ok(h.row.notice && h.row.date && h.row.source, JSON.stringify(h.row));
+  }
+});
+test('batch: spurious alert found; look-alike 1/I typed', () => {
+  assert.equal(m.checkBatch('GTF2281A').hits[0].alert.type, 'spurious');
+  assert.equal(m.checkBatch('gtf 228IA').hits.length, 1);
+});
+test('batch needs the maker to match before saying "alert"', () => {
+  assert.equal(m.checkBatch('UOME1801', 'Bal Pharma Ltd').level, 'alert');
+  assert.equal(m.checkBatch('UOME1801', 'Cipla').level, 'other_maker');
+  assert.equal(m.checkBatch('UOME1801').level, 'possible');
+  assert.equal(m.checkBatch('ZZZ999999').level, 'none');
+});
+test('Schedule H2 brand needs a QR code', () => {
+  assert.equal(m.h2Check('Dolo 650 Tablet').brand, 'DOLO');
+  assert.equal(m.h2Check('allegra 120').brand, 'ALLEGRA');
+  assert.equal(m.h2Check('Random 500'), null);
+});
+test('alternatives: NLEM + cheapest Jan Aushadhi generics with MRP', () => {
+  const [a] = m.alternatives(['Paracetamol']);
+  assert.ok(a.nlem.length >= 1);
+  assert.ok(a.janAushadhi.length >= 1 && a.janAushadhi.every(p => p.mrp > 0));
+});
+test('parseIngredients splits on + , & and "and"', () => {
+  assert.deepEqual(parseIngredients('Nimesulide + Paracetamol and Caffeine, Menthol'), ['Nimesulide', 'Paracetamol', 'Caffeine', 'Menthol']);
+});

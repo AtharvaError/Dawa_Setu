@@ -99,7 +99,8 @@ def parse_gazette(path):
         if status == 'restricted':
             m = re.search(r'subject to (.{20,700}?)(?=This notification|\[F\.|$)', t[a.start():a.start() + 2500])
             condition = m.group(1).strip() if m else ''
-        e = entry(combo, ingredients, notice, date, 'banned_fdc/' + name, status, 'exact' if len(ingredients) > 1 else 'single', form, condition)
+        rule = 'contains' if 'all formulations' in clause[:200] else ('exact' if len(ingredients) > 1 else 'single')
+        e = entry(combo, ingredients, notice, date, 'banned_fdc/' + name, status, rule, form, condition)
         if inferred:
             e['notice_inferred'] = True  # number taken from sequence; check against the PDF
         out.append(e)

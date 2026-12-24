@@ -150,7 +150,7 @@
   "ingredients": [],
   "text": "Fixed dose combinations of Corticosteroids with any other drug for internal use except for preparations meant for meter dose inhalers and dry powder inhalers.",
   "form": "",
-  "condition": "",
+  "condition": "Does not cover Tamsulosin 0.4 mg + Deflazacort 30 mg capsules, metered-dose inhalers or dry-powder inhalers (G.S.R. 255(E), 07.04.2021).",
   "status": "banned",
   "rule": "class",
   "notice": "G.S.R. 738(E)",
@@ -10193,7 +10193,7 @@
   "form": "",
   "condition": "the following condition, that the manufacturers shall mention the warning “fixed dose combination shall not be used in children below four years of age” on the label and package insert or the promotional literature of the drug. 2.",
   "status": "restricted",
-  "rule": "exact",
+  "rule": "contains",
   "notice": "S.O. 1717(E)",
   "date": "2025-04-15",
   "source": "banned_fdc/2025-04-15_SO1717E_CPM_Phenylephrine_restriction.pdf"
@@ -10446,7 +10446,7 @@
   "form": "",
   "condition": "the condition that the manufacturers of such drugs shall mention the warning “fixed dose combination shall not be used in children below four years of age” on the label and package insert or the promotional literature of the drug. 2.",
   "status": "restricted",
-  "rule": "exact",
+  "rule": "contains",
   "notice": "S.O. 4595(E)",
   "date": "2026-08-18",
   "source": "banned_fdc/2026-08-18_SO4595E_CPM_Phenylephrine_below_4yrs.pdf"

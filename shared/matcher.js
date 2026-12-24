@@ -1,0 +1,123 @@
+// Dawa Setu matcher: pure functions over the official JSON in data/build. No network, no AI.
+// AI only reads the label; every verdict here comes from a government notice and cites it.
+
+const SALTS = new Set(('hydrochloride hcl hydrobromide hbr maleate sodium potassium sulphate sulfate citrate phosphate tartrate ' +
+  'besylate besilate mesylate succinate fumarate acetate bromide dihydrate trihydrate monohydrate pentahydrate magnesium ' +
+  'ip bp usp er sr mr cr xr dt ec anhydrous mg mcg ml g iu m').split(' '));
+const MINERALS = new Set('sodium potassium calcium magnesium zinc ferrous ferric ammonium aluminium aluminum copper cupric manganese'.split(' '));
+const MAKER_NOISE = new Set('m s ms pvt ltd limited private pharma pharmaceuticals pharmaceutical laboratories labs lab india healthcare co and the plot no'.split(' '));
+const CORTICOSTEROIDS = ['betamethasone', 'dexamethasone', 'prednisolone', 'prednisone', 'hydrocortisone', 'methylprednisolone',
+  'deflazacort', 'triamcinolone', 'beclomethasone', 'budesonide', 'fluticasone', 'clobetasol', 'mometasone'];
+const RANK = { banned: 5, restricted: 4, stayed: 3, close: 2, clear: 0 };
+
+export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms }) {
+  const syn = new Map();
+  for (const [name, aliases] of Object.entries(synonyms)) if (Array.isArray(aliases)) for (const a of aliases) syn.set(a, name);
+
+  // "Chlorpheniramine Maleate IP 2mg" -> "chlorpheniramine"
+  function norm(name) {
+    let s = String(name).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    s = syn.get(s) ?? s;
+    let w = s.split(' ');
+    if (!MINERALS.has(w[0])) w = [w[0], ...w.slice(1).filter(x => !SALTS.has(x) && !/^\d/.test(x))];
+    s = w.join(' ');
+    return syn.get(s) ?? s;
+  }
+  const set = list => new Set(list.map(norm).filter(Boolean));
+
+  const rows = banned.filter(r => r.status !== 'revoked' && !/animal use/i.test(r.condition + r.text)).map(r => {
+    const anyOther = r.text.match(/combinations? of (.+?) with any (?:other|anti)/i);
+    let classDrugs = null;
+    if (r.rule === 'class' && anyOther) {
+      classDrugs = /corticosteroid/i.test(anyOther[1]) ? CORTICOSTEROIDS : anyOther[1].split(/ or |\//).map(norm);
+    }
+    return { ...r, keys: set(r.ingredients), classDrugs };
+  });
+
+  function levelOf(row) {
+    if (row.status === 'banned') return row.condition && row.rule === 'single' ? 'restricted' : 'banned';
+    if (row.status === 'stayed') return 'stayed';
+    return 'restricted'; // restricted, revoked_with_conditions
+  }
+
+  // ingredients: ["Nimesulide", "Paracetamol"], form: "dispersible tablet" -> { level, hits:[{level, match, row}], input }
+  function checkCombo(ingredients, form = '') {
+    const U = set(ingredients);
+    const hits = [];
+    for (const row of rows) {
+      const R = row.keys;
+      if (row.classDrugs) {
+        // "X with any other drug": any combination that contains X. Corticosteroid rule covers internal use only, so it is a "close" match.
+        if (U.size > 1 && row.classDrugs.some(d => U.has(d))) {
+          hits.push({ level: /internal use/i.test(row.text) ? 'close' : levelOf(row), match: 'class', row });
+        }
+        continue; // ponytail: other drug-class rules (e.g. "vitamins with anti-inflammatory agents") need a drug-class list; not matched yet
+      }
+      if (!R.size) continue;
+      const shared = [...R].filter(k => U.has(k)).length;
+      if (row.rule === 'single') {
+        if (shared) hits.push({ level: levelOf(row), match: 'single', row });
+      } else if (row.rule === 'contains') {
+        if (shared === R.size) hits.push({ level: levelOf(row), match: 'contains', row });
+      } else if (shared === R.size && R.size === U.size) {
+        // Some bans name one form only ("dispersible tablets"): unless the pack says that form, it is a close match.
+        const formOk = !row.form || form.toLowerCase().includes(row.form.toLowerCase().split(' ')[0].replace(/s$/, ''));
+        hits.push({ level: formOk ? levelOf(row) : 'close', match: formOk ? 'exact' : 'other_form', row });
+      } else if (shared >= 2 && shared === Math.min(R.size, U.size)) {
+        // A ban on A+B does not cover A+B+C (and vice versa): never call it banned, tell the user to ask.
+        hits.push({ level: 'close', match: 'subset', row });
+      }
+    }
+    hits.sort((a, b) => RANK[b.level] - RANK[a.level]);
+    return { level: hits[0]?.level ?? 'clear', hits, input: [...U] };
+  }
+
+  // Batch numbers: ignore spaces/dashes and treat look-alikes 0/O, 1/I, 8/B as equal.
+  const bkey = s => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, '0').replace(/I/g, '1').replace(/B/g, '8');
+  const byBatch = new Map();
+  for (const a of alerts) {
+    const k = bkey(a.batch);
+    if (k.length >= 3) byBatch.set(k, [...(byBatch.get(k) ?? []), a]);
+  }
+  const makerWords = s => new Set(String(s).toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(w => w.length >= 3 && !MAKER_NOISE.has(w)));
+
+  // -> { level: 'alert'|'possible'|'other_maker'|'none', hits:[{alert, makerMatch}] }
+  function checkBatch(batch, maker = '') {
+    const found = byBatch.get(bkey(batch)) ?? [];
+    const mine = makerWords(maker);
+    const hits = found.map(a => {
+      const theirs = makerWords(a.maker);
+      const unknown = !mine.size || !theirs.size || /under investigation/i.test(a.maker);
+      return { alert: a, makerMatch: unknown ? null : [...mine].some(w => theirs.has(w)) };
+    });
+    const level = !hits.length ? 'none'
+      : hits.some(h => h.makerMatch === true) ? 'alert'
+      : hits.some(h => h.makerMatch === null) ? 'possible' : 'other_maker';
+    return { level, hits };
+  }
+
+  // Schedule H2: top brands must carry a QR code. "Dolo 650 Tablet" -> the DOLO entry.
+  const h2Brands = [...new Set(h2.brands.map(b => b.brand))].sort((a, b) => b.length - a.length);
+  function h2Check(productName) {
+    const p = ' ' + String(productName).toUpperCase().replace(/[^A-Z0-9 -]/g, ' ').replace(/\s+/g, ' ') + ' ';
+    const brand = h2Brands.find(b => p.startsWith(' ' + b + ' '));
+    return brand ? { brand, products: h2.brands.filter(b => b.brand === brand), notice: h2.notice, date: h2.date } : null;
+  }
+
+  // Legal single-ingredient options to show a doctor: NLEM entries + Jan Aushadhi generics with MRP. Never a dose, never "take this".
+  const FORM_CUT = /\s(tablets?|capsules?|injection|syrup|oral|suspension|cream|ointment|gel|drops|lotion|solution|powder|inhaler|spray|ip|bp|usp)\b.*$/i;
+  const ja = janAushadhi.map(p => ({ ...p, keys: set(p.name.replace(FORM_CUT, '').split(/\s+and\s+|\s*[+,&]\s*/i)) }));
+  function alternatives(ingredients) {
+    return [...set(ingredients)].map(ing => ({
+      ingredient: ing,
+      nlem: nlem.filter(m => m.ingredients.length === 1 && norm(m.ingredients[0]) === ing),
+      janAushadhi: ja.filter(p => p.keys.size === 1 && p.keys.has(ing) && p.mrp > 0).sort((a, b) => a.mrp - b.mrp).slice(0, 3)
+        .map(({ keys, ...p }) => p),
+    }));
+  }
+
+  return { norm, checkCombo, checkBatch, h2Check, alternatives };
+}
+
+// "Nimesulide + Paracetamol", "nimesulide, paracetamol", "Nimesulide and Paracetamol" -> ["Nimesulide", "Paracetamol"]
+export const parseIngredients = text => String(text).split(/\s*[+,&\n]\s*|\s+and\s+/i).map(s => s.trim()).filter(Boolean);
