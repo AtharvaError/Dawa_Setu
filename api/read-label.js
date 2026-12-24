@@ -119,7 +119,8 @@ async function ask(content, timeoutMs) {
   return out;
 }
 
-async function askOne({ url, key, model }, content, timeoutMs) {
+async function askOne(p, content, timeoutMs, retry = true) {
+  const { url, key, model } = p;
   const r = await fetch(url, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -129,7 +130,9 @@ async function askOne({ url, key, model }, content, timeoutMs) {
     }),
     signal: AbortSignal.timeout(timeoutMs),
   }).catch(() => null);
-  // 404 = model not available to this key; 402 = gateway card check pending; 429 = no quota.
+  // 404 = model not available to this key; 402 = gateway card check pending; 429 = no quota or a burst (several checks at
+  // once): wait a second and ask the same provider once more before falling through.
+  if (r?.status === 429 && retry) { await new Promise(s => setTimeout(s, 1000)); return askOne(p, content, timeoutMs, false); }
   if (!r || !r.ok) return { error: 'ai_unavailable', upstream: r?.status ?? 0 };
 
   const data = await r.json().catch(() => ({}));

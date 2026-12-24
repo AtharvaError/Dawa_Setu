@@ -70,3 +70,14 @@ test('a forwarded rumour comes back as names + claim, with unknown claims as "ot
     assert.deepEqual([j.names, j.claim], [['Paracetamol'], 'other']);
   } finally { globalThis.fetch = realFetch; delete process.env.EXPLABS_API_KEY; }
 });
+test('a busy provider (429) is asked once more before giving up', async () => {
+  process.env.EXPLABS_API_KEY = 'k';
+  const realFetch = globalThis.fetch; let calls = 0;
+  globalThis.fetch = async () => ++calls === 1 ? new Response('busy', { status: 429 })
+    : Response.json({ choices: [{ message: { content: '{"names":["Nimesulide"],"brand":null}' } }] });
+  try {
+    const res = await (await POST(new Request('http://x/api/read-label', { method: 'POST', headers: { 'x-forwarded-for': 'retry-test' }, body: JSON.stringify({ text: 'निमेसुलाइड' }) }))).json();
+    assert.deepEqual(res.names, ['Nimesulide']);
+    assert.equal(calls, 2);
+  } finally { globalThis.fetch = realFetch; delete process.env.EXPLABS_API_KEY; }
+});

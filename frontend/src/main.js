@@ -34,6 +34,7 @@ async function loadAlerts(batch) {
 const counted = new Set();
 let liveRows = []; // today's checks by verdict, from Neon Realtime (see the end of this file)
 function count(kind, level, names = []) {
+  names = [...names].sort(); // "paracetamol + nimesulide" and "nimesulide + paracetamol" are one combination on the impact page
   const key = [kind, level, ...names].join('|');
   if (!navigator.onLine || counted.has(key)) return;
   counted.add(key);
@@ -97,7 +98,9 @@ const nextSteps = () => `
   </div>`;
 
 function altCard(ingredients) {
-  const items = m.alternatives(ingredients).filter(a => a.nlem.length || a.janAushadhi.length);
+  // Only ingredients with no ban or condition of their own: never offer "Nimesulide Tablets" (not for children under 12)
+  // as the option after a banned nimesulide combination.
+  const items = m.alternatives(ingredients).filter(a => (a.nlem.length || a.janAushadhi.length) && m.checkCombo([a.ingredient]).level === 'clear');
   if (!items.length) return '';
   return `<div class="result info"><h3>${t('altTitle')}</h3><p class="small">${t('altNote')}</p>
     ${items.map(a => `<div class="hit"><b>${esc(a.ingredient)}</b>
@@ -379,7 +382,12 @@ $('#msg').addEventListener('submit', async e => {
 function renderClaim({ names = [], claim, summary }) {
   const said = summary ? `<p class="note">${t('msgSays')}: ${esc(summary)}</p>` : '';
   if (!names.length) return said + `<p class="note">${t('empty')}</p>`;
-  return said + names.slice(0, 3).map(name => {
+  // "Codeine and chlorpheniramine syrup": a ban is usually on the combination, so check the names together first;
+  // one by one, each would read "not banned outright".
+  const known = names.length > 1 && names.every(n => m.aboutIngredient(n).known);
+  const together = known && ['banned', 'restricted', 'stayed', 'close'].includes(m.checkCombo(names).level)
+    ? `<p class="note">${t('msgTogether')}: <b>${esc(names.join(' + '))}</b></p>` + renderCombo(names, '', '') : '';
+  return said + together + names.slice(0, 3).map(name => {
     const a = m.aboutIngredient(name), n = a.known ? a.name : name;
     const v = judgeClaim(a, claim, m.checkCombo([n]).level), { cls, list } = v, head = t(v.head), body = fmt(t(v.body), { n, c: a.combos.length });
     count('msg', cls, a.known ? [n] : []);

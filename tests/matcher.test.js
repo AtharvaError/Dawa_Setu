@@ -125,8 +125,12 @@ test('rumour check, the four-ingredient trap and the asOf date', () => {
 
 test('mixed Hindi-English input never drops a name it cannot read (no false green)', () => {
   assert.equal(m.checkCombo(['mujhe paracetamol aur निमेसुलाइड wali goli']).level, 'unsure');
-  assert.equal(m.checkCombo(['paracetamol aur nimesulid']).level, 'unsure');
+  assert.equal(m.checkCombo(['paracetamol aur nimuslide']).level, 'unsure');
   assert.equal(m.checkCombo(['paracetamol wali goli']).level, 'clear');
   assert.equal(m.checkCombo(['Paracetamol 500mg tablet']).level, 'clear');
   assert.equal(m.checkCombo(['cetirizine hydrochloride']).level, 'clear');
+});
+test('the Jan Aushadhi list spelling "Nimesulid" is the same medicine, so it is never shown as not found', () => {
+  assert.equal(m.checkCombo(['nimesulid']).level, m.checkCombo(['nimesulide']).level);
+  assert.notEqual(m.checkCombo(['nimesulid']).level, 'clear');
 });

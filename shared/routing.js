@@ -26,5 +26,7 @@ export function routeCheck(m, text, online = true) {
   // Offline: an unreadable part of an explicitly joined list blocks any verdict, it is never silently dropped.
   return { action: parts.length > 1 ? 'cannot' : 'retype' };
 }
+// A typed "yes" to "is this the complete composition?" (Hinglish, Marathi, Hindi), same as pressing the Yes button.
+export const YES = /^(yes|y|ok|okay|ha+n?|haa?n|ho|hoy|ji|ji haan|theek|thik|sahi|हाँ|हां|हा|होय|हो|जी|जी हाँ|ठीक|बरोबर)[\s!.।]*$/i;
 // AI names are used only if none of the typed parts was dropped and every name is in the official data.
 export const aiNamesOk = (m, names, parts) => names.length >= parts.length && names.every(n => m.aboutIngredient(n).known);

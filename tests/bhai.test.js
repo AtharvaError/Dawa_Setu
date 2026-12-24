@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readName } from '../frontend/src/bhai.js';
-import { intent } from '../shared/routing.js';
+import { intent, YES } from '../shared/routing.js';
 
 test('Bhai routes mixed-language questions and prioritizes clinical boundaries', () => {
   for (const q of ['डोस किती?', 'how many tablets', 'is it safe?', 'खुराक', 'price and dose']) assert.equal(intent(q), 'advice');
@@ -34,4 +34,8 @@ test('naming a medicine turns "is it safe?" into a ban check; dose questions sta
   assert.equal(intent('kya paracetamol aur nimesulide safe hai', true), 'check');
   assert.equal(intent('is it safe?'), 'advice');
   assert.equal(intent('paracetamol kitni leni hai', true), 'advice');
+});
+test('a typed yes in Hinglish, Marathi or Hindi confirms the read; a question does not', () => {
+  for (const y of ['haan', 'Haa', 'ho', 'होय', 'हाँ', 'हां', 'yes', 'ok', 'ji haan', 'बरोबर']) assert.ok(YES.test(y), y);
+  for (const n of ['haan kya safe hai', 'nahi', 'नाही', 'paracetamol', 'how']) assert.ok(!YES.test(n), n);
 });

@@ -1,4 +1,4 @@
-import { intent, routeCheck, aiNamesOk, SENDABLE } from '../../shared/routing.js';
+import { intent, routeCheck, aiNamesOk, SENDABLE, YES } from '../../shared/routing.js';
 // A conversation holds only the last confirmed pack and an optional pending question.
 // No chat history is sent to a provider. Only an explicit spelling lookup uses the label API.
 const words = {
@@ -143,7 +143,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     answer([names.join(' + '), translate(r.level), translate('say_' + r.level), ...details].join('\n'));
   }
   function confirm(names, type) {
-    pending = 'confirm';
+    pending = { confirm: [names, type || ''] };
     answer(w[12] + '\n' + names.join(' + ') + (type ? ' · ' + type : ''), [[w[13], () => check(names, type || "")]]);
   }
   async function ask(text) {
@@ -154,6 +154,9 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     if (kind === 'scheme') { pending = null; return answer(w[28]); }
     if (kind === 'source' && !pending) return sources();
     if (pending === 'form' && /^(dispersible tablets?|tablets?|capsules?|injection|syrup|suspension|drops|cream|gel|ointment|oral liquid)$/i.test(text)) return check(pack, text);
+    if (pending?.confirm && YES.test(text.trim())) return check(...pending.confirm);
+    // Waiting for the company of a batch, but this is a new question ("paracetamol price"): answer that instead.
+    if (pending?.code && (kind !== 'check' || matcher().readLabelText(text).ingredients.length)) pending = null;
     if (pending?.code) {
       const code = pending.code;
       if (!/[\p{L}]/u.test(text) || text.length > 100) return answer(w[11]);
