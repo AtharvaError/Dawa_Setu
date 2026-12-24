@@ -3,7 +3,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { answer, toDataUrl } from './whatsapp.js';
 
-const graph = path => `https://graph.facebook.com/${process.env.META_GRAPH_VERSION || 'v23.0'}/${path}`;
+const graph = path => `https://graph.facebook.com/${process.env.META_GRAPH_VERSION || 'v25.0'}/${path}`;
 const auth = () => ({ Authorization: `Bearer ${process.env.META_ACCESS_TOKEN}` });
 
 export function validMetaSignature(rawBody, header, secret) {
