@@ -144,28 +144,54 @@ async function shrink(file, max = 1200) {
   return c.toDataURL('image/jpeg', 0.8);
 }
 
-async function readWithAI(dataUrl) {
-  const r = await fetch('/api/read-label', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl }) });
+async function readWithAI(images) {
+  const r = await fetch('/api/read-label', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ images }) });
   const j = await r.json().catch(() => ({}));
   return j.ok ? j.label : null;
 }
 
-async function readOnPhone(dataUrl) { // fallback when offline or the AI is unavailable
+async function readOnPhone(images) { // fallback when offline or the AI is unavailable: read each side, match on all the text
   const { default: Tesseract } = await import('tesseract.js');
-  const { data } = await Tesseract.recognize(dataUrl, 'eng');
-  return { ...m.readLabelText(data.text), legible: true };
+  let text = '';
+  for (const img of images) text += '\n' + (await Tesseract.recognize(img, 'eng')).data.text;
+  return { ...m.readLabelText(text), legible: true };
 }
 
-$('#pic').addEventListener('change', async e => {
-  const file = e.target.files[0];
+// Several photos of one pack (front, back, sides) are read together, so the ingredients and the batch number can be on different sides.
+const MAX_SHOTS = 4;
+let shots = [];
+function renderShots() {
+  $('#shots').hidden = !shots.length;
+  $('#shots').innerHTML = shots.map((s, i) => `<figure><img src="${s}" alt="${t('photoN')} ${i + 1}"><button type="button" data-drop="${i}" aria-label="${t('removePhoto')} ${i + 1}">×</button></figure>`).join('');
+  $('#addShots').hidden = shots.length >= MAX_SHOTS;
+  $('#picLabel').dataset.t = shots.length ? 'addPhoto' : 'takePhoto';
+  $('#picLabel').textContent = t($('#picLabel').dataset.t);
+}
+async function addShots(e) {
+  const files = [...e.target.files].slice(0, MAX_SHOTS - shots.length);
   e.target.value = '';
-  if (!file) return;
+  if (!files.length) return;
+  show(`<p>${t('reading')}</p>`);
+  try { for (const f of files) shots.push(await shrink(f)); } catch {}
+  renderShots();
+  readShots();
+}
+$('#pic').addEventListener('change', addShots);
+$('#gal').addEventListener('change', addShots);
+$('#shots').addEventListener('click', e => {
+  const b = e.target.closest('[data-drop]'); if (!b) return;
+  shots.splice(+b.dataset.drop, 1);
+  renderShots();
+  if (shots.length) readShots(); else { last = null; $('#out').innerHTML = ''; }
+});
+
+async function readShots() {
+  if (!shots.length) return;
   show(`<p>${t('reading')}</p>`);
   let label = null, note = 'aiRead';
   try {
-    const dataUrl = await shrink(file);
-    label = navigator.onLine ? await readWithAI(dataUrl).catch(() => null) : null;
-    if (!label) { note = 'ocrRead'; label = await readOnPhone(dataUrl); }
+    label = navigator.onLine ? await readWithAI(shots).catch(() => null) : null;
+    if (!label) { note = 'ocrRead'; label = await readOnPhone(shots); }
   } catch { label = null; }
   if (!label) { last = () => show(`<p class="note">${t('photoFail')}</p>`); return last(); }
   if (label.legible === false) { last = () => show(`<p class="note">${t('blurry')}</p>`); return last(); }
@@ -177,11 +203,12 @@ $('#pic').addEventListener('change', async e => {
   $('#bno').value = label.batch || '';
   $('#maker').value = label.manufacturer || '';
   if (label.batch) await loadAlerts();
-  last = () => show(`<p class="note">${t(note)}</p>` +
+  const many = shots.length > 1 ? ' ' + fmt(t('photosRead'), { n: shots.length }) : '';
+  last = () => show(`<p class="note">${t(note)}${many}</p>` +
     (names.length ? renderCombo(names, label.form || '', label.brand || '') : `<p class="note">${t('empty')}</p>`) +
     (label.batch ? renderBatch(label.batch, label.manufacturer || '') : ''));
   last();
-});
+}
 
 $('#batch').addEventListener('submit', async e => {
   e.preventDefault();

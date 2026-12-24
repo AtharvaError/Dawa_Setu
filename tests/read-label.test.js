@@ -15,6 +15,20 @@ test('rejects non-image input before calling the AI', async () => {
   assert.equal(r.status, 400);
   delete process.env.EXPLABS_API_KEY;
 });
+test('several photos of one pack go to the AI in one request; more than 4 are refused', async () => {
+  process.env.EXPLABS_API_KEY = 'k';
+  const realFetch = globalThis.fetch; let sent = null;
+  globalThis.fetch = async (url, opts) => { sent = JSON.parse(opts.body);
+    return Response.json({ choices: [{ message: { content: '{"ingredients":[{"name":"Nimesulide"},{"name":"Paracetamol"}],"batch":"B1","legible":true}' } }] }); };
+  const img = 'data:image/jpeg;base64,AAAA', call = images => POST(new Request('http://x/api/read-label', { method: 'POST', body: JSON.stringify({ images }) }));
+  try {
+    const res = await (await call([img, img])).json();
+    assert.equal(res.label.batch, 'B1');
+    assert.equal(sent.messages[0].content.filter(c => c.type === 'image_url').length, 2);
+    assert.match(sent.messages[0].content[0].text, /same pack/);
+    assert.equal((await call([img, img, img, img, img])).status, 400);
+  } finally { globalThis.fetch = realFetch; delete process.env.EXPLABS_API_KEY; }
+});
 test('falls back to the second provider when the first one fails', async () => {
   Object.assign(process.env, { OPENAI_API_KEY: 'k1', EXPLABS_API_KEY: 'k2' });
   const realFetch = globalThis.fetch, hit = [];

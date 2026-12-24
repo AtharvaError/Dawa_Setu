@@ -60,7 +60,7 @@ photo / voice / typed text
 | Batch check against 7,521 CDSCO failed-quality and fake alerts (Jan 2019 – Nov 2026) | ✅ **Real** |
 | Schedule H2 QR-code reminder (top 300 brands) | ✅ **Real** |
 | Jan Aushadhi generics with MRP (2,453 products), NLEM 2022 | ✅ **Real** |
-| AI label reading from a photo | ✅ **Real**: OpenAI-compatible vision model. OpenAI first, then the Experiential Labs gateway (`gpt-6-luna`) as fallback |
+| AI label reading from a photo | ✅ **Real**: OpenAI-compatible vision model. OpenAI first, then the Experiential Labs gateway (`gpt-6-luna`) as fallback. Up to 4 photos of one pack (front, back, sides) are read together in one request, so ingredients and batch number can be on different sides |
 | AI fix-up of Hindi/Marathi-script, Hinglish and misspelt names | ✅ **Real**, same models, text only |
 | Check a forwarded message (text or screenshot) | ✅ **Real**: AI reads the claim, matcher decides. Offline it falls back to simple word matching (English names only) |
 | My medicines, re-checked every visit | ✅ **Real**, stored only on the phone. *Demo shortcut:* open `/?asof=2025-01-01` and save a medicine. It is saved as if checked on that date, so real later orders (S.O. 1717(E) Apr 2025, S.O. 4595(E) Aug 2026) show up as new. There are no push notifications; the check runs when the app opens |

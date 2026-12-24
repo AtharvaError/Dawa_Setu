@@ -153,6 +153,12 @@
     .submit { width: 100%; margin-top: 16px; min-height: 52px; font: inherit; font-weight: 700; border: 0; border-radius: 12px; color: #fff; cursor: pointer;
       background: linear-gradient(135deg, var(--seal), #3456b8); box-shadow: 0 10px 24px -12px rgba(39,64,139,.8); }
     .photo-btn { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .gal { display: flex; justify-content: center; margin: 10px 0 0; }
+    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .shots figure { position: relative; margin: 0; }
+    .shots img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+    .shots button { position: absolute; top: -8px; right: -8px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff;
+      background: var(--ink); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
     .row { display: flex; gap: 8px; }
     .mic { flex: 0 0 52px; font-size: 22px; border: 1px solid #a9b3bd; border-radius: 10px; background: #fff; cursor: pointer; }
     .mic.on { background: var(--red-bg); border-color: var(--red); }
@@ -352,8 +358,14 @@
             <form id="photo" class="panel" role="tabpanel">
               <h2 data-t="photoTitle"></h2>
               <p class="small" data-t="photoHint"></p>
-              <label class="submit photo-btn" for="pic"><span data-t="takePhoto"></span></label>
+              <p class="small" data-t="multiHint"></p>
+              <div class="shots" id="shots" hidden></div>
+              <div id="addShots">
+                <label class="submit photo-btn" for="pic"><span id="picLabel" data-t="takePhoto"></span></label>
+                <label class="btn2 gal" for="gal"><span data-t="fromGallery"></span></label>
+              </div>
               <input id="pic" type="file" accept="image/*" capture="environment" hidden>
+              <input id="gal" type="file" accept="image/*" multiple hidden>
             </form>
 
             <form id="msg" class="panel" role="tabpanel" hidden>

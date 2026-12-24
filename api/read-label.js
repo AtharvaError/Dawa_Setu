@@ -1,4 +1,4 @@
-// POST { image: "data:image/jpeg;base64,..." } -> { ok, label }
+// POST { image: "data:image/jpeg;base64,..." } or { images: [up to 4 sides of one pack] } -> { ok, label }
 // POST { text: "पैरासिटामोल + nimesulid" } -> { ok, names, brand }: spelling / script fixes for typed or spoken names.
 // POST { claim: "forwarded message", image?: screenshot } -> { ok, names, claim }: what a rumour says, never whether it is true.
 // The AI only copies what is printed on the pack. The verdict always comes from shared/matcher.js and the government data.
@@ -9,7 +9,9 @@ const providers = () => [
   { url: 'https://api.openai.com/v1/chat/completions', key: process.env.OPENAI_API_KEY, model: process.env.OPENAI_MODEL || 'gpt-5-mini' },
   { url: 'https://api.experientiallabs.ai/v1/chat/completions', key: process.env.EXPLABS_API_KEY, model: process.env.EXPLABS_MODEL || 'gpt-6-luna' },
 ].filter(p => p.key);
-const MAX_CHARS = 1_500_000; // the browser shrinks photos to ~1200 px, well under this
+const MAX_CHARS = 1_500_000; // per photo; the browser shrinks photos to ~1200 px, well under this
+const MAX_PHOTOS = 4; // front, back and sides of one pack; 4 x ~400 KB stays under Vercel's 4.5 MB body limit
+const isImage = s => typeof s === 'string' && s.length < MAX_CHARS && /^data:image\/(jpeg|png|webp);base64,/.test(s);
 const recent = new Map(); // ponytail: per-instance limit of 10/min per IP; move to a shared store if abuse shows up
 
 const PROMPT = `You read the text printed on an Indian medicine pack (strip, box or bottle).
@@ -69,19 +71,22 @@ export async function POST(request) {
     const out = await readText(body.text);
     return out.error ? Response.json({ ok: false, ...out }, { status: 502 }) : Response.json({ ok: true, ...out });
   }
-  const image = body.image;
-  if (typeof image !== 'string' || image.length > MAX_CHARS || !/^data:image\/(jpeg|png|webp);base64,/.test(image)) {
+  const images = Array.isArray(body.images) ? body.images : [body.image];
+  if (!images.length || images.length > MAX_PHOTOS || !images.every(isImage)) {
     return Response.json({ ok: false, error: 'bad_image' }, { status: 400 });
   }
 
-  const out = await readLabel(image);
+  const out = await readLabel(images);
   if (out.error) return Response.json({ ok: false, ...out }, { status: 502 });
   return Response.json({ ok: true, ...out });
 }
 
 // Shared with the WhatsApp bot. Returns { label, model } or { error, upstream? }.
+// image: one data URL, or an array of photos of the same pack (front, back, side), read together into one label.
 export async function readLabel(image, timeoutMs = 25_000) {
-  const out = await ask([{ type: 'text', text: PROMPT }, { type: 'image_url', image_url: { url: image } }], timeoutMs);
+  const imgs = [].concat(image);
+  const text = imgs.length > 1 ? `These ${imgs.length} photos show different sides of the same pack. Combine what they show into one answer.\n` + PROMPT : PROMPT;
+  const out = await ask([{ type: 'text', text }, ...imgs.map(url => ({ type: 'image_url', image_url: { url } }))], timeoutMs);
   return out.error ? out : { label: clean(out.json), model: out.model };
 }
 
