@@ -3,6 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
     "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
   }
 }
