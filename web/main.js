@@ -21,6 +21,7 @@ let last = null; // re-render the last result when the language changes
 function setLang(l) {
   lang = l; localStorage.setItem('lang', l); document.documentElement.lang = l;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-alt]').forEach(el => { el.alt = t(el.dataset.alt); });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   if (typeof renderMeds === 'function') renderMeds();
   if (last) last();
@@ -303,3 +304,8 @@ const netState = () => { $('#offline').hidden = navigator.onLine; };
 addEventListener('online', netState); addEventListener('offline', netState); netState();
 
 setLang(lang);
+
+// Photos open up as they scroll into view; without JS or with reduced motion they are simply shown.
+document.documentElement.classList.add('js');
+const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: .25 });
+document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));

@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16233f">
+  <meta name="theme-color" content="#0c1530">
   <meta name="description" content="Check if a medicine is banned, restricted or under a fake-batch alert, using Government of India lists. Marathi, Hindi, English. Works offline.">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon-192.png">
+  <link rel="preload" as="image" href="/img/strip.webp">
   <title>Dawa Setu · दवा सेतू</title>
   <style>
-    /* Tokens: paper, gazette ink, blister foil, seal blue. Red / amber / green are for verdicts only. */
+    /* Tokens: night indigo and seal blue for the brand, mint for "the app is working".
+       Red / amber / green are for verdicts only. No web fonts: Android's own Noto keeps it light on 3G. */
     :root {
-      --paper: #f2f5f3; --ink: #16233f; --ink-2: #44506a; --line: #cfd6dc;
-      --foil-hi: #f7f9fa; --foil: #dde2e7; --foil-lo: #b9c1c9; --seal: #27408b; --seal-bg: #e7ebf6;
+      --paper: #f2f5f3; --ink: #16233f; --ink-2: #44506a; --line: #cfd6dc; --night: #0c1530;
+      --foil-hi: #f7f9fa; --foil: #dde2e7; --foil-lo: #b9c1c9; --seal: #27408b; --seal-bg: #e7ebf6; --mint: #4fd1b5; --peri: #9db0ff;
       --red: #b3261e; --red-bg: #fbe9e7; --amber: #8a5300; --amber-bg: #fdf1dc; --green: #1e6b34; --green-bg: #e5f3e9;
       --font: "Noto Sans Devanagari", "Noto Sans", Roboto, "Segoe UI", system-ui, sans-serif;
     }
@@ -20,29 +22,113 @@
     html { scroll-behavior: smooth; }
     body { margin: 0; font: 17px/1.6 var(--font); color: var(--ink); background: var(--paper); }
     a { color: var(--seal); }
-    :focus-visible { outline: 3px solid var(--seal); outline-offset: 2px; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+    img { max-width: 100%; display: block; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
     .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 9; }
 
-    /* Top bar */
-    .top { position: sticky; top: 0; z-index: 5; background: rgba(242,245,243,.94); border-bottom: 1px solid var(--line); }
-    .top .wrap { display: flex; align-items: center; gap: 14px; min-height: 60px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; line-height: 1.1; }
-    .brand small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-2); }
-    .nav { display: none; gap: 18px; margin-left: auto; }
-    .nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; } .nav a:hover { color: var(--ink); }
-    .langs { margin-left: auto; display: flex; border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: 3px; }
-    .langs button { font: inherit; font-size: 14px; padding: 5px 11px; border: 0; background: none; border-radius: 999px; color: var(--ink-2); cursor: pointer; }
-    .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-    .offline { margin: 0; background: var(--ink); color: #fff; text-align: center; font-size: 14px; padding: 6px; }
+    /* Top bar: dark glass over the hero */
+    .top { position: sticky; top: 0; z-index: 5; background: rgba(12,21,48,.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .top .wrap { display: flex; align-items: center; gap: 14px; min-height: 62px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 20px; line-height: 1.1; }
+    .brand small { display: block; font-weight: 500; font-size: 13px; color: #b9c4e4; }
+    .nav { display: none; gap: 22px; margin-left: auto; }
+    .nav a { color: #c9d2ee; text-decoration: none; font-size: 15px; } .nav a:hover { color: #fff; }
+    .langs { margin-left: auto; display: flex; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 3px; }
+    .langs button { font: inherit; font-size: 14px; padding: 5px 11px; border: 0; background: none; border-radius: 999px; color: #c9d2ee; cursor: pointer; }
+    .langs button[aria-pressed="true"] { background: #fff; color: var(--night); }
+    .offline { margin: 0; background: var(--mint); color: var(--night); text-align: center; font-size: 14px; font-weight: 600; padding: 6px; }
 
-    /* Hero: the question, and the blister strip of four tools */
-    .hero { display: grid; gap: 22px; padding: 26px 0 8px; }
-    .hero h1 { font-size: clamp(34px, 8.5vw, 58px); line-height: 1.08; font-weight: 800; letter-spacing: -.015em; margin: 0; max-width: 15ch; text-wrap: balance; }
+    /* Landing hero */
+    .land { position: relative; overflow: hidden; color: #fff; padding: 44px 0 110px;
+      background: linear-gradient(160deg, #0a1229 0%, var(--night) 35%, #1b2d6b 75%, var(--seal) 100%); }
+    .land::before { content: ""; position: absolute; inset: -20%; pointer-events: none;
+      background: radial-gradient(38% 42% at 78% 30%, rgba(79,209,181,.30), transparent 70%),
+                  radial-gradient(34% 40% at 18% 82%, rgba(157,176,255,.30), transparent 70%),
+                  radial-gradient(22% 26% at 52% 8%, rgba(255,255,255,.10), transparent 70%);
+      animation: drift 22s ease-in-out infinite alternate; }
+    .land::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 70px; background: var(--paper); clip-path: ellipse(72% 100% at 50% 100%); }
+    .land-grid { position: relative; z-index: 1; display: grid; gap: 40px; align-items: center; }
+    .land h1 { font-size: clamp(38px, 9vw, 68px); line-height: 1.04; font-weight: 800; letter-spacing: -.02em; margin: 0; max-width: 13ch; text-wrap: balance;
+      background: linear-gradient(100deg, #fff 30%, #c9f3e8 70%, var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .land-copy > p { margin: 16px 0 0; color: #c9d2ee; font-size: 19px; max-width: 40ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn-main, .btn-ghost { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+    .btn-main { color: var(--night); background: linear-gradient(135deg, #fff, #d7f6ee); box-shadow: 0 10px 30px -8px rgba(79,209,181,.7); }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -8px rgba(79,209,181,.9); }
+    .btn-ghost { color: #fff; border: 1.5px solid rgba(255,255,255,.35); } .btn-ghost:hover { background: rgba(255,255,255,.08); }
+    .stats { display: flex; flex-wrap: wrap; gap: 28px; margin: 34px 0 0; }
+    .stats div { border-left: 2px solid var(--mint); padding-left: 12px; }
+    .stats dt { font-size: 30px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stats dd { margin: 0; color: #b9c4e4; font-size: 14.5px; max-width: 18ch; }
+
+    /* The phone: one looping moment that shows the product doing its job */
+    .stage { position: relative; justify-self: center; }
+    .phone { position: relative; width: min(290px, 76vw); aspect-ratio: 9 / 18.5; border-radius: 42px; padding: 10px;
+      background: linear-gradient(145deg, #34416a, #0b1124 60%); box-shadow: 0 40px 80px -30px rgba(0,0,0,.75), inset 0 0 0 1.5px rgba(255,255,255,.14);
+      animation: bob 7s ease-in-out infinite; }
+    .screen { position: relative; height: 100%; border-radius: 33px; overflow: hidden; background: #fff; }
+    .cam { position: absolute; inset: 0 0 36% 0; overflow: hidden; }
+    .cam img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+    .frame { position: absolute; inset: 14% 12%; border-radius: 20px; outline: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 0 999px rgba(12,21,48,.38); }
+    .scan { position: absolute; left: 12%; right: 12%; top: 14%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--mint), transparent);
+      box-shadow: 0 0 18px 5px rgba(79,209,181,.55); animation: scan 7s ease-in-out infinite; }
+    .reading { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap; display: flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px; background: rgba(12,21,48,.7); font-size: 12.5px; font-weight: 600; animation: fadeOut 7s infinite; }
+    .reading i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); animation: pulse 1s ease-in-out infinite; }
+    .tags { position: absolute; left: 0; right: 0; bottom: 18%; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 0 10px; }
+    .tags span { padding: 5px 10px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 700; box-shadow: 0 4px 10px rgba(0,0,0,.25); animation: pop 7s infinite; }
+    .tags span + span { animation-delay: .2s; }
+    .skel { position: absolute; left: 0; right: 0; bottom: 0; height: 36%; padding: 22px 16px; display: grid; gap: 10px; align-content: start; }
+    .skel i { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #e9edf1, #f6f8fa, #e9edf1); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+    .skel i:nth-child(2) { width: 70%; } .skel i:nth-child(3) { width: 45%; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; padding: 16px 14px; background: #fff; color: var(--ink); border-radius: 22px 22px 0 0;
+      box-shadow: 0 -10px 30px rgba(12,21,48,.25); animation: sheet 7s cubic-bezier(.2,.8,.2,1) infinite; }
+    .verdict { border: 2px solid var(--red); background: var(--red-bg); border-radius: 14px; padding: 10px 12px; }
+    .verdict b { display: flex; align-items: center; gap: 8px; color: var(--red); font-size: 16px; }
+    .verdict b svg { flex: none; }
+    .verdict > span { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+    .fakebtn { margin-top: 10px; height: 34px; border-radius: 9px; background: var(--red); }
+    .float { position: absolute; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; white-space: nowrap;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .float svg { stroke: var(--mint); fill: none; stroke-width: 2; stroke-linecap: round; }
+    .float.f1 { right: -40px; top: 30%; animation: bob 7s ease-in-out -2s infinite; }
+
+    @keyframes drift { to { transform: translate3d(4%, -3%, 0) rotate(6deg); } }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+    @keyframes scan { 0% { top: 14%; opacity: 0; } 6% { opacity: 1; } 34% { top: 84%; opacity: 1; } 40%, 100% { top: 84%; opacity: 0; } }
+    @keyframes fadeOut { 0%, 36% { opacity: 1; } 42%, 96% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    @keyframes pulse { 50% { opacity: .3; } }
+    @keyframes pop { 0%, 34% { opacity: 0; transform: translateY(8px) scale(.9); } 40%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+    @keyframes sheet { 0%, 44% { transform: translateY(105%); } 52%, 92% { transform: none; } 100% { transform: translateY(105%); } }
+
+    /* Problem */
+    .problem { padding: 30px 0 50px; }
+    .problem .wrap { display: grid; gap: 34px; }
+    .pic { position: relative; margin: 0; }
+    .pic img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 28px; box-shadow: 0 30px 60px -30px rgba(22,35,63,.5); }
+    .who { position: absolute; right: -6px; bottom: -22px; max-width: 280px; padding: 18px 20px; border-radius: 20px; color: #fff;
+      background: linear-gradient(140deg, var(--night), var(--seal)); box-shadow: 0 20px 40px -18px rgba(12,21,48,.7); }
+    .who strong { display: block; font-size: 42px; line-height: 1; font-weight: 800; color: var(--mint); }
+    .who p { margin: 8px 0 4px; font-size: 15px; line-height: 1.45; }
+    .who small { color: #b9c4e4; font-size: 12.5px; }
+    .kicker h2 { font-size: clamp(28px, 6vw, 44px); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 12px; max-width: 16ch; text-wrap: balance; }
+    .kicker .lead { color: var(--ink-2); margin: 0 0 22px; max-width: 52ch; font-size: 18px; }
+    .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .facts li { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+    .facts b { font-size: 28px; font-weight: 800; color: var(--seal); font-variant-numeric: tabular-nums; min-width: 3.6ch; }
+    .facts .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--seal-bg); }
+    .facts .ic svg { stroke: var(--seal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Checker: the blister strip of four tools */
+    .checker { padding: 40px 0 0; border-top: 1px solid var(--line); scroll-margin-top: 62px; }
+    .hero { display: grid; gap: 22px; padding: 0 0 8px; }
+    .hero h2 { font-size: clamp(30px, 6.5vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -.015em; margin: 0; }
     .hero p { margin: 10px 0 0; color: var(--ink-2); font-size: 18px; max-width: 38ch; }
     .strip { position: relative; border-radius: 22px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 0;
       background: linear-gradient(135deg, var(--foil-hi) 0%, var(--foil) 38%, var(--foil-hi) 52%, var(--foil) 70%, var(--foil-lo) 100%);
-      box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.08), 0 1px 2px rgba(22,35,63,.18); }
+      box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.08), 0 20px 40px -24px rgba(22,35,63,.5); }
     .cell { padding: 8px; } /* perforations between the pockets */
     .cell:nth-child(odd) { border-right: 2px dashed rgba(22,35,63,.18); }
     .cell:nth-child(-n+2) { border-bottom: 2px dashed rgba(22,35,63,.18); }
@@ -51,25 +137,27 @@
       border: 1px solid rgba(255,255,255,.9); border-radius: 26px;
       background: radial-gradient(ellipse at 35% 28%, #ffffff 0%, #eef1f4 45%, #d3d9df 100%);
       box-shadow: 0 3px 0 rgba(22,35,63,.14), 0 6px 12px rgba(22,35,63,.10); transition: transform .12s, box-shadow .12s; }
+    .pocket:hover { transform: translateY(-2px); }
     .pocket svg { width: 30px; height: 30px; stroke: var(--seal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .pocket[aria-selected="true"] { transform: translateY(2px) scale(.97); color: var(--seal);
       background: radial-gradient(ellipse at 50% 60%, #f4f6fb 0%, var(--seal-bg) 100%);
       box-shadow: inset 0 2px 6px rgba(22,35,63,.22), 0 0 0 2px var(--seal); }
 
     /* Tool panel + result */
-    .tool { display: grid; gap: 18px; padding: 18px 0 34px; }
-    .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 0; }
+    .tool { display: grid; gap: 18px; padding: 18px 0 44px; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin: 0; box-shadow: 0 16px 40px -30px rgba(22,35,63,.5); }
     .panel h2 { font-size: 21px; margin: 0 0 4px; }
     label { display: block; font-weight: 600; margin: 12px 0 4px; font-size: 15px; }
     input, textarea { width: 100%; font: inherit; padding: 11px 12px; border: 1px solid #a9b3bd; border-radius: 10px; background: #fff; color: var(--ink); }
     textarea { min-height: 96px; resize: vertical; }
-    .submit { width: 100%; margin-top: 16px; min-height: 52px; font: inherit; font-weight: 700; border: 0; border-radius: 10px; background: var(--seal); color: #fff; cursor: pointer; }
+    .submit { width: 100%; margin-top: 16px; min-height: 52px; font: inherit; font-weight: 700; border: 0; border-radius: 12px; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, var(--seal), #3456b8); box-shadow: 0 10px 24px -12px rgba(39,64,139,.8); }
     .photo-btn { display: flex; align-items: center; justify-content: center; gap: 10px; }
     .row { display: flex; gap: 8px; }
     .mic { flex: 0 0 52px; font-size: 22px; border: 1px solid #a9b3bd; border-radius: 10px; background: #fff; cursor: pointer; }
     .mic.on { background: var(--red-bg); border-color: var(--red); }
 
-    .result { border-radius: 14px; padding: 16px; margin: 0 0 14px; border: 2px solid; background: #fff; }
+    .result { border-radius: 16px; padding: 16px; margin: 0 0 14px; border: 2px solid; background: #fff; animation: rise .35s ease-out; }
     .result h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; }
     .banned { border-color: var(--red); background: var(--red-bg); } .banned h3 { color: var(--red); }
     .restricted, .stayed, .close, .possible, .unsure { border-color: var(--amber); background: var(--amber-bg); }
@@ -89,47 +177,84 @@
     .chips button, .btn2 { font: inherit; font-size: 15px; padding: 9px 14px; border-radius: 10px; border: 2px solid var(--seal); background: #fff; color: var(--seal); font-weight: 600; cursor: pointer; }
     .pharma { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 15px; }
     #out:empty { display: none; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
     /* Explainer sections */
-    .sec { padding: 40px 0; border-top: 1px solid var(--line); }
-    .sec h2 { font-size: clamp(24px, 5vw, 32px); line-height: 1.2; margin: 0 0 6px; }
-    .sec .lead { color: var(--ink-2); margin: 0 0 22px; max-width: 60ch; }
+    .sec { padding: 56px 0; border-top: 1px solid var(--line); }
+    .sec h2 { font-size: clamp(26px, 5vw, 36px); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 8px; }
+    .sec .lead { color: var(--ink-2); margin: 0 0 26px; max-width: 60ch; }
     .bridge { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; position: relative; }
-    .bridge li { position: relative; padding: 0 0 22px 52px; }
-    .bridge li::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
-      display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 700; }
-    .bridge li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 38px; bottom: 4px; border-left: 2px solid var(--seal); }
-    .bridge h3 { margin: 4px 0 2px; font-size: 19px; }
+    .bridge li { position: relative; padding: 0 0 24px 56px; }
+    .bridge li::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center; color: #fff; font-weight: 800; background: linear-gradient(135deg, var(--night), var(--seal)); box-shadow: 0 0 0 5px var(--seal-bg); }
+    .bridge li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 46px; bottom: 4px; border-left: 2px dashed var(--seal); }
+    .bridge h3 { margin: 6px 0 2px; font-size: 19px; }
     .bridge p { margin: 0; color: var(--ink-2); max-width: 46ch; }
+
+    /* Built for Bharat: photo band with feature tiles */
+    .bharat { padding: 0 0 56px; }
+    .band { position: relative; min-height: 380px; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+    .band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,21,48,.7), rgba(12,21,48,0) 65%), linear-gradient(180deg, rgba(12,21,48,0) 30%, rgba(12,21,48,.9) 100%); }
+    .band .wrap { position: relative; width: 100%; padding-bottom: 90px; }
+    .band h2 { color: #fff; font-size: clamp(30px, 6vw, 48px); margin: 0; letter-spacing: -.015em; }
+    .band h2, .band p { text-shadow: 0 2px 12px rgba(12,21,48,.8); }
+    .band p { margin: 6px 0 0; color: #e6ebf8; max-width: 46ch; font-size: 18px; }
+    .tiles { position: relative; display: grid; gap: 14px; margin-top: -60px; }
+    .tile { background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 24px 48px -28px rgba(22,35,63,.55); border: 1px solid rgba(207,214,220,.7); }
+    .tile .ic { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--night), var(--seal)); }
+    .tile .ic svg { stroke: var(--mint); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .tile h3 { margin: 0 0 4px; font-size: 18px; }
+    .tile p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+
     .sources { display: grid; gap: 0; margin: 0; }
     .sources div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .sources dt { font-weight: 800; font-size: 22px; color: var(--seal); font-variant-numeric: tabular-nums; }
+    .sources dt { font-weight: 800; font-size: 24px; color: var(--seal); font-variant-numeric: tabular-nums; }
     .sources dd { margin: 0; }
     .never { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
     .never li { padding-left: 34px; position: relative; max-width: 60ch; }
     .never li::before { content: "✕"; position: absolute; left: 0; top: 0; width: 24px; height: 24px; display: grid; place-items: center;
       border-radius: 50%; background: var(--red-bg); color: var(--red); font-size: 13px; font-weight: 800; }
-    .help { background: var(--ink); color: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 14px; }
+    .help { position: relative; overflow: hidden; color: #fff; border-radius: 26px; padding: 28px; display: grid; gap: 16px;
+      background: radial-gradient(60% 90% at 100% 0%, rgba(79,209,181,.28), transparent 60%), linear-gradient(140deg, var(--night), var(--seal)); }
     .help h2 { color: #fff; } .help p { margin: 0; color: #c9d1e0; max-width: 52ch; }
-    .help a.call { display: inline-block; background: #fff; color: var(--ink); font-weight: 800; font-size: 22px; padding: 12px 18px; border-radius: 12px; text-decoration: none; }
+    .help a.call { display: inline-block; background: #fff; color: var(--night); font-weight: 800; font-size: 24px; padding: 12px 20px; border-radius: 14px; text-decoration: none; }
     .help a.web { color: #fff; }
-    footer { padding: 26px 0 40px; color: var(--ink-2); font-size: 14px; }
+    footer { padding: 30px 0 44px; color: var(--ink-2); font-size: 14px; }
     footer p { margin: 0 0 8px; max-width: 70ch; }
 
+    /* Reveal photos as they scroll in (only when JS runs and motion is allowed) */
+    .js [data-reveal] { transition: clip-path .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+    .js [data-reveal]:not(.in) { clip-path: inset(12% 12% 12% 12% round 28px); transform: scale(.97); }
+
+    @media (min-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 860px) {
       .nav { display: flex; } .langs { margin-left: 18px; }
-      .hero { grid-template-columns: 1.05fr 1fr; align-items: center; padding: 56px 0 18px; gap: 40px; }
+      .land { padding: 72px 0 140px; }
+      .land-grid { grid-template-columns: 1.15fr 1fr; gap: 56px; }
+      .problem { padding: 40px 0 80px; }
+      .problem .wrap { grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+      .who { right: -36px; }
+      .hero { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px; }
       .strip { padding: 18px; }
       .pocket { min-height: 132px; font-size: 17px; }
       .tool { grid-template-columns: 1.05fr 1fr; align-items: start; gap: 40px; }
-      .tool .panels { order: 2; } .tool .results { order: 1; position: sticky; top: 76px; }
+      .tool .panels { order: 2; } .tool .results { order: 1; position: sticky; top: 80px; }
       .bridge { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-      .bridge li { padding: 52px 0 0; }
-      .bridge li:not(:last-child)::after { left: 40px; right: -24px; top: 17px; bottom: auto; border-left: 0; border-top: 2px solid var(--seal); }
-      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-      .help { grid-template-columns: 1.4fr 1fr; align-items: center; padding: 32px; }
+      .bridge li { padding: 58px 0 0; }
+      .bridge li:not(:last-child)::after { left: 50px; right: -18px; top: 19px; bottom: auto; border-left: 0; border-top: 2px dashed var(--seal); }
+      .band { min-height: 460px; }
+      .tiles { grid-template-columns: repeat(4, 1fr); }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+      .help { grid-template-columns: 1.4fr 1fr; align-items: center; padding: 40px; }
     }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+    @media (max-width: 420px) { .float.f1 { right: -6px; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .scan, .reading { display: none; } .tags span { opacity: 1; } .sheet { transform: none; }
+      .js [data-reveal]:not(.in) { clip-path: none; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -137,7 +262,7 @@
   <header class="top">
     <div class="wrap">
       <a class="brand" href="#">
-        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="9" width="30" height="16" rx="8" fill="#27408b"/><path d="M17 9h7a8 8 0 0 1 0 16h-7z" fill="#dde2e7"/><path d="M4 30c5-6 21-6 26 0" stroke="#16233f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="9" width="30" height="16" rx="8" fill="#4fd1b5"/><path d="M17 9h7a8 8 0 0 1 0 16h-7z" fill="#e7ebf6"/><path d="M4 30c5-6 21-6 26 0" stroke="#9db0ff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
         <span>दवा सेतू<small>Dawa Setu</small></span>
       </a>
       <nav class="nav" aria-label="Sections">
@@ -150,69 +275,127 @@
   </header>
   <p class="offline" id="offline" hidden data-t="offline"></p>
 
-  <main id="check">
-    <div class="wrap">
-      <section class="hero">
-        <div>
+  <main>
+    <section class="land">
+      <div class="wrap land-grid">
+        <div class="land-copy">
           <h1 data-t="heroQ"></h1>
           <p data-t="heroSub"></p>
+          <div class="cta">
+            <a class="btn-main" href="#check"><span data-t="ctaCheck"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            <a class="btn-ghost" href="#how" data-t="ctaHow"></a>
+          </div>
+          <dl class="stats">
+            <div><dt>705</dt><dd data-t="stat1"></dd></div>
+            <div><dt>7,521</dt><dd data-t="stat2"></dd></div>
+          </dl>
         </div>
-        <div class="strip" role="tablist" aria-label="Ways to check">
-          <div class="cell"><button class="pocket" role="tab" data-panel="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="pkPhoto"></span></button></div>
-          <div class="cell"><button class="pocket" role="tab" data-panel="msg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-t="pkMsg"></span></button></div>
-          <div class="cell"><button class="pocket" role="tab" data-panel="combo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg><span data-t="pkName"></span></button></div>
-          <div class="cell"><button class="pocket" role="tab" data-panel="batch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/></svg><span data-t="pkBatch"></span></button></div>
-        </div>
-      </section>
-
-      <section class="tool">
-        <div class="panels">
-          <form id="photo" class="panel" role="tabpanel">
-            <h2 data-t="photoTitle"></h2>
-            <p class="small" data-t="photoHint"></p>
-            <label class="submit photo-btn" for="pic"><span data-t="takePhoto"></span></label>
-            <input id="pic" type="file" accept="image/*" capture="environment" hidden>
-          </form>
-
-          <form id="msg" class="panel" role="tabpanel" hidden>
-            <h2 data-t="msgTitle"></h2>
-            <p class="small" data-t="msgHint"></p>
-            <label for="claim" data-t="msgLabel"></label>
-            <textarea id="claim" name="claim" placeholder="🚨 सरकारने पॅरासिटामॉलवर बंदी घातली आहे. हा मेसेज सर्वांना पाठवा!"></textarea>
-            <div class="chips"><label class="btn2" for="shot" style="margin:0"><span data-t="msgShot"></span></label><span class="small" id="shotName"></span></div>
-            <input id="shot" type="file" accept="image/*" hidden>
-            <button class="submit" data-t="checkMsg"></button>
-          </form>
-
-          <form id="combo" class="panel" role="tabpanel" hidden>
-            <h2 data-t="comboTitle"></h2>
-            <label for="ing" data-t="ingLabel"></label>
-            <div class="row">
-              <input id="ing" name="ing" autocomplete="off" placeholder="Nimesulide + Paracetamol" required>
-              <button type="button" id="mic" class="mic" hidden aria-label="Speak">🎤</button>
+        <div class="stage" aria-hidden="true">
+          <div class="phone">
+            <div class="screen">
+              <div class="cam">
+                <img src="/img/strip.webp" width="480" height="560" alt="" data-alt="altStrip" fetchpriority="high">
+                <div class="frame"></div>
+                <div class="scan"></div>
+                <div class="reading"><i></i><span data-t="demoRead"></span></div>
+                <div class="tags"><span>Nimesulide</span><span>Paracetamol</span></div>
+              </div>
+              <div class="skel"><i></i><i></i><i></i></div>
+              <div class="sheet">
+                <div class="verdict">
+                  <b><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#b3261e"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span data-t="demoBan"></span></b>
+                  <span>S.O. 2394(E), 02.06.2023</span>
+                </div>
+                <div class="fakebtn"></div>
+              </div>
             </div>
-            <p class="small" id="micHint" hidden data-t="micHint"></p>
-            <label for="form" data-t="formLabel"></label>
-            <input id="form" name="form" autocomplete="off" placeholder="Tablet / Syrup">
-            <label for="brand" data-t="brandLabel"></label>
-            <input id="brand" name="brand" autocomplete="off" placeholder="Dolo 650">
-            <button class="submit" data-t="check"></button>
-          </form>
+          </div>
+          <div class="float f1"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/></svg><span data-t="stat3"></span></div>
+        </div>
+      </div>
+    </section>
 
-          <form id="batch" class="panel" role="tabpanel" hidden>
-            <h2 data-t="batchTitle"></h2>
-            <label for="bno" data-t="batchLabel"></label>
-            <input id="bno" name="bno" autocomplete="off" placeholder="GTF2281A" required>
-            <label for="maker" data-t="makerLabel"></label>
-            <input id="maker" name="maker" autocomplete="off" placeholder="Mfd. by ...">
-            <button class="submit" data-t="checkBatch"></button>
-          </form>
+    <section class="problem">
+      <div class="wrap">
+        <figure class="pic">
+          <img src="/img/worry.webp" width="560" height="680" loading="lazy" alt="" data-alt="altWorry" data-reveal>
+          <div class="who"><strong>1 / 10</strong><p data-t="probWho"></p><small data-t="probWhoSrc"></small></div>
+        </figure>
+        <div class="kicker">
+          <h2 data-t="probTitle"></h2>
+          <p class="lead" data-t="probLead"></p>
+          <ul class="facts">
+            <li><b>7,521</b><span data-t="probCdsco"></span></li>
+            <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.01"/></svg></span><span data-t="probMsg"></span></li>
+          </ul>
         </div>
-        <div class="results">
-          <section id="out" aria-live="polite"></section>
-          <section id="meds" hidden></section>
-        </div>
-      </section>
+      </div>
+    </section>
+
+    <div class="checker" id="check">
+      <div class="wrap">
+        <section class="hero">
+          <div>
+            <h2 data-t="checkTitle"></h2>
+            <p data-t="checkLead"></p>
+          </div>
+          <div class="strip" role="tablist" aria-label="Ways to check">
+            <div class="cell"><button class="pocket" role="tab" data-panel="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="pkPhoto"></span></button></div>
+            <div class="cell"><button class="pocket" role="tab" data-panel="msg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-t="pkMsg"></span></button></div>
+            <div class="cell"><button class="pocket" role="tab" data-panel="combo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg><span data-t="pkName"></span></button></div>
+            <div class="cell"><button class="pocket" role="tab" data-panel="batch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/></svg><span data-t="pkBatch"></span></button></div>
+          </div>
+        </section>
+
+        <section class="tool">
+          <div class="panels">
+            <form id="photo" class="panel" role="tabpanel">
+              <h2 data-t="photoTitle"></h2>
+              <p class="small" data-t="photoHint"></p>
+              <label class="submit photo-btn" for="pic"><span data-t="takePhoto"></span></label>
+              <input id="pic" type="file" accept="image/*" capture="environment" hidden>
+            </form>
+
+            <form id="msg" class="panel" role="tabpanel" hidden>
+              <h2 data-t="msgTitle"></h2>
+              <p class="small" data-t="msgHint"></p>
+              <label for="claim" data-t="msgLabel"></label>
+              <textarea id="claim" name="claim" placeholder="🚨 सरकारने पॅरासिटामॉलवर बंदी घातली आहे. हा मेसेज सर्वांना पाठवा!"></textarea>
+              <div class="chips"><label class="btn2" for="shot" style="margin:0"><span data-t="msgShot"></span></label><span class="small" id="shotName"></span></div>
+              <input id="shot" type="file" accept="image/*" hidden>
+              <button class="submit" data-t="checkMsg"></button>
+            </form>
+
+            <form id="combo" class="panel" role="tabpanel" hidden>
+              <h2 data-t="comboTitle"></h2>
+              <label for="ing" data-t="ingLabel"></label>
+              <div class="row">
+                <input id="ing" name="ing" autocomplete="off" placeholder="Nimesulide + Paracetamol" required>
+                <button type="button" id="mic" class="mic" hidden aria-label="Speak">🎤</button>
+              </div>
+              <p class="small" id="micHint" hidden data-t="micHint"></p>
+              <label for="form" data-t="formLabel"></label>
+              <input id="form" name="form" autocomplete="off" placeholder="Tablet / Syrup">
+              <label for="brand" data-t="brandLabel"></label>
+              <input id="brand" name="brand" autocomplete="off" placeholder="Dolo 650">
+              <button class="submit" data-t="check"></button>
+            </form>
+
+            <form id="batch" class="panel" role="tabpanel" hidden>
+              <h2 data-t="batchTitle"></h2>
+              <label for="bno" data-t="batchLabel"></label>
+              <input id="bno" name="bno" autocomplete="off" placeholder="GTF2281A" required>
+              <label for="maker" data-t="makerLabel"></label>
+              <input id="maker" name="maker" autocomplete="off" placeholder="Mfd. by ...">
+              <button class="submit" data-t="checkBatch"></button>
+            </form>
+          </div>
+          <div class="results">
+            <section id="out" aria-live="polite"></section>
+            <section id="meds" hidden></section>
+          </div>
+        </section>
+      </div>
     </div>
 
     <section class="sec" id="how">
@@ -224,6 +407,21 @@
           <li data-n="2"><h3 data-t="how2t"></h3><p data-t="how2"></p></li>
           <li data-n="3"><h3 data-t="how3t"></h3><p data-t="how3"></p></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="bharat">
+      <div class="band">
+        <img src="/img/village.webp" width="1200" height="560" loading="lazy" alt="" data-alt="altVillage">
+        <div class="wrap"><h2 data-t="bharatTitle"></h2><p data-t="bharatLead"></p></div>
+      </div>
+      <div class="wrap">
+        <div class="tiles">
+          <div class="tile"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h3 data-t="b1t"></h3><p data-t="b1"></p></div>
+          <div class="tile"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/></svg></span><h3 data-t="b2t"></h3><p data-t="b2"></p></div>
+          <div class="tile"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9M7.5 3v2M5 5c0 4 3 7 6 8M10 5c-1 4-4 7-7 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg></span><h3 data-t="b3t"></h3><p data-t="b3"></p></div>
+          <div class="tile"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3 data-t="b4t"></h3><p data-t="b4"></p></div>
+        </div>
       </div>
     </section>
 
@@ -264,6 +462,7 @@
     <div class="wrap">
       <p data-t="privacy"></p>
       <p data-t="dataNote"></p>
+      <p data-t="credits"></p>
       <p><a href="https://github.com/AtharvaError/Dawa_Setu" target="_blank" rel="noopener" data-t="footCode"></a></p>
     </div>
   </footer>

@@ -67,7 +67,7 @@ photo / voice / typed text
 | Ask the pharmacist (spoken request + English evidence panel) | ✅ **Real** (Web Speech) |
 | Offline photo reading | ✅ **Real**: tesseract.js OCR on the phone (less accurate than the AI) |
 | Voice in (mr-IN / hi-IN / en-IN) and read-aloud verdicts | ✅ **Real**: the browser's Web Speech API. Needs Chrome on Android; voice input needs a connection |
-| Website: blister-strip home with four tools, how-it-works, sources, help | ✅ **Real**: plain HTML/CSS, no framework, no web fonts (Android's own Devanagari font), so it stays light on 3G and works offline |
+| Website: landing page (animated phone demo, the problem with a WHO figure, Built for Bharat), then the four-tool checker, how it works, sources, help | ✅ **Real**: plain HTML/CSS, no framework, no web fonts. Three Unsplash photos (WebP, ~200 KB total, two lazy-loaded) cached for offline. Animations stop under "reduce motion" |
 | Offline mode (PWA) | ✅ **Real**: a service worker keeps the app and all the lists on the phone after the first visit |
 | Marathi / Hindi / English interface | ✅ **Real**, hand-written strings, no machine translation at run time |
 | WhatsApp bot | ⏸️ **Built and tested, not live.** `api/whatsapp-meta.js` (Meta Cloud API, signed webhooks, photo + text) passes its tests. Meta locked the business portfolio (error 131031) and only delivers to published apps, so there's no live number. A review has been requested. |
@@ -100,7 +100,7 @@ Sample data: none needed. The demo inputs are below.
 ## Built for Bharat
 - **Language:** Marathi first, plus Hindi and English. One tap switches; the choice is remembered.
 - **Voice:** a mic for input, and 🔊 on every verdict reads it aloud (Marathi, falling back to a Hindi voice if the phone has none).
-- **Slow internet:** the first load is about **106 KB** (2–3 s on slow 3G). Photos are shrunk to ~1200 px JPEG on the phone before upload. The 500 KB alert list loads only when someone checks a batch.
+- **Slow internet:** the first load is about **160 KB** with the hero photo (3–4 s on slow 3G); the two other photos load only when scrolled to. Photos are shrunk to ~1200 px JPEG on the phone before upload. The 500 KB alert list loads only when someone checks a batch.
 - **Offline:** after one visit, name checks, batch checks and on-phone OCR all work in airplane mode.
 - **Low-end phones:** plain HTML and JavaScript; no framework, no login.
 
