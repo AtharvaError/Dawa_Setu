@@ -2,10 +2,11 @@
 // The AI only copies what is printed on the pack. The verdict always comes from shared/matcher.js and the government data.
 // The photo is passed through and never stored or logged.
 
-// Both speak the OpenAI chat-completions format. OpenAI is used when its key is set, else the Experiential Labs gateway.
-const provider = () => process.env.OPENAI_API_KEY
-  ? { url: 'https://api.openai.com/v1/chat/completions', key: process.env.OPENAI_API_KEY, model: process.env.OPENAI_MODEL || 'gpt-5-mini' }
-  : { url: 'https://api.experientiallabs.ai/v1/chat/completions', key: process.env.EXPLABS_API_KEY, model: process.env.EXPLABS_MODEL || 'gpt-6-luna' };
+// Both speak the OpenAI chat-completions format. OpenAI first when its key is set, then the Experiential Labs gateway.
+const providers = () => [
+  { url: 'https://api.openai.com/v1/chat/completions', key: process.env.OPENAI_API_KEY, model: process.env.OPENAI_MODEL || 'gpt-5-mini' },
+  { url: 'https://api.experientiallabs.ai/v1/chat/completions', key: process.env.EXPLABS_API_KEY, model: process.env.EXPLABS_MODEL || 'gpt-6-luna' },
+].filter(p => p.key);
 const MAX_CHARS = 1_500_000; // the browser shrinks photos to ~1200 px, well under this
 const recent = new Map(); // ponytail: per-instance limit of 10/min per IP; move to a shared store if abuse shows up
 
@@ -37,7 +38,7 @@ export async function POST(request) {
   if (mine.length >= 10) return Response.json({ ok: false, error: 'rate_limited' }, { status: 429 });
   recent.set(ip, [...mine, now]);
 
-  if (!provider().key) return Response.json({ ok: false, error: 'no_key' }, { status: 503 });
+  if (!providers().length) return Response.json({ ok: false, error: 'no_key' }, { status: 503 });
   const body = await request.json().catch(() => ({}));
   const image = body.image;
   if (typeof image !== 'string' || image.length > MAX_CHARS || !/^data:image\/(jpeg|png|webp);base64,/.test(image)) {
@@ -51,7 +52,15 @@ export async function POST(request) {
 
 // Shared with the WhatsApp bot. Returns { label, model } or { error, upstream? }.
 export async function readLabel(image, timeoutMs = 25_000) {
-  const { url, key, model } = provider();
+  let out = { error: 'no_key' };
+  for (const p of providers()) { // a wrong model name or empty quota on one provider falls through to the next
+    out = await askOne(p, image, timeoutMs);
+    if (!out.error || out.error === 'unreadable') return out;
+  }
+  return out;
+}
+
+async function askOne({ url, key, model }, image, timeoutMs) {
   const r = await fetch(url, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -61,7 +70,7 @@ export async function readLabel(image, timeoutMs = 25_000) {
     }),
     signal: AbortSignal.timeout(timeoutMs),
   }).catch(() => null);
-  // 402 from the gateway usually means its card verification is pending; 429 from OpenAI means no credit/quota.
+  // 404 = model not available to this key; 402 = gateway card check pending; 429 = no quota.
   if (!r || !r.ok) return { error: 'ai_unavailable', upstream: r?.status ?? 0 };
 
   const data = await r.json().catch(() => ({}));
