@@ -49,6 +49,7 @@ function setLang(l) {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   if (typeof renderMeds === 'function') renderMeds();
   if (liveRows.length) renderLive();
+  renderShots();
   if (last) last();
 }
 
@@ -219,31 +220,59 @@ async function readOnPhone(images) { // fallback when offline or the AI is unava
 
 // Several photos of one pack (front, back, sides) are read together, so the ingredients and the batch number can be on different sides.
 const MAX_SHOTS = 4;
-let shots = [];
+let shots = [], photoBusy = false, photoReading = false;
+const photoSubmit = Object.assign(document.createElement('button'), {
+  type: 'submit', id: 'submitShots', className: 'submit', hidden: true, disabled: true
+});
+$('#addShots').after(photoSubmit);
+const submitPhotoText = { mr: 'फोटो तपासा', hi: 'फ़ोटो जाँचें', en: 'Submit photos for checking' };
 function renderShots() {
   $('#shots').hidden = !shots.length;
   $('#shots').innerHTML = shots.map((s, i) => `<figure><img src="${s}" alt="${t('photoN')} ${i + 1}"><button type="button" data-drop="${i}" aria-label="${t('removePhoto')} ${i + 1}">×</button></figure>`).join('');
   $('#addShots').hidden = shots.length >= MAX_SHOTS;
   $('#picLabel').dataset.t = shots.length ? 'addPhoto' : 'takePhoto';
   $('#picLabel').textContent = t($('#picLabel').dataset.t);
+  $('#photo [data-pick="pic"]').className = shots.length ? 'btn2 gal photo-btn' : 'submit photo-btn';
+  photoSubmit.hidden = !shots.length;
+  photoSubmit.disabled = photoBusy || !shots.length;
+  photoSubmit.textContent = photoReading ? t('reading') : (submitPhotoText[lang] || submitPhotoText.en);
+  photoSubmit.style.opacity = photoBusy ? '0.65' : '';
+  $('#photo').setAttribute('aria-busy', String(photoBusy));
+  document.querySelectorAll('#photo [data-pick], #shots [data-drop]').forEach(b => { b.disabled = photoBusy; });
 }
 async function addShots(e) {
   const files = [...e.target.files].slice(0, MAX_SHOTS - shots.length);
   e.target.value = '';
-  if (!files.length) return;
-  show(`<p>${t('reading')}</p>`);
-  try { for (const f of files) shots.push(await shrink(f)); } catch {}
+  if (!files.length || photoBusy) return;
+  photoBusy = true;
   renderShots();
-  readShots();
+  let added = 0;
+  try {
+    for (const f of files) {
+      try { shots.push(await shrink(f)); added++; } catch {}
+    }
+    if (added) { last = null; $('#out').innerHTML = ''; }
+    if (added !== files.length) { last = () => show(`<p class="note">${t('photoFail')}</p>`); last(); }
+  } finally { photoBusy = false; renderShots(); }
 }
 document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => $('#' + b.dataset.pick).click()));
 $('#pic').addEventListener('change', addShots);
 $('#gal').addEventListener('change', addShots);
 $('#shots').addEventListener('click', e => {
-  const b = e.target.closest('[data-drop]'); if (!b) return;
+  const b = e.target.closest('[data-drop]'); if (!b || photoBusy) return;
   shots.splice(+b.dataset.drop, 1);
+  last = null; $('#out').innerHTML = '';
   renderShots();
-  if (shots.length) readShots(); else { last = null; $('#out').innerHTML = ''; }
+});
+$('#photo').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!shots.length || photoBusy) return;
+  photoBusy = photoReading = true;
+  last = null;
+  renderShots();
+  try { await readShots(); }
+  catch { last = () => show(`<p class="note">${t('photoFail')}</p>`); last(); }
+  finally { photoBusy = photoReading = false; renderShots(); }
 });
 
 async function readShots() {
