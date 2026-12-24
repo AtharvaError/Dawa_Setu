@@ -98,6 +98,9 @@ function renderCombo(ingredients, form, brand) {
       <div class="pharma" hidden><b>${t('pharmaTitle')}</b><br>Ingredients: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}
       ${r.hits.slice(0, 3).map(h => `<br>• ${esc(h.row.notice)} (${ddmmyyyy(h.row.date)}): ${esc(h.row.text)}${h.row.condition ? ' — ' + esc(h.row.condition) : ''}`).join('')}
       <br><span class="small">Source: CDSCO / Gazette of India. Please check the pack against this order.</span></div>` : '';
+  // "Not sure" (usually a brand name like Dolo 650): the composition is printed on the back of the strip, so offer the camera.
+  // A photo taken here joins any earlier one of the same pack and both are read together.
+  const back = r.level === 'unsure' ? `<div class="chips"><button type="button" data-backphoto>${t('backPhoto')}</button></div>` : '';
   const save = r.input.length && r.level !== 'unsure' ? `<div class="chips"><button type="button" data-save>${t('save')}</button></div>` : '';
   const shown = r.level === 'banned' ? r.hits.filter(h => h.level === 'banned') : r.hits; // an exact ban hides the near-misses
   const hits = shown.slice(0, 5).map(h => `<div class="hit">
@@ -111,7 +114,7 @@ function renderCombo(ingredients, form, brand) {
   const qr = brand && m.h2Check(brand);
   return ask + `<div class="result ${r.level}">${speakBtn(r.level)}<h3>${t(r.level)}</h3><p>${t('say_' + r.level)}</p>
       <p class="small">${t('youTyped')}: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}${r.unknown?.length ? ` · ${t('notKnown')}: ${esc(r.unknown.join(', '))}` : ''}</p>
-      ${hits}${r.level === 'banned' ? nextSteps() : ''}${pharma}${save}</div>
+      ${hits}${r.level === 'banned' ? nextSteps() : ''}${pharma}${back}${save}</div>
     ${qr ? `<div class="result info"><h3>${t('h2Title')}: ${esc(qr.brand)}</h3><p>${t('h2Say')}</p>
       <p class="small">${esc(qr.notice)} · ${ddmmyyyy(qr.date)}</p></div>` : ''}
     ${['banned', 'close', 'stayed'].includes(r.level) ? altCard(r.input) : ''}`;
@@ -263,7 +266,9 @@ $('#out').addEventListener('click', e => {
   if ('save' in d && current) { saveMed(current); b.replaceWith(Object.assign(document.createElement('p'), { className: 'saved', textContent: t('savedOk') })); }
   if ('share' in d) navigator.share ? navigator.share({ text: d.share }).catch(() => {}) : open('https://wa.me/?text=' + encodeURIComponent(d.share));
   if ('go' in d) { openPanel('photo'); $('#check').scrollIntoView({ behavior: 'smooth' }); }
+  if ('backphoto' in d) backPhoto();
 });
+function backPhoto() { openPanel('photo'); $('#check').scrollIntoView({ behavior: 'smooth' }); $('#pic').click(); }
 
 // My medicines: saved on this phone only. Each visit re-checks them against the current lists and shows any new order.
 // ?asof=2025-01-01 saves as if checked on that date (demo: a later real notice then shows up as new).
@@ -372,7 +377,7 @@ setLang(lang);
 document.documentElement.classList.add('js');
 const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: .25 });
 document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
-mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy, count, listen: SR ? listen : null });
+mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy, count, listen: SR ? listen : null, photo: backPhoto });
 
 // Live line: today's checks across all users, pushed by Neon Realtime (no polling). Online only; the SDK loads on demand.
 // ponytail: the sealed query is for the day the page opened; it rolls over on the next page load.

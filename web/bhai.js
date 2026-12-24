@@ -84,7 +84,7 @@ export async function readName(name, send = fetch) {
   } catch { return []; }
 }
 
-export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate, count = () => {}, listen = null }) {
+export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate, count = () => {}, listen = null, photo = null }) {
   const panel = document.createElement('section'); // a .panel: opened from its own pocket like the other tools
   panel.className = 'panel'; panel.hidden = true;
   panel.id = 'bhai';
@@ -211,16 +211,17 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     }
     pack = evidence = null;
     const route = routeCheck(m, text, navigator.onLine);
-    if (route.action === 'cannot') return answer(w[16]);
+    const backPhoto = photo ? [[translate('backPhoto'), photo]] : [];
+    if (route.action === 'cannot') return answer(w[16], backPhoto);
     if (route.action === 'confirm') return confirm(route.names, route.form);
-    if (route.action === 'retype') return answer(w[9]);
+    if (route.action === 'retype') return answer(w[9], backPhoto);
     answer(w[9] + '\n' + w[19], [[w[14], async () => {
       if (id !== turn) return;
       nav.replaceChildren(); button(w[4], reset);
       const names = await readName(text);
       if (id !== turn) return;
       if (aiNamesOk(m, names, route.parts)) confirm(names, route.form);
-      else answer(w[16]);
+      else answer(w[16], backPhoto); // a brand or unreadable name: read the back of the strip instead
     }]]);
   }
   form.onsubmit = e => {
