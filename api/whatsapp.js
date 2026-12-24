@@ -65,29 +65,38 @@ const xml = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&g
 const twiml = text => new Response(`<?xml version="1.0" encoding="UTF-8"?><Response><Message>${xml(text)}</Message></Response>`,
   { headers: { 'Content-Type': 'text/xml; charset=utf-8' } });
 
+// Shared by the Twilio and Meta webhooks: message text (+ an optional photo loader) -> reply text.
+export async function answer(text, loadImage = null) {
+  const lang = pickLang(text);
+  const m = await getMatcher();
+  if (loadImage) {
+    const image = await loadImage().catch(() => null);
+    const read = image ? await readLabel(image, 11_000) : { error: 'no_image' };
+    const label = read.label;
+    const ingredients = (label?.ingredients || []).map(i => i.name);
+    if (!label || label.legible === false || (!ingredients.length && !label.batch)) return T[lang].waNoRead;
+    const note = `🤖 ${T[lang].waRead}: ${ingredients.join(' + ') || '—'}${label.batch ? ` · Batch ${label.batch}` : ''}\n${T[lang].waCheck}`;
+    return reply(m, lang, { ingredients, form: label.form || '', brand: label.brand || '', batch: label.batch || '', maker: label.manufacturer || '', note });
+  }
+  const found = m.readLabelText(text);
+  const ingredients = found.ingredients.length ? found.ingredients : (text.includes('+') ? parseIngredients(text) : []);
+  return reply(m, lang, { ingredients, form: found.form || '', batch: found.batch || '', maker: found.manufacturer || '' });
+}
+
+// Bytes -> data URL for the label reader; WhatsApp photos are usually well under 1 MB.
+export const toDataUrl = async (res, type) => {
+  const bytes = res?.ok ? Buffer.from(await res.arrayBuffer()) : null;
+  return bytes && bytes.length < 5_000_000 ? `data:${type};base64,${bytes.toString('base64')}` : null;
+};
+
 export async function POST(request) {
   const { TWILIO_ACCOUNT_SID: sid, TWILIO_AUTH_TOKEN: token } = process.env;
   if (!token) return new Response('not configured', { status: 503 });
   const params = Object.fromEntries(new URLSearchParams(await request.text()));
   if (!validSignature(request.url, params, request.headers.get('x-twilio-signature'), token)) return new Response('forbidden', { status: 403 });
-
-  const text = params.Body || '';
-  const lang = pickLang(text);
-  const m = await getMatcher();
-
-  if (Number(params.NumMedia) > 0 && /^image\//.test(params.MediaContentType0 || '')) {
-    const img = await fetch(params.MediaUrl0, { headers: { Authorization: 'Basic ' + Buffer.from(`${sid}:${token}`).toString('base64') } }).catch(() => null);
-    const bytes = img?.ok ? Buffer.from(await img.arrayBuffer()) : null;
-    const read = bytes && bytes.length < 5_000_000
-      ? await readLabel(`data:${params.MediaContentType0};base64,${bytes.toString('base64')}`, 11_000) : { error: 'no_image' };
-    const label = read.label;
-    const ingredients = (label?.ingredients || []).map(i => i.name);
-    if (!label || label.legible === false || (!ingredients.length && !label.batch)) return twiml(T[lang].waNoRead);
-    const note = `🤖 ${T[lang].waRead}: ${ingredients.join(' + ') || '—'}${label.batch ? ` · Batch ${label.batch}` : ''}\n${T[lang].waCheck}`;
-    return twiml(reply(m, lang, { ingredients, form: label.form || '', brand: label.brand || '', batch: label.batch || '', maker: label.manufacturer || '', note }));
-  }
-
-  const found = m.readLabelText(text);
-  const ingredients = found.ingredients.length ? found.ingredients : (text.includes('+') ? parseIngredients(text) : []);
-  return twiml(reply(m, lang, { ingredients, form: found.form || '', batch: found.batch || '', maker: found.manufacturer || '' }));
+  const type = params.MediaContentType0 || '';
+  const photo = Number(params.NumMedia) > 0 && /^image\//.test(type)
+    ? async () => toDataUrl(await fetch(params.MediaUrl0, { headers: { Authorization: 'Basic ' + Buffer.from(`${sid}:${token}`).toString('base64') } }), type)
+    : null;
+  return twiml(await answer(params.Body || '', photo));
 }
