@@ -26,3 +26,9 @@ test('numbers and email addresses stay out of spelling lookup', async () => {
   for (const text of ['1234567890','someone@example.com']) await readName(text,()=>{calls++});
   assert.equal(calls,0);
 });
+
+test('naming a medicine turns "is it safe?" into a ban check; dose questions stay refused', () => {
+  assert.equal(intent('kya paracetamol aur nimesulide safe hai', true), 'check');
+  assert.equal(intent('is it safe?'), 'advice');
+  assert.equal(intent('paracetamol kitni leni hai', true), 'advice');
+});

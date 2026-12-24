@@ -42,8 +42,10 @@ const words = {
   ]
 };
 
-export function intent(text) {
-  if (/\b(dos(e|age)|how (many|much to take)|safe|take|pregnan\w*|treat\w*|cure|symptoms?|side effects?|lena|khau|kitni|interaction\w*)\b|डोस|खुराक|उपचार|सुरक्षित|लेना|घ्याव|दुष्परिणाम|इलाज/i.test(text)) return 'advice';
+// hasNames: the text names a medicine. "Is paracetamol + nimesulide safe?" is then a ban check, not a request for advice.
+export function intent(text, hasNames = false) {
+  if (/\b(dos(e|age)|how (many|much to take)|take|pregnan\w*|treat\w*|cure|symptoms?|side effects?|lena|khau|kitni|interaction\w*)\b|डोस|खुराक|उपचार|लेना|घ्याव|दुष्परिणाम|इलाज/i.test(text)) return 'advice';
+  if (!hasNames && /\bsafe\b|सुरक्षित/i.test(text)) return 'advice';
   if (/^(source|why|proof|notice|स्रोत|पुरावा|क्यों|का)\??$/i.test(text)) return 'source';
   if (/^(batch|lot|बैच|बॅच)(?=$|[\s:#-])/i.test(text)) return 'batch';
   if (/\b(price|cost|mrp|daam|kimat)\b|किंमत|कीमत|दाम|भाव/i.test(text)) return 'price';
@@ -65,21 +67,20 @@ export async function readName(name, send = fetch) {
 }
 
 export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate }) {
-  const panel = document.createElement('details');
+  const panel = document.createElement('section'); // a .panel: opened from its own pocket like the other tools
+  panel.className = 'panel'; panel.hidden = true;
   panel.id = 'bhai';
   panel.innerHTML = `<style>
-    #bhai{margin:12px 0;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-    #bhai summary{padding:13px 16px;color:var(--brand);font-weight:700;cursor:pointer}
-    #bhai form{margin:0;border:0;padding:0 12px 12px}
+    #bhai form{margin:8px 0 0;border:0;padding:0}
     #bhai [role=log]{max-height:44vh;overflow:auto;overscroll-behavior:contain;background:#f6f8f5;padding:8px;border-radius:10px}
     #bhai p{margin:6px 0;white-space:pre-line;overflow-wrap:anywhere;font-size:16px}
     #bhai .mine{background:#dcf1e7;border-radius:12px 12px 0 12px;padding:8px 12px;width:fit-content;max-width:90%;margin-left:auto}
-    #bhai button{font:inherit;font-size:15px;min-height:44px;padding:6px 10px;border:1px solid #b4d0c1;border-radius:12px;background:white;color:var(--brand);cursor:pointer}
+    #bhai button{font:inherit;font-size:15px;min-height:44px;padding:6px 10px;border:1px solid #b4d0c1;border-radius:12px;background:white;color:var(--seal);cursor:pointer}
     #bhai nav,#bhai .compose{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
     #bhai input{min-width:0;flex:1;width:auto;margin:0;font-size:16px}
-    #bhai button[type=submit]{background:var(--brand);color:white}
-    #bhai a{display:block;color:var(--brand);padding:6px 0}
-    </style><summary></summary><form><div role="log" aria-live="polite"></div><nav></nav>
+    #bhai button[type=submit]{background:var(--seal);color:white}
+    #bhai a{display:block;color:var(--seal);padding:6px 0}
+    </style><h2></h2><form><div role="log" aria-live="polite"></div><nav></nav>
     <div class="compose"><input maxlength="220" autocomplete="off" required><button type="submit"></button></div></form>`;
   document.querySelector('#photo').before(panel);
   const form = panel.querySelector('form'), input = form.querySelector('input');
@@ -113,7 +114,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
   function reset() {
     turn++; pending = pack = evidence = null;
     w = words[document.documentElement.lang] || words.en;
-    panel.querySelector('summary').textContent = w[0];
+    panel.querySelector('h2').textContent = w[0];
     input.placeholder = w[2]; input.setAttribute('aria-label', w[2]); input.value = '';
     form.querySelector('button[type=submit]').textContent = w[3];
     log.replaceChildren(); answer(w[1]);
@@ -149,7 +150,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
   async function ask(text) {
     const id = ++turn;
     line(text, true);
-    const kind = intent(text);
+    const kind = intent(text, matcher().readLabelText(text).ingredients.length > 0 || /[\u0900-\u097F]/.test(text));
     if (kind === 'advice') { pending = pack = evidence = null; return answer(w[15]); }
     if (kind === 'source' && !pending) return sources();
     if (pending === 'form' && /^(dispersible tablets?|tablets?|capsules?|injection|syrup|suspension|drops|cream|gel|ointment|oral liquid)$/i.test(text)) return check(pack, text);
@@ -188,16 +189,18 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     pack = evidence = null;
     // Never silently drop an unknown component of an explicitly joined list.
     const parts = text.split(/\s*[+,&]\s*|\s+and\s+/i);
-    if (parts.length > 1 && parts.some(s => !m.readLabelText(s).ingredients.length)) return answer(w[16]);
+    // A part in Hindi script goes to the AI reader below; any other unreadable part blocks a verdict.
+    if (parts.length > 1 && parts.some(s => !m.readLabelText(s).ingredients.length && !/[\u0900-\u097F]/.test(s))) return answer(w[16]);
     const found = m.readLabelText(text);
-    if (found.ingredients.length) return confirm(found.ingredients, found.form);
+    // Confirm only a complete read: "paracetamol aur निमेसुलाइड" must not be offered as just paracetamol.
+    if (found.ingredients.length && !m.checkCombo(parts).unknown.length) return confirm(found.ingredients, found.form);
     if (!/^[\p{L}\p{M} +.-]{2,80}$/u.test(text) || !navigator.onLine) return answer(w[9]);
     answer(w[9] + '\n' + w[19], [[w[14], async () => {
       if (id !== turn) return;
       nav.replaceChildren(); button(w[4], reset);
       const names = await readName(text);
       if (id !== turn) return;
-      if (names.length && names.every(n => m.aboutIngredient(n).known)) confirm(names, found.form);
+      if (names.length >= parts.length && names.every(n => m.aboutIngredient(n).known)) confirm(names, found.form);
       else answer(w[16]);
     }]]);
   }
