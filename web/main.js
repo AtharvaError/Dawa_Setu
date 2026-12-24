@@ -56,10 +56,31 @@ function setLang(l) {
 const VOICE_LANG = { mr: 'mr-IN', hi: 'hi-IN', en: 'en-IN' };
 const speakBtn = key => 'speechSynthesis' in window ? `<button type="button" class="speak" data-speak="${key}">${t('speak')}</button>` : '';
 const sayBtn = text => 'speechSynthesis' in window ? `<button type="button" class="speak" data-say="${esc(text)}">${t('speak')}</button>` : '';
-const say = key => sayText(`${t(key)}. ${t('say_' + key)}`);
+const say = (key, el) => sayText(`${t(key)}. ${t('say_' + key)}`, el);
+
+// Voice look: the mic is a glowing orb; under it a row of sound-wave bars, flat while listening, moving once a voice is
+// heard (or while the answer is spoken). CSS-only animation, no audio analysis, so it costs nothing on a cheap phone.
+const MIC_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+function waveFor(btn) {
+  const host = btn.closest('.row, .compose');
+  if (host.nextElementSibling?.classList.contains('wave')) return host.nextElementSibling;
+  const wv = Object.assign(document.createElement('div'), { className: 'wave', hidden: true });
+  wv.innerHTML = Array.from({ length: 23 }, (_, i) => `<i style="height:${8 + Math.round(24 * Math.abs(Math.sin(i * 0.7)))}px;animation-delay:-${(i * 0.17 % 1).toFixed(2)}s"></i>`).join('') + '<span role="status"></span>';
+  host.after(wv);
+  return wv;
+}
+function talking(el, on) {
+  el?.classList.toggle('talk', on);
+  if (!el?.classList.contains('mic')) return;
+  const wv = waveFor(el);
+  if (!on && !wv.classList.contains('talk')) return; // a voice that ended late must not wipe "listening" or "try again"
+  wv.hidden = !on; wv.className = on ? 'wave talk' : 'wave'; wv.lastChild.textContent = on ? t('speaking') : '';
+}
 const fmt = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
-function sayText(text) {
+// el: the control that is "talking" (a 🔊 button or the mic orb), animated while the voice plays.
+function sayText(text, el) {
   const u = new SpeechSynthesisUtterance(text);
+  u.onstart = () => talking(el, true); u.onend = u.onerror = () => talking(el, false);
   const voices = speechSynthesis.getVoices();
   const v = voices.find(v => v.lang.replace('_', '-').startsWith(VOICE_LANG[lang])) || (lang === 'mr' && voices.find(v => v.lang.startsWith('hi')));
   u.lang = v?.lang || VOICE_LANG[lang]; if (v) u.voice = v;
@@ -267,8 +288,8 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
 $('#out').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.speak) say(d.speak);
-  if (d.say) sayText(d.say);
+  if (d.speak) say(d.speak, b);
+  if (d.say) sayText(d.say, b);
   if (d.form) { $('#form').value = d.form === 'other' ? t('otherForm') : d.form; $('#combo').requestSubmit(); }
   if ('pharma' in d) { b.closest('.result').querySelector('.pharma').hidden = false; sayText(t('pharmaLine')); }
   if ('save' in d && current) { saveMed(current); b.replaceWith(Object.assign(document.createElement('p'), { className: 'saved', textContent: t('savedOk') })); }
@@ -352,18 +373,33 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function listen(btn, input, done) {
   const rec = new SR();
   rec.lang = VOICE_LANG[lang]; rec.interimResults = false; rec.maxAlternatives = 1;
-  const before = input.placeholder;
+  const before = input.placeholder, wv = waveFor(btn);
+  let heard = false, failed = '';
+  speechSynthesis?.cancel();
   btn.classList.add('on'); input.placeholder = t('listening');
-  rec.onresult = e => done(e.results[0][0].transcript);
-  rec.onend = () => { btn.classList.remove('on'); input.placeholder = before; };
+  wv.hidden = false; wv.className = 'wave'; wv.lastChild.textContent = t('listening');
+  rec.onsoundstart = () => wv.classList.add('heard');
+  rec.onresult = e => { heard = true; done(e.results[0][0].transcript); };
+  rec.onerror = e => { failed = e.error; };
+  rec.onend = () => {
+    btn.classList.remove('on'); input.placeholder = before; wv.className = 'wave';
+    if (heard) return void (wv.hidden = true);
+    // Say why nothing happened instead of going quiet: no voice heard, or the microphone is blocked.
+    wv.lastChild.textContent = t(failed === 'not-allowed' || failed === 'service-not-allowed' ? 'micBlocked' : 'micRetry');
+    setTimeout(() => { if (!btn.classList.contains('on')) wv.hidden = true; }, 4000);
+  };
   rec.start();
 }
 if (SR) {
   $('#mic').hidden = false; $('#micHint').hidden = false;
   $('#mic').addEventListener('click', () => listen($('#mic'), $('#ing'), said => {
     // Use the tidy names only for a complete read: "paracetamol aur nimesulid" keeps the full words, so nothing is dropped.
-    const found = m.readLabelText(said).ingredients;
+    const read = m.readLabelText(said), found = read.ingredients;
     $('#ing').value = found.length && !m.checkCombo([said]).unknown.length ? found.join(' + ') : said;
+    if (read.form) $('#form').value = read.form; // "...dispersible tablets" said aloud fills the form too
+    // Asked by voice, answered by voice: read out the first card that appears (the verdict, or the "which form?" question).
+    new MutationObserver((_, o) => { const s = $('#out .speak'); if (s) { o.disconnect(); say(s.dataset.speak, $('#mic')); } })
+      .observe($('#out'), { childList: true, subtree: true });
     $('#combo').requestSubmit();
   }));
 }
@@ -380,6 +416,7 @@ document.documentElement.classList.add('js');
 const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: .25 });
 document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
 mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy, count, listen: SR ? listen : null, photo: backPhoto });
+document.querySelectorAll('.mic').forEach(b => { b.innerHTML = MIC_SVG; });
 
 // Live line: today's checks across all users, pushed by Neon Realtime (no polling). Online only; the SDK loads on demand.
 // ponytail: the sealed query is for the day the page opened; it rolls over on the next page load.

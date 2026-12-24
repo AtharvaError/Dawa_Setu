@@ -110,8 +110,8 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
   const log = form.querySelector('[role=log]'), nav = form.querySelector('nav');
   // Speak instead of typing: what was heard goes through the same routing as typed text (mixed Hindi-English included).
   const mic = listen && Object.assign(document.createElement('button'), { type: 'button', className: 'mic', textContent: '🎤' });
-  if (mic) { form.querySelector('.compose').insertBefore(mic, form.querySelector('button[type=submit]')); mic.onclick = () => listen(mic, input, ask); }
-  let w, pending, pack, evidence, turn = 0;
+  if (mic) { form.querySelector('.compose').insertBefore(mic, form.querySelector('button[type=submit]')); mic.onclick = () => listen(mic, input, q => { voice = true; ask(q); }); }
+  let w, pending, pack, evidence, turn = 0, voice = false; // voice: the last question was spoken, so answers are spoken too
   function line(text, mine = false) {
     const p = document.createElement('p');
     p.textContent = text;
@@ -134,7 +134,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
       button(w[7], () => ask('MRP'));
       if (evidence?.length) button(w[8], sources);
     }
-    if ('speechSynthesis' in window) button(w[22], () => say(text));
+    if ('speechSynthesis' in window) { button(w[22], () => say(text)); if (voice) say(text, mic); }
     button(w[4], reset);
   }
   function reset() {
@@ -233,6 +233,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
   form.onsubmit = e => {
     e.preventDefault();
     const text = input.value.trim(); input.value = '';
+    voice = false;
     if (text) ask(text);
   };
   new MutationObserver(reset).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
