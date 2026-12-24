@@ -149,10 +149,17 @@ Convert the official files into clean JSON in `data/build/`:
 
 ---
 
-## Demo script (pitch, 26 Dec)
-1. Banned combination → 🔴 card cites the notice.
-2. Court-stayed ban → 🟠 card.
-3. Fake batch → legal-medicine card + call FDA.
-4. Safe medicine → 🟢 "not on any list".
-5. Airplane mode → still works.
-6. WhatsApp: show the bot's tests (live number paused until Meta unlocks the account).
+## Demo script (2-minute video and live pitch, 26 Dec)
+Use a cheap Android phone in Chrome, interface in Marathi. Record the screen with sound.
+
+| Time | Show | Say (one line) |
+|---|---|---|
+| 0:00–0:15 | A real strip, then the home screen | "Kisan Tai's chemist sold her this. Is it banned? She can't read the gazette; Dawa Setu can." |
+| 0:15–0:40 | 📷 photo of a Nimesulide + Paracetamol DT strip → 🔴 card | "The AI only reads the pack. The ban comes from S.O. 2394(E); tap to read the original notice." |
+| 0:40–0:55 | Tap 🔊 | "It reads the answer aloud in Marathi." |
+| 0:55–1:15 | Type `पैरासिटामोल + निमेसुलाइड` → amber, then the AI-corrected card | "Hindi script or a typo: first it says *not sure*, then the AI fixes the spelling and shows what it understood." |
+| 1:15–1:30 | Type `Crocin` → *not sure* | "A brand it can't verify: it says so instead of guessing." |
+| 1:30–1:45 | Batch `B95Y032` + Mankind Pharma → fake alert + call FDA | "7,521 CDSCO alerts, checked by batch and maker. One tap to call FDA 1800-222-365." |
+| 1:45–2:00 | Airplane mode → check `Aceclofenac + Paracetamol + Rabeprazole` → 🔴 | "No internet? Still works. Every answer comes from an Indian government list." |
+
+**Q&A prep (every member):** why the AI never decides (traceable verdicts); the "unsure" rule; the A+B vs A+B+C rule; batch + maker match; offline service worker; first load ~106 KB; WhatsApp is built but Meta locked the account (error 131031).

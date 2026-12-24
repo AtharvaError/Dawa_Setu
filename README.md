@@ -1,25 +1,126 @@
-# Dawa Setu
+# Dawa Setu (दवा सेतू)
 
-**Problem:** A first-time smartphone user in rural Maharashtra struggles to tell whether the cough syrup or painkiller their chemist sold is banned or fake, which risks their health and wastes their money.
+**A first-time smartphone user in rural Maharashtra struggles to tell whether the cough syrup or painkiller their chemist sold is banned or fake, which costs them their health and their money.**
 
-**What it does:** Dawa Setu reads a medicine label (photo, typed name or spoken name, in Marathi, Hindi or English) and checks it against official Indian government lists:
-- CDSCO banned fixed-dose combinations (FDCs)
-- CDSCO not-of-standard-quality (NSQ) and spurious alerts
-- Schedule H2 QR-code brands
+**Live demo:** https://dawa-setu-two.vercel.app (no login needed)
 
-It answers in Marathi and cites the exact gazette notice or alert behind each answer.
+Dawa Setu reads a medicine pack from a **photo**, **voice** or **typed text** (Marathi, Hindi, English or Hinglish). It checks the pack against official Government of India lists and answers in Marathi, Hindi or English, citing the exact gazette notice or CDSCO alert behind the answer. After the first visit it works **offline**.
 
-**Rule:** AI only *reads* the label. Plain code gives every verdict. The app never says "fake" from a photo alone, and never suggests a dose or a replacement medicine.
+> Built during Code Clash 2026, Round 2 (24 Dec 2026, 10:00 AM to 25 Dec 2026, 10:00 AM IST).
 
-> Status: being built during Code Clash 2026, Round 2 (24 Dec 2026, 10:00 AM to 25 Dec 2026, 10:00 AM IST).
+---
+
+## How it works
+
+```
+photo / voice / typed text
+        │
+        ▼
+  AI reads the label ──────────────► OCR on the phone (tesseract.js) when offline or the AI is down
+  (copies what is printed,
+   fixes Hindi-script / misspelt names)
+        │  ingredients, form, batch, maker
+        ▼
+  shared/matcher.js: plain rules over the official JSON, no AI
+        │
+        ▼
+  🔴 banned · 🟠 restricted / court-stayed / close match / not sure · 🟢 not on any list
+  + notice number, date and a link to the original PDF
+  + what to do next (Maharashtra FDA 1800-222-365) + legal Jan Aushadhi generics with MRP
+```
+
+**The AI only reads.** It turns a messy photo, or words like `पैरासिटामोल + nimesulid`, into ingredient names. Plain code then gives the verdict, so every verdict can be traced to a government document.
+
+### Honest AI rules (built into the code)
+- Every verdict cites its notice (e.g. *S.O. 2394(E), 02.06.2023*) and links to the original PDF.
+- **"Not sure" instead of a guess.** A name that isn't in any official list (a brand like "Crocin", a typo, an unclear photo) gets an amber *not sure* card, never a green one.
+- The AI is told to copy only printed text, and **never to fill in a brand's contents from memory**. When it corrects spelling, the card shows *"AI read your words as … (check this matches the pack)"*.
+- A ban on A+B is not applied to A+B+C. Overlapping combinations show as *close match, ask your doctor*.
+- A batch number counts as a fake/failed-quality alert only when the maker matches too. Look-alike characters (0/O, 1/I, 8/B) are handled.
+- It never says "fake" from a photo alone, never suggests a dose, and never says "take this instead". Jan Aushadhi generics are listed only as options to show a doctor.
+- A green result says plainly: *not found in our lists; this does not mean the medicine is genuine or right for you.*
+
+---
+
+## What's real and what's mocked
+
+| Part | Status |
+|---|---|
+| Banned / restricted / court-stayed FDC check (705 rows from 1983–2026 gazettes) | ✅ **Real**, official CDSCO data |
+| Batch check against 7,521 CDSCO failed-quality and fake alerts (Jan 2019 – Nov 2026) | ✅ **Real** |
+| Schedule H2 QR-code reminder (top 300 brands) | ✅ **Real** |
+| Jan Aushadhi generics with MRP (2,453 products), NLEM 2022 | ✅ **Real** |
+| AI label reading from a photo | ✅ **Real**: OpenAI-compatible vision model. OpenAI first, then the Experiential Labs gateway (`gpt-6-luna`) as fallback |
+| AI fix-up of Hindi/Marathi-script, Hinglish and misspelt names | ✅ **Real**, same models, text only |
+| Offline photo reading | ✅ **Real**: tesseract.js OCR on the phone (less accurate than the AI) |
+| Voice in (mr-IN / hi-IN / en-IN) and read-aloud verdicts | ✅ **Real**: the browser's Web Speech API. Needs Chrome on Android; voice input needs a connection |
+| Offline mode (PWA) | ✅ **Real**: a service worker keeps the app and all the lists on the phone after the first visit |
+| Marathi / Hindi / English interface | ✅ **Real**, hand-written strings, no machine translation at run time |
+| WhatsApp bot | ⏸️ **Built and tested, not live.** `api/whatsapp-meta.js` (Meta Cloud API, signed webhooks, photo + text) passes its tests. Meta locked the business portfolio (error 131031) and only delivers to published apps, so there's no live number. A review has been requested. |
+| Users, accounts, stored photos | ❌ **None.** No login, no database; photos are passed to the AI and never stored |
+
+Sample data: none needed. The demo inputs are below.
+
+---
+
+## Try it (demo inputs)
+
+| Type this, say it or photograph it | Expected |
+|---|---|
+| `Aceclofenac + Paracetamol + Rabeprazole` | 🔴 Banned, S.O. 4379(E) |
+| A photo of a *Nimesulide + Paracetamol Dispersible Tablets* strip | 🔴 Banned, S.O. 2394(E) (2023) |
+| `पैरासिटामोल + निमेसुलाइड` (Hindi script) | AI reads it as *Paracetamol + Nimesulide* → 🟠 restricted / close matches with notices |
+| `Phenylpropanolamine` | 🟠 Ban stayed by a court, G.S.R. 82(E) |
+| Batch `B95Y032`, maker `Mankind Pharma` | 🔴 CDSCO fake-drug alert |
+| Batch `UOME1801`, maker `Bal Pharma` | 🔴 Failed quality test |
+| `Crocin` | 🟠 Not sure (a brand, not an ingredient: type the composition from the pack) |
+| `Paracetamol` | 🟢 Not on any list |
+| Turn on airplane mode, then check again | Still works |
+
+---
+
+## Built for Bharat
+- **Language:** Marathi first, plus Hindi and English. One tap switches; the choice is remembered.
+- **Voice:** a mic for input, and 🔊 on every verdict reads it aloud (Marathi, falling back to a Hindi voice if the phone has none).
+- **Slow internet:** the first load is about **106 KB** (2–3 s on slow 3G). Photos are shrunk to ~1200 px JPEG on the phone before upload. The 500 KB alert list loads only when someone checks a batch.
+- **Offline:** after one visit, name checks, batch checks and on-phone OCR all work in airplane mode.
+- **Low-end phones:** plain HTML and JavaScript; no framework, no login.
+
+---
+
+## Tech
+- **Front end:** plain HTML + JavaScript, built with Vite; tesseract.js for offline OCR; Web Speech API; a hand-written service worker.
+- **Back end:** Vercel serverless functions (`api/`): `read-label.js` (AI proxy; the key stays on the server; 10 requests/min per IP) and `whatsapp-meta.js` (paused).
+- **AI:** OpenAI chat-completions API with vision; Experiential Labs gateway as fallback. The model reads only; it never decides.
+- **Matching:** `shared/matcher.js` is pure functions, shared by the web app and the bot.
+- **Data pipeline:** `scripts/build_*.py` turn the official PDFs/HTML in `data/raw/` into the JSON in `data/build/` (see [`data/SOURCES.md`](data/SOURCES.md)).
+- **Tests:** `node --test tests/` covers the matcher rules, label parsing, the AI fallback and the bot.
+
+## How to run it locally
+```powershell
+npm install
+npm test
+npm run dev          # http://localhost:5173
+```
+To use the AI photo reader locally, create `.env.local` with `OPENAI_API_KEY=...` and/or `EXPLABS_API_KEY=...` (never commit it). Without a key, the app uses on-phone OCR.
+
+Deploying: import the repo on Vercel and add the same variables under Settings → Environment Variables.
+
+---
+
+## Data sources (all official, all Indian)
+CDSCO banned-drug list and Section 26A gazettes (1983–2026), CDSCO monthly NSQ and spurious-drug alerts, Schedule H2 (G.S.R. 823(E), 506(E)), NLEM 2022, PMBI Jan Aushadhi product list, PIB, and Maharashtra FDA contact details. Files, download dates and known gaps are in [`data/SOURCES.md`](data/SOURCES.md).
+
+## Limits (said honestly)
+- Two 2018–2019 gazette pages have unreadable PDF text, so their entries are missing (listed in SOURCES.md).
+- Drug-class bans worded like "vitamins with anti-inflammatory agents" are not matched yet, only named-ingredient bans.
+- The lists are as of 24 Dec 2026. A medicine not on them is not proven genuine.
+- Brand names are not mapped to their contents (we refuse to guess). The user is asked for the composition printed on the pack.
+
+## Privacy
+- No accounts, no database, no tracking. Nothing the user types or photographs is stored.
+- Photos go to the AI provider only to read the text. The app asks users to photograph only the medicine pack, never a prescription with a name on it.
+- No Aadhaar, bank details or OTPs are asked for or collected.
 
 ## Prepared before the build window (disclosure)
-
-Before 10:00 AM IST on 24 Dec, we:
-- downloaded official public datasets (CDSCO, PMBI Jan Aushadhi, NLEM 2022) into `data/raw/`. Their sources and download dates are listed in [`data/SOURCES.md`](data/SOURCES.md).
-- wrote [`BUILD_PLAN.md`](BUILD_PLAN.md).
-
-No application code was written before 10:00 AM. All code, including the conversion of the PDFs into JSON, was written during the window, as the commit history shows.
-
-## What's real vs mocked
-To be filled in as each part ships.
+Before 10:00 AM IST on 24 Dec, we downloaded the official public datasets into `data/raw/` (sources and times in [`data/SOURCES.md`](data/SOURCES.md)) and wrote [`BUILD_PLAN.md`](BUILD_PLAN.md). No application code was written before 10:00 AM. All code, including the PDF-to-JSON conversion, was written during the window, as the commit history shows.
