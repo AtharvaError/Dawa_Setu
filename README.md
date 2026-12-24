@@ -4,7 +4,14 @@
 
 **Live demo:** https://dawa-setu-two.vercel.app (no login needed)
 
-Dawa Setu reads a medicine pack from a **photo**, **voice** or **typed text** (Marathi, Hindi, English or Hinglish). It checks the pack against official Government of India lists and answers in Marathi, Hindi or English, citing the exact gazette notice or CDSCO alert behind the answer. After the first visit it works **offline**.
+Dawa Setu bridges three things: **a WhatsApp rumour, the medicine in someone's hand, and the exact government order that applies to it.**
+
+- 📷 **Scan medicine:** reads a pack from a photo, voice or typed text (Marathi, Hindi, English, Hinglish). Checks it against official Government of India lists, cites the exact gazette notice or CDSCO alert, and **asks for the one missing word** (e.g. *tablet or injection?*) when that decides the answer.
+- 💬 **Check a message:** paste a forwarded message, or give a screenshot ("सरकारने पॅरासिटामॉलवर बंदी घातली!"). You get *true / misleading / no such ban*, with the orders behind it and a 📤 button to share the facts back to the group.
+- 🔔 **My medicines:** medicines you save are re-checked against the lists on every visit. A new government order shows up as *before → now*.
+- 🗣️ **Ask the pharmacist:** the phone politely asks the chemist in Marathi or Hindi and shows them the evidence in English.
+
+It answers in Marathi, Hindi or English, and works **offline** after the first visit.
 
 > Built during Code Clash 2026, Round 2 (24 Dec 2026, 10:00 AM to 25 Dec 2026, 10:00 AM IST).
 
@@ -25,7 +32,8 @@ photo / voice / typed text
         │
         ▼
   🔴 banned · 🟠 restricted / court-stayed / close match / not sure · 🟢 not on any list
-  + notice number, date and a link to the original PDF
+  + notice number, date, a link to the original PDF, and which ingredients triggered it
+  + "one detail needed" when a ban names one form only (injection, dispersible tablet, suspension)
   + what to do next (Maharashtra FDA 1800-222-365) + legal Jan Aushadhi generics with MRP
 ```
 
@@ -35,7 +43,9 @@ photo / voice / typed text
 - Every verdict cites its notice (e.g. *S.O. 2394(E), 02.06.2023*) and links to the original PDF.
 - **"Not sure" instead of a guess.** A name that isn't in any official list (a brand like "Crocin", a typo, an unclear photo) gets an amber *not sure* card, never a green one.
 - The AI is told to copy only printed text, and **never to fill in a brand's contents from memory**. When it corrects spelling, the card shows *"AI read your words as … (check this matches the pack)"*.
-- A ban on A+B is not applied to A+B+C. Overlapping combinations show as *close match, ask your doctor*.
+- A ban on A+B is not applied to A+B+C, but a rule that covers *any* product containing A+B is: the four-ingredient cold tablet *Caffeine + Paracetamol + Phenylephrine + Chlorpheniramine* gets the under-4 warning of S.O. 1717(E), naming the two trigger ingredients. Overlapping combinations show as *close match, ask your doctor*.
+- **Asks instead of guessing.** *Mefenamic Acid + Paracetamol* is banned only as an injection (S.O. 3293(E)). Without the form, the app asks for it rather than guessing.
+- **Rumours:** the AI only reports what a message *claims*. Whether it's true comes from the lists. A ban that applies only with conditions (e.g. Nimesulide for children under 12) is shown as *restricted*, not "true, banned".
 - A batch number counts as a fake/failed-quality alert only when the maker matches too. Look-alike characters (0/O, 1/I, 8/B) are handled.
 - It never says "fake" from a photo alone, never suggests a dose, and never says "take this instead". Jan Aushadhi generics are listed only as options to show a doctor.
 - A green result says plainly: *not found in our lists; this does not mean the medicine is genuine or right for you.*
@@ -52,6 +62,9 @@ photo / voice / typed text
 | Jan Aushadhi generics with MRP (2,453 products), NLEM 2022 | ✅ **Real** |
 | AI label reading from a photo | ✅ **Real**: OpenAI-compatible vision model. OpenAI first, then the Experiential Labs gateway (`gpt-6-luna`) as fallback |
 | AI fix-up of Hindi/Marathi-script, Hinglish and misspelt names | ✅ **Real**, same models, text only |
+| Check a forwarded message (text or screenshot) | ✅ **Real**: AI reads the claim, matcher decides. Offline it falls back to simple word matching (English names only) |
+| My medicines, re-checked every visit | ✅ **Real**, stored only on the phone. *Demo shortcut:* open `/?asof=2025-01-01` and save a medicine. It is saved as if checked on that date, so real later orders (S.O. 1717(E) Apr 2025, S.O. 4595(E) Aug 2026) show up as new. There are no push notifications; the check runs when the app opens |
+| Ask the pharmacist (spoken request + English evidence panel) | ✅ **Real** (Web Speech) |
 | Offline photo reading | ✅ **Real**: tesseract.js OCR on the phone (less accurate than the AI) |
 | Voice in (mr-IN / hi-IN / en-IN) and read-aloud verdicts | ✅ **Real**: the browser's Web Speech API. Needs Chrome on Android; voice input needs a connection |
 | Offline mode (PWA) | ✅ **Real**: a service worker keeps the app and all the lists on the phone after the first visit |
@@ -74,6 +87,10 @@ Sample data: none needed. The demo inputs are below.
 | Batch `B95Y032`, maker `Mankind Pharma` | 🔴 CDSCO fake-drug alert |
 | Batch `UOME1801`, maker `Bal Pharma` | 🔴 Failed quality test |
 | `Crocin` | 🟠 Not sure (a brand, not an ingredient: type the composition from the pack) |
+| `Mefenamic Acid + Paracetamol`, form empty | ❓ asks *what form?* → tap **Injection** → 🔴 Banned, S.O. 3293(E) |
+| `Caffeine + Paracetamol + Phenylephrine + Chlorpheniramine` | 🟠 Restricted (under-4 warning), S.O. 1717(E), triggered by chlorpheniramine + phenylephrine |
+| Message: `🚨 सरकारने पॅरासिटामॉलवर बंदी घातली आहे. हा मेसेज सर्वांना पाठवा!` | 🟠 Misleading: paracetamol alone is not banned; 121 combinations with it are |
+| Open `/?asof=2025-01-01`, check the cold tablet above, tap 💾, reload `/` | 🔔 My medicines: ⚠️ new government order, before → now |
 | `Paracetamol` | 🟢 Not on any list |
 | Turn on airplane mode, then check again | Still works |
 
@@ -116,6 +133,8 @@ CDSCO banned-drug list and Section 26A gazettes (1983–2026), CDSCO monthly NSQ
 - Drug-class bans worded like "vitamins with anti-inflammatory agents" are not matched yet, only named-ingredient bans.
 - The lists are as of 24 Dec 2026. A medicine not on them is not proven genuine.
 - Brand names are not mapped to their contents (we refuse to guess). The user is asked for the composition printed on the pack.
+- The rumour check covers ban claims. For "fake batch" claims it points to the batch check; it can't verify other health claims.
+- Not built (yet): glare-removal from multiple frames, and automatic reading of new gazette PDFs into rules. New notices are added with the `scripts/` converters and reviewed by a person.
 
 ## Privacy
 - No accounts, no database, no tracking. Nothing the user types or photographs is stored.

@@ -252,7 +252,8 @@ function renderClaim({ names = [], claim, summary }) {
     let cls, head, body, list = [];
     if (claim !== 'banned') [cls, head, body] = ['info', t('claimOther'), t('say_claimOther')];
     else if (!a.known) [cls, head, body] = ['unsure', t('unsure'), t('say_unsure')];
-    else if (a.alone) [cls, head, body, list] = [a.alone.condition ? 'restricted' : 'banned', t('claimTrue'), t('say_claimTrue'), [a.alone]];
+    else if (a.alone?.condition) [cls, head, body, list] = ['restricted', t('restricted'), t('say_restricted'), [a.alone]]; // partly true: only with conditions
+    else if (a.alone) [cls, head, body, list] = ['banned', t('claimTrue'), t('say_claimTrue'), [a.alone]];
     else if (a.combos.length) [cls, head, body, list] = ['close', t('claimMisleading'), fmt(t('say_claimMisleading'), { n, c: a.combos.length }), a.combos.slice(0, 3)];
     else [cls, head, body] = ['clear', t('claimNoBan'), fmt(t('say_claimNoBan'), { n })];
     const share = `${head}: ${n}\n${body}\n${list.map(r => `• ${r.text} (${r.notice}, ${ddmmyyyy(r.date)})`).join('\n')}\n${t('fixSource')}`;

@@ -34,7 +34,8 @@ const CLAIM_PROMPT = `This is a message forwarded on WhatsApp in India (text and
 Reply with JSON only: {"names": [string], "claim": "banned"|"fake"|"recalled"|"other", "summary": string}.
 "names": the English generic names of the medicines the message talks about (e.g. "पॅरासिटामॉल" -> "Paracetamol"); a brand only if no generic is named.
 "claim": what the message says happened to them. "summary": the claim in one short English sentence, as the message states it.
-Rules: only report what the message says; never judge whether it is true; never add medicines it does not name.
+Rules: only report what the message says; never judge whether it is true; never add medicines it does not name;
+if it names a brand (e.g. "Dolo 650"), return the brand as written, never the ingredients you think it contains.
 Message: `;
 
 const str = (v, n = 120) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null);

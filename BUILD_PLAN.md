@@ -150,16 +150,17 @@ Convert the official files into clean JSON in `data/build/`:
 ---
 
 ## Demo script (2-minute video and live pitch, 26 Dec)
-Use a cheap Android phone in Chrome, interface in Marathi. Record the screen with sound.
+Use a cheap Android phone in Chrome, interface in Marathi. Record the screen with sound. Before recording: open `/?asof=2025-01-01`, check the cold tablet (Caffeine + Paracetamol + Phenylephrine + Chlorpheniramine), tap 💾, then go back to `/`.
 
 | Time | Show | Say (one line) |
 |---|---|---|
-| 0:00–0:15 | A real strip, then the home screen | "Kisan Tai's chemist sold her this. Is it banned? She can't read the gazette; Dawa Setu can." |
-| 0:15–0:40 | 📷 photo of a Nimesulide + Paracetamol DT strip → 🔴 card | "The AI only reads the pack. The ban comes from S.O. 2394(E); tap to read the original notice." |
-| 0:40–0:55 | Tap 🔊 | "It reads the answer aloud in Marathi." |
-| 0:55–1:15 | Type `पैरासिटामोल + निमेसुलाइड` → amber, then the AI-corrected card | "Hindi script or a typo: first it says *not sure*, then the AI fixes the spelling and shows what it understood." |
-| 1:15–1:30 | Type `Crocin` → *not sure* | "A brand it can't verify: it says so instead of guessing." |
-| 1:30–1:45 | Batch `B95Y032` + Mankind Pharma → fake alert + call FDA | "7,521 CDSCO alerts, checked by batch and maker. One tap to call FDA 1800-222-365." |
-| 1:45–2:00 | Airplane mode → check `Aceclofenac + Paracetamol + Rabeprazole` → 🔴 | "No internet? Still works. Every answer comes from an Indian government list." |
+| 0:00–0:20 | 💬 Paste the forward `🚨 सरकारने पॅरासिटामॉलवर बंदी घातली आहे…` → 🟠 *misleading*, tap 📤 | "Aaji gets this in the family group. Paracetamol alone isn't banned; 121 specific combinations are. Here's the order. Share the facts back." |
+| 0:20–0:50 | Photo of a *Mefenamic Acid + Paracetamol* pack with the form covered by a thumb → ❓ *what form?* → tap **Injection** → 🔴 S.O. 3293(E) | "It knows which missing word decides the answer, and asks for just that." (Live pitch: let a judge cover the word.) |
+| 0:50–1:10 | Type the 4-ingredient cold tablet → 🟠 under-4 warning, *triggered by chlorpheniramine + phenylephrine* | "Four ingredients, a two-ingredient rule. Exact matching misses this; our rule engine doesn't." |
+| 1:10–1:25 | Tap 🗣️ *Ask the pharmacist* | "She doesn't have to argue. The phone asks politely and shows the chemist the order." |
+| 1:25–1:45 | Scroll up to 🔔 *My medicines* → ⚠️ *new government order*, before → now | "Saved in Jan 2025. Two real orders came after. She finds out when she opens the app." |
+| 1:45–2:00 | Airplane mode → `पैरासिटामोल + निमेसुलाइड`, or `Aceclofenac + Paracetamol + Rabeprazole` → card | "No internet? It still works. Every answer comes from an Indian government list, never from the AI's memory." |
 
-**Q&A prep (every member):** why the AI never decides (traceable verdicts); the "unsure" rule; the A+B vs A+B+C rule; batch + maker match; offline service worker; first load ~106 KB; WhatsApp is built but Meta locked the account (error 131031).
+Close with: **"A notification published in Delhi should reach a mother at a medical store in rural Maharashtra, in her language, when she needs it."**
+
+**Q&A prep (every member):** why the AI never decides (traceable verdicts); how the missing-word question is picked (bans naming one form only); `contains` vs `exact` rules; `asOf` re-check; the "unsure" rule; the A+B vs A+B+C rule; batch + maker match; offline service worker; first load ~106 KB; WhatsApp is built but Meta locked the account (error 131031).
