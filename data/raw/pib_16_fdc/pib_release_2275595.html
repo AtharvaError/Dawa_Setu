@@ -1,0 +1,1606 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1124" rel="stylesheet" type="text/css" /><meta property="og:title" content="Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2275595" /><meta property="og:description" content="In a significant step towards safeguarding public health and promoting the rational use of medicines, the Ministry of Health and Family Welfare has issued notifications under Section 26A of the Drugs " /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="eqbicabmylzy2jachkamagyaenvsymdg-f-b08530228-clienttons-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":81,"ak.ipv":6,"ak.proto":"http/1.1","ak.rid":"72bdec","ak.r":54912,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":55210,"ak.gh":"42.107.99.109","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1798058086","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==pFPH3G3G5C53szlx79i5Y5hlRxfQur3owY+W52MzFXBEmIUGW8725S7tWMJ8MLWxYekrGIpX5vv5ESLGOs0NFs/5FnJQ+oD5RTMAA2IiXZ8ZjpvVZudzQSpiws6ByCzDnMGplmPW9yeJjq5dHHbuRgdjamxCmpIMAmsJCNSICJLqzUG5atex/EG+XS+fHQTfk297OLJLHE1xg9d2vNRZHEsTgN1wCM4KqE4r+DiPN0ePRf1+zpvTSLkrulrrj8uxCSotzO8H/2OSRoun5A2CVPt8XlkvGT+OsTQxUOSS9wQHVQqaiSh4uImIG126qhxLqbLxwHPlzwaHg0w0YFe5+KvuCvpdeO1UOSQLt4m2i9SzKF3Grw2JaU45XyNplRnS62GLdA0DNUtVe54IxM5Yp1kvg0KOZx1cjRvU2NQTE0M=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        
+        <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2 14.35 8.76 21.51 8.91 15.8 13.24 17.88 20.09 12 16 6.12 20.09 8.2 13.24 2.49 8.91 9.65 8.76z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2275595&amp;reg=48&amp;lang=1" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639319728540000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="J/d+wtRrox6WCVs9bLhfLnhhgXea9moTKOXO9B469DFOX0+vEi0uNr+EtMyBBL8qbv84I3qrnpPqgI/iAbkIsKgjFPc8/aoXQy7NKMMnqM5dZXBi8VYGc1XtscU3p9pvGCeJHvDeK1MyPoMPlqT2dngidkmfuwJUBtX8jIAsIZpLaxovMLBFTVFwCv4Qbr5158KDq7iNdUzRrMLRwZVTJclrRR2S+bmYp2KIBlooW5m5qpmlcHhawMnGFnkYAm/Z0kgnTVmJg0bD01IRycNJqvb4ZmI=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2275595" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Health and Family Welfare
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle">Decision aimed at safeguarding public health and ensuring availability of only scientifically justified drug combinations<br/><br/></span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              20 JUN 2026 12:42PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <div style="border:1pt black; padding:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In a significant step towards safeguarding public health and promoting the rational use of medicines, the Ministry of Health and Family Welfare has issued notifications under Section 26A of the Drugs and Cosmetics Act, 1940, prohibiting the manufacture for sale, sale and distribution for human use of 16 Fixed Dose Combinations (FDCs). The notifications have come into force with immediate effect.</span></span></div>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The decision follows directions of the Hon&rsquo;ble Supreme Court, which had mandated a comprehensive review of Fixed Dose Combinations available in the country. In compliance with these directions, the Drugs Technical Advisory Board (DTAB) constituted an Expert Committee to examine various FDCs and identify those that are irrational, lack therapeutic justification, or may pose risks to human health.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Based on the scientific assessment and recommendations of the Expert Committee, the Government has taken action against 16 FDCs that were found to lack therapeutic justification and whose continued use was not considered beneficial in relation to the potential risks involved. The prohibited FDCs belong to various therapeutic categories, including certain dermatological preparations, analgesic and antispasmodic medicines, and antibiotic-based formulations.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry noted that this action is in line with the Government&rsquo;s continuing efforts to ensure that only safe, effective and scientifically validated medicines are available to the public. In previous instances as well, several irrational FDCs were prohibited following detailed scientific review, reinforcing the commitment of the Government towards patient safety and evidence-based healthcare.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Accordingly, the manufacture for sale, sale, distribution and supply of the identified 16 FDCs for human use shall stand prohibited with immediate effect across the country.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">All State Drug Controllers, regulatory authorities and enforcement agencies have been directed to ensure strict implementation and compliance with the notifications. Manufacturers, importers, distributors and other stakeholders have also been advised to take necessary corrective measures to comply with the provisions of the law.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The e-Gazette regarding the same can be accessed through this link: <a href="https://egazette.gov.in/WriteReadData/2026/273649.pdf" target="_blank">https://egazette.gov.in/WriteReadData/2026/273649.pdf</a></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The detailed list of the prohibited Fixed Dose Combinations are as follows: </span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<div>
+<table align="center" border="1" bordercolor="#ccc" cellpadding="5" cellspacing="0" class="Table" style="border-collapse:collapse">
+	<tbody>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>S.No.</strong></span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Composition of the FDC</strong></span></span></p>
+			</td>
+			<td style="width:174.0pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Recommendations</strong></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">1</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Acetyl Salicylic acid + Ethoheptazine</span></span></p>
+			</td>
+			<td rowspan="16" style="width:174.0pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Recommended for prohibition under Section 26A of Drugs &amp; Cosmetics Act, 1940</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">2 </span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe Extract + Allantoin + Alphatocopherol Acetate +D-Penthenol + Vitamin A</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">3 </span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe Extract +Vitamin E + Dimethicone + Glycerine</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">4 </span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe Vera +Jojoba Oil +Vitamin E</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">5</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe vera + Orange oil</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">6</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe vera + Jojoba oil + Wheat germ oil + Tea tree oil</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">7</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe vera + Vitamin E + Herbal</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">8</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Dicyclomine + Paracetamol + Clidinium Bromide</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">9</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Dicyclomine +Paracetamol + Clidinium Bromide + Chlordiazepoxide</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">10</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Gliclazide + Chromium Picolinate</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">11</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Paracetamol + Lignocaine</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">12</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Amoxicillin + Serratiopeptidase+ Lactobacillus Sporogenes</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">13</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Amoxicillin + Cloxacillin + Lactic acid bacillus + Serratiopeptidase</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">14</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Amoxicillin + Serratiopeptidase</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">15</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Cefadroxyl + Probenecid</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">16</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Cefuroxime + Serratiopeptidase</span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">*****</span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>SR</strong></span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2275595)</span>
+                <span id="lblViews">Visitor Counter : 13066</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2275654' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2275631' target="_blank">
+                            Marathi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2275629' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2276607' target="_blank">
+                            Punjabi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2275635' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2275639' target="_blank">
+                            Telugu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2275625' target="_blank">
+                            Malayalam </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2275595"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2275595"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2275595"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2275595"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2275595"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                        
+                        
+<a class="pib-favorites" href="https://www.google.com/preferences/favorites?q=pib.gov.in"
+    target="_blank" rel="noopener"
+    title="Add to favorites" aria-label="Add to favorites">
+    <svg class="dbim-icon" width="24" height="24" fill="currentColor"
+        aria-hidden="true" focusable="false">
+        <use href="#icon-star" xlink:href="#icon-star"></use>
+    </svg>
+    
+    <span class="pib-favorites-text">Add to favorites</span>
+</a>
+
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Health and Family Welfare
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Decision aimed at safeguarding public health and ensuring availability of only scientifically justified drug combinations<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          20 JUN 2026 12:42PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <div style="border:1pt black; padding:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In a significant step towards safeguarding public health and promoting the rational use of medicines, the Ministry of Health and Family Welfare has issued notifications under Section 26A of the Drugs and Cosmetics Act, 1940, prohibiting the manufacture for sale, sale and distribution for human use of 16 Fixed Dose Combinations (FDCs). The notifications have come into force with immediate effect.</span></span></div>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The decision follows directions of the Hon&rsquo;ble Supreme Court, which had mandated a comprehensive review of Fixed Dose Combinations available in the country. In compliance with these directions, the Drugs Technical Advisory Board (DTAB) constituted an Expert Committee to examine various FDCs and identify those that are irrational, lack therapeutic justification, or may pose risks to human health.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Based on the scientific assessment and recommendations of the Expert Committee, the Government has taken action against 16 FDCs that were found to lack therapeutic justification and whose continued use was not considered beneficial in relation to the potential risks involved. The prohibited FDCs belong to various therapeutic categories, including certain dermatological preparations, analgesic and antispasmodic medicines, and antibiotic-based formulations.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry noted that this action is in line with the Government&rsquo;s continuing efforts to ensure that only safe, effective and scientifically validated medicines are available to the public. In previous instances as well, several irrational FDCs were prohibited following detailed scientific review, reinforcing the commitment of the Government towards patient safety and evidence-based healthcare.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Accordingly, the manufacture for sale, sale, distribution and supply of the identified 16 FDCs for human use shall stand prohibited with immediate effect across the country.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">All State Drug Controllers, regulatory authorities and enforcement agencies have been directed to ensure strict implementation and compliance with the notifications. Manufacturers, importers, distributors and other stakeholders have also been advised to take necessary corrective measures to comply with the provisions of the law.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The e-Gazette regarding the same can be accessed through this link: <a href="https://egazette.gov.in/WriteReadData/2026/273649.pdf" target="_blank">https://egazette.gov.in/WriteReadData/2026/273649.pdf</a></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The detailed list of the prohibited Fixed Dose Combinations are as follows: </span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<div>
+<table align="center" border="1" bordercolor="#ccc" cellpadding="5" cellspacing="0" class="Table" style="border-collapse:collapse">
+	<tbody>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>S.No.</strong></span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Composition of the FDC</strong></span></span></p>
+			</td>
+			<td style="width:174.0pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Recommendations</strong></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">1</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Acetyl Salicylic acid + Ethoheptazine</span></span></p>
+			</td>
+			<td rowspan="16" style="width:174.0pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Recommended for prohibition under Section 26A of Drugs &amp; Cosmetics Act, 1940</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">2 </span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe Extract + Allantoin + Alphatocopherol Acetate +D-Penthenol + Vitamin A</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">3 </span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe Extract +Vitamin E + Dimethicone + Glycerine</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">4 </span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe Vera +Jojoba Oil +Vitamin E</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">5</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe vera + Orange oil</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">6</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe vera + Jojoba oil + Wheat germ oil + Tea tree oil</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">7</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Aloe vera + Vitamin E + Herbal</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">8</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Dicyclomine + Paracetamol + Clidinium Bromide</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">9</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Dicyclomine +Paracetamol + Clidinium Bromide + Chlordiazepoxide</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">10</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Gliclazide + Chromium Picolinate</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">11</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Paracetamol + Lignocaine</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">12</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Amoxicillin + Serratiopeptidase+ Lactobacillus Sporogenes</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">13</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Amoxicillin + Cloxacillin + Lactic acid bacillus + Serratiopeptidase</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">14</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Amoxicillin + Serratiopeptidase</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">15</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Cefadroxyl + Probenecid</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:76.15pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">16</span></span></p>
+			</td>
+			<td style="width:172.9pt">
+			<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Cefuroxime + Serratiopeptidase</span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">*****</span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>SR</strong></span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2275595)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595&text=Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595&title=Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595&text=Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2275595&title=Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Union Ministry of Health and Family Welfare Prohibits Manufacture, Sale and Distribution of 16 Fixed Dose Combinations (FDCs) in Public Interest" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="Decision aimed at safeguarding public health and ensuring availability of only scientifically justified drug combinations&lt;br/>&lt;br/>" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;div style=&quot;border:1pt black; padding:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>In a significant step towards safeguarding public health and promoting the rational use of medicines, the Ministry of Health and Family Welfare has issued notifications under Section 26A of the Drugs and Cosmetics Act, 1940, prohibiting the manufacture for sale, sale and distribution for human use of 16 Fixed Dose Combinations (FDCs). The notifications have come into force with immediate effect.&lt;/span>&lt;/span>&lt;/div>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The decision follows directions of the Hon&amp;rsquo;ble Supreme Court, which had mandated a comprehensive review of Fixed Dose Combinations available in the country. In compliance with these directions, the Drugs Technical Advisory Board (DTAB) constituted an Expert Committee to examine various FDCs and identify those that are irrational, lack therapeutic justification, or may pose risks to human health.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Based on the scientific assessment and recommendations of the Expert Committee, the Government has taken action against 16 FDCs that were found to lack therapeutic justification and whose continued use was not considered beneficial in relation to the potential risks involved. The prohibited FDCs belong to various therapeutic categories, including certain dermatological preparations, analgesic and antispasmodic medicines, and antibiotic-based formulations.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Ministry noted that this action is in line with the Government&amp;rsquo;s continuing efforts to ensure that only safe, effective and scientifically validated medicines are available to the public. In previous instances as well, several irrational FDCs were prohibited following detailed scientific review, reinforcing the commitment of the Government towards patient safety and evidence-based healthcare.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Accordingly, the manufacture for sale, sale, distribution and supply of the identified 16 FDCs for human use shall stand prohibited with immediate effect across the country.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>All State Drug Controllers, regulatory authorities and enforcement agencies have been directed to ensure strict implementation and compliance with the notifications. Manufacturers, importers, distributors and other stakeholders have also been advised to take necessary corrective measures to comply with the provisions of the law.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The e-Gazette regarding the same can be accessed through this link: &lt;a href=&quot;https://egazette.gov.in/WriteReadData/2026/273649.pdf&quot; target=&quot;_blank&quot;>https://egazette.gov.in/WriteReadData/2026/273649.pdf&lt;/a>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The detailed list of the prohibited Fixed Dose Combinations are as follows: &lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;div>
+&lt;table align=&quot;center&quot; border=&quot;1&quot; bordercolor=&quot;#ccc&quot; cellpadding=&quot;5&quot; cellspacing=&quot;0&quot; class=&quot;Table&quot; style=&quot;border-collapse:collapse&quot;>
+	&lt;tbody>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>S.No.&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>Composition of the FDC&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:174.0pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>Recommendations&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>1&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Acetyl Salicylic acid + Ethoheptazine&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td rowspan=&quot;16&quot; style=&quot;width:174.0pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Recommended for prohibition under Section 26A of Drugs &amp;amp; Cosmetics Act, 1940&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>2 &lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Aloe Extract + Allantoin + Alphatocopherol Acetate +D-Penthenol + Vitamin A&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>3 &lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Aloe Extract +Vitamin E + Dimethicone + Glycerine&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>4 &lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Aloe Vera +Jojoba Oil +Vitamin E&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>5&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Aloe vera + Orange oil&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>6&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Aloe vera + Jojoba oil + Wheat germ oil + Tea tree oil&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>7&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Aloe vera + Vitamin E + Herbal&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>8&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Dicyclomine + Paracetamol + Clidinium Bromide&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>9&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Dicyclomine +Paracetamol + Clidinium Bromide + Chlordiazepoxide&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>10&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Gliclazide + Chromium Picolinate&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>11&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Paracetamol + Lignocaine&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>12&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Amoxicillin + Serratiopeptidase+ Lactobacillus Sporogenes&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>13&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Amoxicillin + Cloxacillin + Lactic acid bacillus + Serratiopeptidase&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>14&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Amoxicillin + Serratiopeptidase&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>15&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Cefadroxyl + Probenecid&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:76.15pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>16&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:172.9pt&quot;>
+			&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Cefuroxime + Serratiopeptidase&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+	&lt;/tbody>
+&lt;/table>
+&lt;/div>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>*****&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>SR&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="NfmR5hYaEg-q6VzzeMeQz25ttX3tef9oKnhnH1UwWxmuNDjaRV0CHqxvRZ5rpcpZil7Dy98Z-qDXtoo6LiYdK6eqLcMvlgIFZ1_sBwiVwQ5FERhRaXulxQ=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>
