@@ -175,7 +175,7 @@ function renderBatch(batch, maker, ingredients = []) {
 // The blister strip: four pockets, one open tool at a time.
 function openPanel(id) {
   document.querySelectorAll('.pocket').forEach(p => p.setAttribute('aria-pressed', p.dataset.panel === id));
-  document.querySelectorAll('.panel').forEach(f => { f.hidden = f.id !== id; });
+  document.querySelectorAll('.tool .panels > .panel').forEach(f => { f.hidden = f.id !== id; });
 }
 document.querySelectorAll('.pocket').forEach(p => p.addEventListener('click', () => {
   openPanel(p.dataset.panel);
@@ -279,14 +279,19 @@ $('#photo').addEventListener('submit', async e => {
   finally { photoBusy = photoReading = false; renderShots(); }
 });
 
+async function readPack(images) {
+  let label = null, note = 'aiRead';
+  try {
+    label = navigator.onLine ? await readWithAI(images).catch(() => null) : null;
+    if (!label) { note = 'ocrRead'; label = await readOnPhone(images); }
+  } catch { label = null; }
+  return { label, note };
+}
+
 async function readShots() {
   if (!shots.length) return;
   show(`<p>${t('reading')}</p>`);
-  let label = null, note = 'aiRead';
-  try {
-    label = navigator.onLine ? await readWithAI(shots).catch(() => null) : null;
-    if (!label) { note = 'ocrRead'; label = await readOnPhone(shots); }
-  } catch { label = null; }
+  const { label, note } = await readPack(shots);
   if (!label) { last = () => show(`<p class="note">${t('photoFail')}</p>`); return last(); }
   if (label.legible === false) { last = () => show(`<p class="note">${t('blurry')}</p>`); return last(); }
 
@@ -454,7 +459,7 @@ setLang(lang);
 document.documentElement.classList.add('js');
 const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: .25 });
 document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
-mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy, count, listen: SR ? listen : null, photo: backPhoto });
+mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy, count, listen: SR ? listen : null, shrink, readPack });
 document.querySelectorAll('.mic').forEach(b => { b.innerHTML = MIC_SVG; });
 
 // Live line: today's checks across all users, pushed by Neon Realtime (no polling). Online only; the SDK loads on demand.
