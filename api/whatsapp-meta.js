@@ -1,7 +1,7 @@
-// Meta WhatsApp Cloud API webhook. Same answers as the Twilio bot (api/whatsapp.js); replies go out via the Graph API.
+// Meta WhatsApp Cloud API webhook (paused: the Meta business portfolio is locked). Answers come from shared/bot.js; replies go out via the Graph API.
 // Env: META_APP_SECRET (signature check), META_ACCESS_TOKEN, META_PHONE_NUMBER_ID, META_VERIFY_TOKEN, optional META_GRAPH_VERSION.
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { answer, toDataUrl } from './whatsapp.js';
+import { answer, toDataUrl } from '../shared/bot.js';
 
 const graph = path => `https://graph.facebook.com/${process.env.META_GRAPH_VERSION || 'v25.0'}/${path}`;
 const auth = () => ({ Authorization: `Bearer ${process.env.META_ACCESS_TOKEN}` });

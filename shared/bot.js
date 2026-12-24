@@ -1,9 +1,8 @@
-// Twilio WhatsApp webhook: a text (ingredients / "Batch X") or a pack photo in, the same verdict as the web app out (TwiML).
-// Needs TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN (to verify Twilio's signature and download photos), EXPLABS_API_KEY for photos.
-import { createHmac, timingSafeEqual } from 'node:crypto';
-import { makeMatcher, parseIngredients } from '../shared/matcher.js';
-import { RAW, FDA, T, ddmmyyyy } from '../shared/strings.js';
-import { readLabel } from './read-label.js';
+// WhatsApp bot brain: a text (ingredients / "Batch X") or a pack photo in, the same verdict as the web app out, as plain text.
+// Used by api/whatsapp-meta.js. WhatsApp is paused until Meta unlocks the business portfolio (error 131031).
+import { makeMatcher, parseIngredients } from './matcher.js';
+import { RAW, FDA, T, ddmmyyyy } from './strings.js';
+import { readLabel } from '../api/read-label.js';
 import banned from '../data/build/banned_fdc.json' with { type: 'json' };
 import h2 from '../data/build/schedule_h2.json' with { type: 'json' };
 import nlem from '../data/build/nlem.json' with { type: 'json' };
@@ -15,13 +14,6 @@ const getMatcher = async () => matcher ??= makeMatcher({
   banned, h2, nlem, janAushadhi, synonyms,
   alerts: (await import('../data/build/alerts.json', { with: { type: 'json' } })).default,
 });
-
-export function validSignature(url, params, signature, token) {
-  const data = url + Object.keys(params).sort().map(k => k + params[k]).join('');
-  const expected = Buffer.from(createHmac('sha1', token).update(data).digest('base64'));
-  const got = Buffer.from(signature || '');
-  return got.length === expected.length && timingSafeEqual(got, expected);
-}
 
 // ponytail: no per-user memory, so the language comes from the message itself (default Marathi); add a KV store if users ask.
 export function pickLang(text) {
@@ -58,14 +50,10 @@ export function reply(m, lang, { ingredients = [], form = '', brand = '', batch 
   }
   if (!ingredients.length && !batch) out.push(t('waHelp'));
   const text = out.join('\n\n');
-  return text.length > 1500 ? text.slice(0, 1497) + '…' : text; // Twilio caps a WhatsApp message at 1600 chars
+  return text.length > 1500 ? text.slice(0, 1497) + '…' : text; // keep replies short on a phone screen (WhatsApp allows 4096)
 }
 
-const xml = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-const twiml = text => new Response(`<?xml version="1.0" encoding="UTF-8"?><Response><Message>${xml(text)}</Message></Response>`,
-  { headers: { 'Content-Type': 'text/xml; charset=utf-8' } });
-
-// Shared by the Twilio and Meta webhooks: message text (+ an optional photo loader) -> reply text.
+// Message text (+ an optional photo loader) -> reply text.
 export async function answer(text, loadImage = null) {
   const lang = pickLang(text);
   const m = await getMatcher();
@@ -88,15 +76,3 @@ export const toDataUrl = async (res, type) => {
   const bytes = res?.ok ? Buffer.from(await res.arrayBuffer()) : null;
   return bytes && bytes.length < 5_000_000 ? `data:${type};base64,${bytes.toString('base64')}` : null;
 };
-
-export async function POST(request) {
-  const { TWILIO_ACCOUNT_SID: sid, TWILIO_AUTH_TOKEN: token } = process.env;
-  if (!token) return new Response('not configured', { status: 503 });
-  const params = Object.fromEntries(new URLSearchParams(await request.text()));
-  if (!validSignature(request.url, params, request.headers.get('x-twilio-signature'), token)) return new Response('forbidden', { status: 403 });
-  const type = params.MediaContentType0 || '';
-  const photo = Number(params.NumMedia) > 0 && /^image\//.test(type)
-    ? async () => toDataUrl(await fetch(params.MediaUrl0, { headers: { Authorization: 'Basic ' + Buffer.from(`${sid}:${token}`).toString('base64') } }), type)
-    : null;
-  return twiml(await answer(params.Body || '', photo));
-}

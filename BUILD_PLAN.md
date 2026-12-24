@@ -14,7 +14,7 @@
 | Reading labels | **Google Gemini API** (`gemini-3.8-flash`, free tier from Google AI Studio), called only from `api/` so the key never reaches the phone | Free (rate-limited) | In-browser **tesseract.js** OCR + text rules (free, offline, less accurate) |
 | Voice | **Web Speech API** in Chrome (`mr-IN` in and out) | Free | **Sarvam** (Indian; reported ₹1,000 free credits on sign-up) |
 | Data | JSON files in the repo, no database | Free | — |
-| WhatsApp | **Twilio WhatsApp Sandbox** → `api/whatsapp` on Vercel (Meta test number is locked, error 131031) | Free trial | Meta app made by hand on a teammate's account |
+| WhatsApp | **Meta WhatsApp Cloud API** test number → `api/whatsapp-meta` on Vercel. *Paused: the Meta business portfolio is locked (error 131031).* | Free | — |
 | Code + CI | GitHub (public repo) | Free | — |
 
 **Privacy note (goes in the README):** on Gemini's free tier, Google may use inputs to improve its products. So the app tells users to photograph only the medicine pack, never a prescription with a name on it, and photos are never stored.
@@ -30,12 +30,6 @@
 - [ ] `gh auth login`
 - [ ] **Gemini API key:** sign in at aistudio.google.com → Get API key. Keep it private; you paste it into Vercel yourself.
 - [ ] **Vercel account:** sign up at vercel.com with your GitHub account (Hobby plan)
-- [ ] **Twilio WhatsApp Sandbox.** Do this by hand; don't let Claude create the account.
-  - Sign up at twilio.com/try-twilio.
-  - Console → Messaging → Try it out → Send a WhatsApp message.
-  - From your phone, send the `join <code>` message to the sandbox number.
-  - Confirm the sample reply arrives.
-  - (The Meta app is locked with error 131031 and is no longer used.)
 - [ ] (Optional) Sarvam or Bhashini key for Marathi voice backup
 - [ ] Photograph 10 real medicine strips/bottles for testing (include at least one cough syrup and one painkiller combination)
 - [ ] Sleep. The build is 24 hours.
@@ -124,9 +118,7 @@ Convert the official files into clean JSON in `data/build/`:
 - **What to do next** (Marathi): don't take it; keep the strip and bill; return it to the chemist; tap-to-call **1800-222-365**, or open complaints.mahafda.in.
 - **Tell Claude:** "Start Phase 6"
 - **Done when:** the demo strips show all three cards correctly; committed.
-
 ---
-
 ## Phase 7: voice + offline · 23:30–02:00
 - **Voice in:** a mic button using the Web Speech API (`mr-IN`) to say the medicine name. Sarvam/Bhashini is the backup.
 - **Voice out:** read the verdict aloud with the phone's Marathi voice.
@@ -137,14 +129,11 @@ Convert the official files into clean JSON in `data/build/`:
 ---
 
 ## Phase 8: WhatsApp bot · 02:00–04:30 *(stretch: cut first if behind)*
-- `api/whatsapp.js`: a Vercel function as the Twilio webhook.
-  - Twilio POSTs a form with `Body`, `From`, `NumMedia` and `MediaUrl0`.
-  - A photo is downloaded with the Twilio SID and token, then goes to Gemini → matcher. A typed name goes straight to the matcher.
-  - The function replies with TwiML `<Response><Message>`, in Marathi, citing the notice number.
-- It checks the `X-Twilio-Signature` header so nobody else can call it.
-- You paste `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` into Vercel yourself. Then, in Twilio's Sandbox settings, set "When a message comes in" to `https://<your-app>.vercel.app/api/whatsapp`.
-- Sandbox joins expire after about 3 days, so judges and testers re-send `join <code>` before the pitch.
-- **Tell Claude:** "Start Phase 8"
+- `api/whatsapp-meta.js`: the Meta WhatsApp Cloud API webhook on Vercel; answers come from `shared/bot.js`.
+  - Meta checks the webhook once with `META_VERIFY_TOKEN`; every delivery is checked with `X-Hub-Signature-256` and `META_APP_SECRET`.
+  - A photo is downloaded from the Graph API, read by the AI, then checked by the matcher. A typed name goes straight to the matcher.
+  - The reply goes out through the Graph API, in Marathi by default, citing the notice number.
+- **Status: built and tested, paused.** Meta has locked the business portfolio (error 131031) and only delivers real messages to published apps. A review has been requested.
 - **Done when:** the test number answers a photo and a name; committed.
 
 ---
@@ -166,6 +155,4 @@ Convert the official files into clean JSON in `data/build/`:
 3. Fake batch → legal-medicine card + call FDA.
 4. Safe medicine → 🟢 "not on any list".
 5. Airplane mode → still works.
-6. The same check over WhatsApp.
-
-**Before the pitch:** re-send `join <code>` to the Twilio sandbox from every demo phone (joins expire after about 3 days).
+6. WhatsApp: show the bot's tests (live number paused until Meta unlocks the account).
