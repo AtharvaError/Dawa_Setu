@@ -116,6 +116,30 @@ The test runs found and fixed: a typed brand next to an ingredient turning green
 
 ---
 
+## Optional: SMS line (branch `Optional-SMS`)
+
+Works from any phone, including a keypad phone with no internet. Text the ingredients or a batch number to the team's number and get the verdict back by SMS, in Marathi, Hindi or English. No business account, no paid SMS provider, no WhatsApp approval.
+
+| You text | You get back (Marathi by default) |
+|---|---|
+| `Nimesulide + Paracetamol dispersible tablets` | बंदी असलेले औषध · S.O. 2394(E), 02.06.2023 · हे औषध घेऊ नका. FDA 1800-222-365 |
+| `kya nimesulide aur paracetamol safe hai` | the same check, answered in Hindi, asking which form it is |
+| `Batch GTF2281A` | the CDSCO alert month and the FDA number |
+| `Crocin` | खात्री नाही (not sure): send the composition from the back of the strip |
+
+**How it works.** A spare Android phone with a normal SIM runs [SMS Gateway for Android](https://github.com/capcom6/android-sms-gateway) (open source) in cloud mode. Each incoming SMS is posted to [`api/sms.js`](api/sms.js), signed with HMAC-SHA256 over the body and timestamp and refused if older than 5 minutes. The reply comes from the same matcher as the website ([`shared/sms.js`](shared/sms.js)), is kept to 3 SMS parts or fewer, and goes back out through the phone. Replies go only to real phone numbers, never to short codes like VM-AIRTEL, with at most 10 an hour per number. The sender's number is used only to reply and is never stored or logged.
+
+**Setup, about 10 minutes:**
+1. Install SMS Gateway for Android on the spare phone, switch on **Cloud Server**, tap **Start Service**. The app creates the login itself and shows a username and password.
+2. In Vercel, add `SMS_GATEWAY_USER`, `SMS_GATEWAY_PASS`, and `SMS_WEBHOOK_KEY` (from the app: Settings → Webhooks → Signing Key).
+3. Register the webhook once from a terminal, using your own credentials:
+   `curl -X POST -u USER:PASS -H "Content-Type: application/json" -d '{"url":"https://<your-deployment>/api/sms","event":"sms:received"}' https://api.sms-gate.app/3rdparty/v1/webhooks`
+4. Text `hi` to the phone's number from another phone.
+
+**Limits.** Each reply is an ordinary SMS from that SIM, so the SIM's plan pays for it, and most Indian plans cap SMS per day (often 100). Fine for a pilot. At scale, Indian rules (TRAI DLT) require a registered sender ID and templates, which this branch does not do.
+
+The website also gets a **📩 Send by SMS** button on each verdict. It opens the phone's own SMS app with the same short text, so a result can be forwarded to family with no account at all.
+
 ## Tech
 - **Front end:** plain HTML + JavaScript, built with Vite; tesseract.js for offline OCR; Web Speech API; a hand-written service worker.
 - **Back end:** Vercel serverless functions (`api/`): `read-label.js` (AI proxy; the key stays on the server; 10 requests/min per IP) and `whatsapp-meta.js` (paused).
