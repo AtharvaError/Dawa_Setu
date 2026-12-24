@@ -36,6 +36,8 @@
     .actions a.secondary { background: #fff; color: var(--red); border: 2px solid var(--red); }
     ol, ul { margin: 6px 0; padding-left: 22px; }
     a { color: var(--brand); }
+    .photo-btn { display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .note { background: #fff; border: 1px dashed #888; border-radius: 8px; padding: 10px; margin: 0 0 14px; font-size: 16px; }
     footer { font-size: 14px; color: var(--muted); text-align: center; }
   </style>
 </head>
@@ -48,6 +50,13 @@
       </div>
     </header>
     <p class="tag" data-t="tagline"></p>
+
+    <form id="photo">
+      <h2 data-t="photoTitle"></h2>
+      <p class="small" data-t="photoHint"></p>
+      <label class="submit photo-btn" for="pic"><span data-t="takePhoto"></span></label>
+      <input id="pic" type="file" accept="image/*" capture="environment" hidden>
+    </form>
 
     <form id="combo">
       <h2 data-t="comboTitle"></h2>

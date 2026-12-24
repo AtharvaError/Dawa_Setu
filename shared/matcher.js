@@ -116,7 +116,22 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
     }));
   }
 
-  return { norm, checkCombo, checkBatch, h2Check, alternatives };
+  // Offline fallback: raw OCR text (tesseract) -> known ingredient names, batch number, maker. No AI involved.
+  const vocab = [...new Set([...rows.flatMap(r => [...r.keys]), ...nlem.flatMap(n => n.ingredients.map(norm)), ...syn.keys()])]
+    .filter(v => v.length >= 4).sort((a, b) => b.length - a.length);
+  function readLabelText(text) {
+    let hay = ' ' + String(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
+    const found = [];
+    for (const v of vocab) {
+      if (hay.includes(' ' + v + ' ')) { found.push(norm(v)); hay = hay.split(' ' + v + ' ').join(' | '); }
+    }
+    const batch = String(text).match(/\b(?:B\.?\s*No|Batch(?:\s*No)?|Lot(?:\s*No)?)\.?\s*[:.]?\s*([A-Z0-9][A-Z0-9\-\/]{2,15})/i)?.[1] ?? null;
+    const manufacturer = String(text).match(/(?:Mfd|Mfg|Manufactured)\.?\s*by\s*[:.]?\s*([^\n]{3,80})/i)?.[1].trim() ?? null;
+    const form = String(text).match(/\b(dispersible tablets?|tablets?|capsules?|syrup|suspension|injection|drops|cream|ointment|gel|lotion|oral liquid)\b/i)?.[1] ?? null;
+    return { ingredients: [...new Set(found)], batch, manufacturer, form };
+  }
+
+  return { norm, checkCombo, checkBatch, h2Check, alternatives, readLabelText };
 }
 
 // "Nimesulide + Paracetamol", "nimesulide, paracetamol", "Nimesulide and Paracetamol" -> ["Nimesulide", "Paracetamol"]

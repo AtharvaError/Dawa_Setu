@@ -92,3 +92,10 @@ test('alternatives: NLEM + cheapest Jan Aushadhi generics with MRP', () => {
 test('parseIngredients splits on + , & and "and"', () => {
   assert.deepEqual(parseIngredients('Nimesulide + Paracetamol and Caffeine, Menthol'), ['Nimesulide', 'Paracetamol', 'Caffeine', 'Menthol']);
 });
+test('OCR fallback pulls ingredients, batch and maker from raw label text', () => {
+  const r = m.readLabelText('NIMESULIDE & PARACETAMOL\nDISPERSIBLE TABLETS\nEach tablet contains: Nimesulide BP 50 mg\nParacetamol IP 125 mg\nB.No. : AB1234\nMfd. by: Acme Labs Pvt Ltd, Baddi');
+  assert.deepEqual(r.ingredients.sort(), ['nimesulide', 'paracetamol']);
+  assert.equal(r.batch, 'AB1234');
+  assert.match(r.manufacturer, /^Acme Labs/);
+  assert.equal(m.checkCombo(r.ingredients, r.form).level, 'banned'); // dispersible tablets: S.O. 2394(E)
+});

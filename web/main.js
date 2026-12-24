@@ -35,6 +35,11 @@ const T = {
     say_none: 'हा बॅच नंबर CDSCO सूचनांमध्ये (जानेवारी २०१९ – नोव्हेंबर २०२६) सापडला नाही. याचा अर्थ औषध खरे आहेच, असा नाही.',
     maker: 'कंपनी', lab: 'तपासणी', month: 'महिना',
     h2Title: 'QR कोड तपासा', h2Say: 'या ब्रँडच्या पाकिटावर QR कोड असणे कायद्याने बंधनकारक आहे. QR कोड नसेल तर दुकानदाराला विचारा आणि उत्पादन तारीख पाहा (१ ऑगस्ट २०२३ नंतरच्या पाकिटावर QR हवा).',
+    photoTitle: 'पाकिटाचा फोटो घ्या', photoHint: 'घटक आणि बॅच नंबर दिसेल अशा बाजूचा फोटो घ्या. डॉक्टरांची चिठ्ठी किंवा तुमचे नाव फोटोत घेऊ नका.',
+    takePhoto: '📷 फोटो घ्या', reading: 'पाकिटावरचे शब्द वाचत आहे…',
+    aiRead: 'AI ने पाकिटावरचे शब्द वाचले. ते तुमच्या पाकिटाशी जुळतात का ते पाहा; चूक असल्यास वर दुरुस्त करून पुन्हा तपासा. निर्णय सरकारी यादीवरून आहे, AI चा नाही.',
+    ocrRead: 'इंटरनेट/AI उपलब्ध नसल्याने फोनवरच शब्द वाचले. हे कमी अचूक असू शकते; घटक नीट तपासा.',
+    blurry: 'फोटो स्पष्ट नाही. उजेडात, जवळून पुन्हा फोटो घ्या किंवा घटक हाताने लिहा.', photoFail: 'फोटो वाचता आला नाही. घटक हाताने लिहा.',
     empty: 'घटकांची नावे लिहा.', loading: 'तपासत आहे…',
     privacy: 'आम्ही तुमचे नाव, फोटो किंवा माहिती साठवत नाही.', dataNote: 'माहिती: CDSCO, आरोग्य मंत्रालय राजपत्र, NLEM 2022, जन औषधी (२४ डिसेंबर २०२६ पर्यंत).',
   },
@@ -64,6 +69,11 @@ const T = {
     say_none: 'यह बैच नंबर CDSCO अलर्ट (जनवरी 2019 – नवंबर 2026) में नहीं मिला। इसका मतलब यह नहीं कि दवा असली ही है।',
     maker: 'कंपनी', lab: 'जाँच', month: 'महीना',
     h2Title: 'QR कोड जाँचें', h2Say: 'इस ब्रांड के पैक पर QR कोड होना ज़रूरी है। QR कोड न हो तो दुकानदार से पूछें और बनने की तारीख देखें (1 अगस्त 2023 के बाद के पैक पर QR होना चाहिए)।',
+    photoTitle: 'पैक की फ़ोटो लें', photoHint: 'जिस तरफ़ घटक और बैच नंबर लिखा हो, उसकी फ़ोटो लें। डॉक्टर की पर्ची या अपना नाम फ़ोटो में न लें।',
+    takePhoto: '📷 फ़ोटो लें', reading: 'पैक पर लिखा पढ़ रहे हैं…',
+    aiRead: 'AI ने पैक पर लिखा पढ़ा है। देखें कि यह आपके पैक से मिलता है; गलती हो तो ऊपर ठीक करके फिर जाँचें। फ़ैसला सरकारी सूची से है, AI से नहीं।',
+    ocrRead: 'इंटरनेट/AI नहीं मिला, इसलिए फ़ोन पर ही पढ़ा गया। यह कम सही हो सकता है; घटक ध्यान से जाँचें।',
+    blurry: 'फ़ोटो साफ़ नहीं है। रोशनी में, पास से फिर फ़ोटो लें या घटक हाथ से लिखें।', photoFail: 'फ़ोटो पढ़ी नहीं जा सकी। घटक हाथ से लिखें।',
     empty: 'घटकों के नाम लिखें।', loading: 'जाँच रहे हैं…',
     privacy: 'हम आपका नाम, फ़ोटो या जानकारी सेव नहीं करते।', dataNote: 'स्रोत: CDSCO, स्वास्थ्य मंत्रालय राजपत्र, NLEM 2022, जन औषधि (24 दिसंबर 2026 तक)।',
   },
@@ -93,6 +103,11 @@ const T = {
     say_none: 'This batch number is not in the CDSCO alerts (Jan 2019 – Nov 2026). This does not prove the medicine is genuine.',
     maker: 'Company', lab: 'Tested by', month: 'Month',
     h2Title: 'Check the QR code', h2Say: 'By law this brand\'s pack must carry a QR code. If it has none, ask the chemist and check the manufacturing date (packs made after 1 Aug 2023 must have one).',
+    photoTitle: 'Take a photo of the pack', photoHint: 'Photograph the side with the ingredients and batch number. Keep prescriptions and your name out of the photo.',
+    takePhoto: '📷 Take photo', reading: 'Reading the pack…',
+    aiRead: 'AI read the text on the pack. Check it matches your pack; if anything is wrong, fix it above and check again. The verdict comes from the government lists, not from the AI.',
+    ocrRead: 'No internet/AI, so the phone read the text itself. This can be less accurate; check the ingredients carefully.',
+    blurry: 'The photo is not clear. Take it again closer, in good light, or type the ingredients.', photoFail: 'Could not read the photo. Please type the ingredients.',
     empty: 'Type the ingredient names.', loading: 'Checking…',
     privacy: 'We do not store your name, photos or details.', dataNote: 'Data: CDSCO, Health Ministry gazettes, NLEM 2022, Jan Aushadhi (up to 24 Dec 2026).',
   },
@@ -168,21 +183,71 @@ function renderBatch(batch, maker) {
     ${['alert', 'possible'].includes(r.level) ? nextSteps() : ''}</div>`;
 }
 
+function show(html) { $('#out').innerHTML = html; $('#out').scrollIntoView({ behavior: 'smooth' }); }
+
 $('#combo').addEventListener('submit', e => {
   e.preventDefault();
   const ingredients = parseIngredients($('#ing').value);
   const form = $('#form').value.trim(), brand = $('#brand').value.trim();
-  last = () => { $('#out').innerHTML = ingredients.length ? renderCombo(ingredients, form, brand) : `<p>${t('empty')}</p>`; };
-  last(); $('#out').scrollIntoView({ behavior: 'smooth' });
+  last = () => show(ingredients.length ? renderCombo(ingredients, form, brand) : `<p>${t('empty')}</p>`);
+  last();
+});
+
+// Photo -> shrink to ~1200 px JPEG in the browser (cheap upload on 3G) -> AI reads the text -> the matcher decides.
+async function shrink(file, max = 1200) {
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.8);
+}
+
+async function readWithAI(dataUrl) {
+  const r = await fetch('/api/read-label', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl }) });
+  const j = await r.json().catch(() => ({}));
+  return j.ok ? j.label : null;
+}
+
+async function readOnPhone(dataUrl) { // fallback when offline or the AI is unavailable
+  const { default: Tesseract } = await import('tesseract.js');
+  const { data } = await Tesseract.recognize(dataUrl, 'eng');
+  return { ...m.readLabelText(data.text), legible: true };
+}
+
+$('#pic').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  show(`<p>${t('reading')}</p>`);
+  let label = null, note = 'aiRead';
+  try {
+    const dataUrl = await shrink(file);
+    label = navigator.onLine ? await readWithAI(dataUrl).catch(() => null) : null;
+    if (!label) { note = 'ocrRead'; label = await readOnPhone(dataUrl); }
+  } catch { label = null; }
+  if (!label) { last = () => show(`<p class="note">${t('photoFail')}</p>`); return last(); }
+  if (label.legible === false) { last = () => show(`<p class="note">${t('blurry')}</p>`); return last(); }
+
+  const names = (label.ingredients || []).map(i => i.name ?? i);
+  $('#ing').value = names.join(' + ');
+  $('#form').value = label.form || '';
+  $('#brand').value = label.brand || '';
+  $('#bno').value = label.batch || '';
+  $('#maker').value = label.manufacturer || '';
+  if (label.batch) await loadAlerts();
+  last = () => show(`<p class="note">${t(note)}</p>` +
+    (names.length ? renderCombo(names, label.form || '', label.brand || '') : `<p class="note">${t('empty')}</p>`) +
+    (label.batch ? renderBatch(label.batch, label.manufacturer || '') : ''));
+  last();
 });
 
 $('#batch').addEventListener('submit', async e => {
   e.preventDefault();
   const batch = $('#bno').value.trim(), maker = $('#maker').value.trim();
-  $('#out').innerHTML = `<p>${t('loading')}</p>`;
+  show(`<p>${t('loading')}</p>`);
   await loadAlerts();
-  last = () => { $('#out').innerHTML = renderBatch(batch, maker); };
-  last(); $('#out').scrollIntoView({ behavior: 'smooth' });
+  last = () => show(renderBatch(batch, maker));
+  last();
 });
 
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
