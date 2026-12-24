@@ -105,6 +105,18 @@ function renderBatch(batch, maker) {
     ${['alert', 'possible'].includes(r.level) ? nextSteps() : ''}</div>`;
 }
 
+// The blister strip: four pockets, one open tool at a time.
+function openPanel(id) {
+  document.querySelectorAll('.pocket').forEach(p => p.setAttribute('aria-selected', p.dataset.panel === id));
+  document.querySelectorAll('.panel').forEach(f => { f.hidden = f.id !== id; });
+}
+document.querySelectorAll('.pocket').forEach(p => p.addEventListener('click', () => {
+  openPanel(p.dataset.panel);
+  if (p.dataset.panel === 'photo' && matchMedia('(max-width: 859px)').matches) return $('#pic').click(); // phone: straight to the camera
+  $('#' + p.dataset.panel).querySelector('input:not([hidden]), textarea')?.focus({ preventScroll: true });
+}));
+openPanel('photo');
+
 function show(html) { $('#out').innerHTML = html; $('#out').scrollIntoView({ behavior: 'smooth' }); }
 
 $('#combo').addEventListener('submit', async e => {
@@ -189,7 +201,7 @@ $('#out').addEventListener('click', e => {
   if ('pharma' in d) { b.closest('.result').querySelector('.pharma').hidden = false; sayText(t('pharmaLine')); }
   if ('save' in d && current) { saveMed(current); b.replaceWith(Object.assign(document.createElement('p'), { className: 'small', textContent: t('savedOk') })); }
   if ('share' in d) navigator.share ? navigator.share({ text: d.share }).catch(() => {}) : open('https://wa.me/?text=' + encodeURIComponent(d.share));
-  if ('go' in d) $('#photo').scrollIntoView({ behavior: 'smooth' });
+  if ('go' in d) { openPanel('photo'); $('#check').scrollIntoView({ behavior: 'smooth' }); }
 });
 
 // My medicines: saved on this phone only. Each visit re-checks them against the current lists and shows any new order.

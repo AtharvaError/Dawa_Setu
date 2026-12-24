@@ -3,111 +3,270 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b5d3b">
+  <meta name="theme-color" content="#16233f">
+  <meta name="description" content="Check if a medicine is banned, restricted or under a fake-batch alert, using Government of India lists. Marathi, Hindi, English. Works offline.">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon-192.png">
-  <title>Dawa Setu</title>
+  <title>Dawa Setu · दवा सेतू</title>
   <style>
-    :root { --ink: #1b1b1b; --muted: #5a5a5a; --line: #d9d9d9; --brand: #0b5d3b;
-      --red: #b3261e; --red-bg: #fdecea; --amber: #8a5300; --amber-bg: #fff4e0; --green: #1e6b34; --green-bg: #e8f5ec; --blue-bg: #eaf1fb; }
+    /* Tokens: paper, gazette ink, blister foil, seal blue. Red / amber / green are for verdicts only. */
+    :root {
+      --paper: #f2f5f3; --ink: #16233f; --ink-2: #44506a; --line: #cfd6dc;
+      --foil-hi: #f7f9fa; --foil: #dde2e7; --foil-lo: #b9c1c9; --seal: #27408b; --seal-bg: #e7ebf6;
+      --red: #b3261e; --red-bg: #fbe9e7; --amber: #8a5300; --amber-bg: #fdf1dc; --green: #1e6b34; --green-bg: #e5f3e9;
+      --font: "Noto Sans Devanagari", "Noto Sans", Roboto, "Segoe UI", system-ui, sans-serif;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 18px/1.5 system-ui, "Noto Sans Devanagari", "Noto Sans", sans-serif; color: var(--ink); background: #f6f6f3; }
-    main { max-width: 480px; margin: 0 auto; padding: 12px 14px 40px; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    h1 { font-size: 26px; margin: 4px 0 0; color: var(--brand); }
-    .tag { margin: 2px 0 14px; color: var(--muted); font-size: 16px; }
-    .langs button { font: inherit; font-size: 15px; padding: 6px 10px; border: 1px solid var(--line); background: #fff; border-radius: 6px; }
-    .langs button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-    form { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 0 0 14px; }
-    h2 { font-size: 19px; margin: 0 0 8px; }
-    label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 16px; }
-    input { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #b9b9b9; border-radius: 8px; background: #fff; }
-    .submit { width: 100%; margin-top: 14px; min-height: 50px; font: inherit; font-weight: 700; border: 0; border-radius: 8px; background: var(--brand); color: #fff; }
-    .result { border-radius: 10px; padding: 14px; margin: 0 0 14px; border: 2px solid; background: #fff; }
-    .result h3 { margin: 0 0 6px; font-size: 21px; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 17px/1.6 var(--font); color: var(--ink); background: var(--paper); }
+    a { color: var(--seal); }
+    :focus-visible { outline: 3px solid var(--seal); outline-offset: 2px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 9; }
+
+    /* Top bar */
+    .top { position: sticky; top: 0; z-index: 5; background: rgba(242,245,243,.94); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: 14px; min-height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; line-height: 1.1; }
+    .brand small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-2); }
+    .nav { display: none; gap: 18px; margin-left: auto; }
+    .nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; } .nav a:hover { color: var(--ink); }
+    .langs { margin-left: auto; display: flex; border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: 3px; }
+    .langs button { font: inherit; font-size: 14px; padding: 5px 11px; border: 0; background: none; border-radius: 999px; color: var(--ink-2); cursor: pointer; }
+    .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .offline { margin: 0; background: var(--ink); color: #fff; text-align: center; font-size: 14px; padding: 6px; }
+
+    /* Hero: the question, and the blister strip of four tools */
+    .hero { display: grid; gap: 22px; padding: 26px 0 8px; }
+    .hero h1 { font-size: clamp(34px, 8.5vw, 58px); line-height: 1.08; font-weight: 800; letter-spacing: -.015em; margin: 0; max-width: 15ch; text-wrap: balance; }
+    .hero p { margin: 10px 0 0; color: var(--ink-2); font-size: 18px; max-width: 38ch; }
+    .strip { position: relative; border-radius: 22px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      background: linear-gradient(135deg, var(--foil-hi) 0%, var(--foil) 38%, var(--foil-hi) 52%, var(--foil) 70%, var(--foil-lo) 100%);
+      box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.08), 0 1px 2px rgba(22,35,63,.18); }
+    .cell { padding: 8px; } /* perforations between the pockets */
+    .cell:nth-child(odd) { border-right: 2px dashed rgba(22,35,63,.18); }
+    .cell:nth-child(-n+2) { border-bottom: 2px dashed rgba(22,35,63,.18); }
+    .pocket { width: 100%; min-height: 112px; display: grid; place-items: center; gap: 6px; padding: 14px 8px; cursor: pointer;
+      font: inherit; font-weight: 700; font-size: 16px; line-height: 1.25; color: var(--ink); text-align: center;
+      border: 1px solid rgba(255,255,255,.9); border-radius: 26px;
+      background: radial-gradient(ellipse at 35% 28%, #ffffff 0%, #eef1f4 45%, #d3d9df 100%);
+      box-shadow: 0 3px 0 rgba(22,35,63,.14), 0 6px 12px rgba(22,35,63,.10); transition: transform .12s, box-shadow .12s; }
+    .pocket svg { width: 30px; height: 30px; stroke: var(--seal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .pocket[aria-selected="true"] { transform: translateY(2px) scale(.97); color: var(--seal);
+      background: radial-gradient(ellipse at 50% 60%, #f4f6fb 0%, var(--seal-bg) 100%);
+      box-shadow: inset 0 2px 6px rgba(22,35,63,.22), 0 0 0 2px var(--seal); }
+
+    /* Tool panel + result */
+    .tool { display: grid; gap: 18px; padding: 18px 0 34px; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 0; }
+    .panel h2 { font-size: 21px; margin: 0 0 4px; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; font-size: 15px; }
+    input, textarea { width: 100%; font: inherit; padding: 11px 12px; border: 1px solid #a9b3bd; border-radius: 10px; background: #fff; color: var(--ink); }
+    textarea { min-height: 96px; resize: vertical; }
+    .submit { width: 100%; margin-top: 16px; min-height: 52px; font: inherit; font-weight: 700; border: 0; border-radius: 10px; background: var(--seal); color: #fff; cursor: pointer; }
+    .photo-btn { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .row { display: flex; gap: 8px; }
+    .mic { flex: 0 0 52px; font-size: 22px; border: 1px solid #a9b3bd; border-radius: 10px; background: #fff; cursor: pointer; }
+    .mic.on { background: var(--red-bg); border-color: var(--red); }
+
+    .result { border-radius: 14px; padding: 16px; margin: 0 0 14px; border: 2px solid; background: #fff; }
+    .result h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; }
     .banned { border-color: var(--red); background: var(--red-bg); } .banned h3 { color: var(--red); }
     .restricted, .stayed, .close, .possible, .unsure { border-color: var(--amber); background: var(--amber-bg); }
     .restricted h3, .stayed h3, .close h3, .possible h3, .unsure h3 { color: var(--amber); }
     .clear, .none, .other_maker { border-color: var(--green); background: var(--green-bg); } .clear h3, .none h3, .other_maker h3 { color: var(--green); }
-    .info { border-color: #6b8fc7; background: var(--blue-bg); }
-    .hit { border-top: 1px solid rgba(0,0,0,.12); padding-top: 8px; margin-top: 8px; font-size: 16px; }
+    .info { border-color: #8197c9; background: var(--seal-bg); }
+    .hit { border-top: 1px solid rgba(22,35,63,.14); padding-top: 8px; margin-top: 8px; font-size: 15.5px; }
     .hit b { display: block; }
-    .small { font-size: 15px; color: var(--muted); }
+    .small { font-size: 14.5px; color: var(--ink-2); }
     .actions { display: grid; gap: 8px; margin-top: 10px; }
-    .actions a { display: block; text-align: center; padding: 12px; border-radius: 8px; font-weight: 700; text-decoration: none; background: var(--red); color: #fff; }
+    .actions a { display: block; text-align: center; padding: 12px; border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--red); color: #fff; }
     .actions a.secondary { background: #fff; color: var(--red); border: 2px solid var(--red); }
     ol, ul { margin: 6px 0; padding-left: 22px; }
-    a { color: var(--brand); }
-    .photo-btn { display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .note { background: #fff; border: 1px dashed #888; border-radius: 8px; padding: 10px; margin: 0 0 14px; font-size: 16px; }
-    .row { display: flex; gap: 8px; }
-    .mic { flex: 0 0 52px; font-size: 24px; border: 1px solid #b9b9b9; border-radius: 8px; background: #fff; }
-    .mic.on { background: var(--red-bg); border-color: var(--red); }
-    .speak { float: right; font: inherit; font-size: 15px; padding: 4px 10px; border: 1px solid rgba(0,0,0,.25); border-radius: 6px; background: #fff; }
-    .offline { background: #333; color: #fff; text-align: center; font-size: 15px; padding: 6px; border-radius: 6px; margin-bottom: 10px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chips button, .btn2 { font: inherit; font-size: 16px; padding: 10px 14px; border-radius: 8px; border: 2px solid var(--brand); background: #fff; color: var(--brand); font-weight: 600; }
-    .pharma { background: #fff; border: 2px solid #333; border-radius: 8px; padding: 10px; margin-top: 10px; font-size: 16px; }
-    textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #b9b9b9; border-radius: 8px; min-height: 90px; }
-    footer { font-size: 14px; color: var(--muted); text-align: center; }
+    .note { background: #fff; border: 1px dashed #8a95a3; border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; font-size: 15.5px; }
+    .speak { float: right; font: inherit; font-size: 14px; padding: 4px 10px; border: 1px solid rgba(22,35,63,.3); border-radius: 8px; background: #fff; cursor: pointer; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .chips button, .btn2 { font: inherit; font-size: 15px; padding: 9px 14px; border-radius: 10px; border: 2px solid var(--seal); background: #fff; color: var(--seal); font-weight: 600; cursor: pointer; }
+    .pharma { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 15px; }
+    #out:empty { display: none; }
+
+    /* Explainer sections */
+    .sec { padding: 40px 0; border-top: 1px solid var(--line); }
+    .sec h2 { font-size: clamp(24px, 5vw, 32px); line-height: 1.2; margin: 0 0 6px; }
+    .sec .lead { color: var(--ink-2); margin: 0 0 22px; max-width: 60ch; }
+    .bridge { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; position: relative; }
+    .bridge li { position: relative; padding: 0 0 22px 52px; }
+    .bridge li::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 700; }
+    .bridge li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 38px; bottom: 4px; border-left: 2px solid var(--seal); }
+    .bridge h3 { margin: 4px 0 2px; font-size: 19px; }
+    .bridge p { margin: 0; color: var(--ink-2); max-width: 46ch; }
+    .sources { display: grid; gap: 0; margin: 0; }
+    .sources div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .sources dt { font-weight: 800; font-size: 22px; color: var(--seal); font-variant-numeric: tabular-nums; }
+    .sources dd { margin: 0; }
+    .never { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .never li { padding-left: 34px; position: relative; max-width: 60ch; }
+    .never li::before { content: "✕"; position: absolute; left: 0; top: 0; width: 24px; height: 24px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--red-bg); color: var(--red); font-size: 13px; font-weight: 800; }
+    .help { background: var(--ink); color: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 14px; }
+    .help h2 { color: #fff; } .help p { margin: 0; color: #c9d1e0; max-width: 52ch; }
+    .help a.call { display: inline-block; background: #fff; color: var(--ink); font-weight: 800; font-size: 22px; padding: 12px 18px; border-radius: 12px; text-decoration: none; }
+    .help a.web { color: #fff; }
+    footer { padding: 26px 0 40px; color: var(--ink-2); font-size: 14px; }
+    footer p { margin: 0 0 8px; max-width: 70ch; }
+
+    @media (min-width: 860px) {
+      .nav { display: flex; } .langs { margin-left: 18px; }
+      .hero { grid-template-columns: 1.05fr 1fr; align-items: center; padding: 56px 0 18px; gap: 40px; }
+      .strip { padding: 18px; }
+      .pocket { min-height: 132px; font-size: 17px; }
+      .tool { grid-template-columns: 1.05fr 1fr; align-items: start; gap: 40px; }
+      .tool .panels { order: 2; } .tool .results { order: 1; position: sticky; top: 76px; }
+      .bridge { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .bridge li { padding: 52px 0 0; }
+      .bridge li:not(:last-child)::after { left: 40px; right: -24px; top: 17px; bottom: auto; border-left: 0; border-top: 2px solid var(--seal); }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+      .help { grid-template-columns: 1.4fr 1fr; align-items: center; padding: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <div><h1 data-t="title"></h1></div>
+  <a class="skip" href="#check" data-t="skip"></a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="9" width="30" height="16" rx="8" fill="#27408b"/><path d="M17 9h7a8 8 0 0 1 0 16h-7z" fill="#dde2e7"/><path d="M4 30c5-6 21-6 26 0" stroke="#16233f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <span>दवा सेतू<small>Dawa Setu</small></span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#check" data-t="navCheck"></a><a href="#how" data-t="navHow"></a><a href="#sources" data-t="navSources"></a><a href="#help" data-t="navHelp"></a>
+      </nav>
       <div class="langs" role="group" aria-label="Language">
-        <button data-lang="mr">मराठी</button><button data-lang="hi">हिंदी</button><button data-lang="en">English</button>
+        <button data-lang="mr">मराठी</button><button data-lang="hi">हिंदी</button><button data-lang="en">EN</button>
       </div>
-    </header>
-    <p class="tag" data-t="tagline"></p>
-    <p class="offline" id="offline" hidden data-t="offline"></p>
-    <section id="meds" hidden></section>
+    </div>
+  </header>
+  <p class="offline" id="offline" hidden data-t="offline"></p>
 
-    <form id="photo">
-      <h2 data-t="photoTitle"></h2>
-      <p class="small" data-t="photoHint"></p>
-      <label class="submit photo-btn" for="pic"><span data-t="takePhoto"></span></label>
-      <input id="pic" type="file" accept="image/*" capture="environment" hidden>
-    </form>
+  <main id="check">
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <h1 data-t="heroQ"></h1>
+          <p data-t="heroSub"></p>
+        </div>
+        <div class="strip" role="tablist" aria-label="Ways to check">
+          <div class="cell"><button class="pocket" role="tab" data-panel="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="pkPhoto"></span></button></div>
+          <div class="cell"><button class="pocket" role="tab" data-panel="msg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-t="pkMsg"></span></button></div>
+          <div class="cell"><button class="pocket" role="tab" data-panel="combo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg><span data-t="pkName"></span></button></div>
+          <div class="cell"><button class="pocket" role="tab" data-panel="batch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/></svg><span data-t="pkBatch"></span></button></div>
+        </div>
+      </section>
 
-    <form id="msg">
-      <h2 data-t="msgTitle"></h2>
-      <p class="small" data-t="msgHint"></p>
-      <label for="claim" data-t="msgLabel"></label>
-      <textarea id="claim" name="claim" placeholder="🚨 सरकारने पॅरासिटामॉलवर बंदी घातली आहे. हा मेसेज सर्वांना पाठवा!"></textarea>
-      <div class="chips"><label class="btn2" for="shot" style="margin:0"><span data-t="msgShot"></span></label><span class="small" id="shotName"></span></div>
-      <input id="shot" type="file" accept="image/*" hidden>
-      <button class="submit" data-t="checkMsg"></button>
-    </form>
+      <section class="tool">
+        <div class="panels">
+          <form id="photo" class="panel" role="tabpanel">
+            <h2 data-t="photoTitle"></h2>
+            <p class="small" data-t="photoHint"></p>
+            <label class="submit photo-btn" for="pic"><span data-t="takePhoto"></span></label>
+            <input id="pic" type="file" accept="image/*" capture="environment" hidden>
+          </form>
 
-    <form id="combo">
-      <h2 data-t="comboTitle"></h2>
-      <label for="ing" data-t="ingLabel"></label>
-      <div class="row">
-        <input id="ing" name="ing" autocomplete="off" placeholder="Nimesulide + Paracetamol" required>
-        <button type="button" id="mic" class="mic" hidden aria-label="Speak">🎤</button>
+          <form id="msg" class="panel" role="tabpanel" hidden>
+            <h2 data-t="msgTitle"></h2>
+            <p class="small" data-t="msgHint"></p>
+            <label for="claim" data-t="msgLabel"></label>
+            <textarea id="claim" name="claim" placeholder="🚨 सरकारने पॅरासिटामॉलवर बंदी घातली आहे. हा मेसेज सर्वांना पाठवा!"></textarea>
+            <div class="chips"><label class="btn2" for="shot" style="margin:0"><span data-t="msgShot"></span></label><span class="small" id="shotName"></span></div>
+            <input id="shot" type="file" accept="image/*" hidden>
+            <button class="submit" data-t="checkMsg"></button>
+          </form>
+
+          <form id="combo" class="panel" role="tabpanel" hidden>
+            <h2 data-t="comboTitle"></h2>
+            <label for="ing" data-t="ingLabel"></label>
+            <div class="row">
+              <input id="ing" name="ing" autocomplete="off" placeholder="Nimesulide + Paracetamol" required>
+              <button type="button" id="mic" class="mic" hidden aria-label="Speak">🎤</button>
+            </div>
+            <p class="small" id="micHint" hidden data-t="micHint"></p>
+            <label for="form" data-t="formLabel"></label>
+            <input id="form" name="form" autocomplete="off" placeholder="Tablet / Syrup">
+            <label for="brand" data-t="brandLabel"></label>
+            <input id="brand" name="brand" autocomplete="off" placeholder="Dolo 650">
+            <button class="submit" data-t="check"></button>
+          </form>
+
+          <form id="batch" class="panel" role="tabpanel" hidden>
+            <h2 data-t="batchTitle"></h2>
+            <label for="bno" data-t="batchLabel"></label>
+            <input id="bno" name="bno" autocomplete="off" placeholder="GTF2281A" required>
+            <label for="maker" data-t="makerLabel"></label>
+            <input id="maker" name="maker" autocomplete="off" placeholder="Mfd. by ...">
+            <button class="submit" data-t="checkBatch"></button>
+          </form>
+        </div>
+        <div class="results">
+          <section id="out" aria-live="polite"></section>
+          <section id="meds" hidden></section>
+        </div>
+      </section>
+    </div>
+
+    <section class="sec" id="how">
+      <div class="wrap">
+        <h2 data-t="howTitle"></h2>
+        <p class="lead" data-t="howLead"></p>
+        <ol class="bridge">
+          <li data-n="1"><h3 data-t="how1t"></h3><p data-t="how1"></p></li>
+          <li data-n="2"><h3 data-t="how2t"></h3><p data-t="how2"></p></li>
+          <li data-n="3"><h3 data-t="how3t"></h3><p data-t="how3"></p></li>
+        </ol>
       </div>
-      <p class="small" id="micHint" hidden data-t="micHint"></p>
-      <label for="form" data-t="formLabel"></label>
-      <input id="form" name="form" autocomplete="off" placeholder="Tablet / Syrup">
-      <label for="brand" data-t="brandLabel"></label>
-      <input id="brand" name="brand" autocomplete="off" placeholder="Dolo 650">
-      <button class="submit" data-t="check"></button>
-    </form>
+    </section>
 
-    <form id="batch">
-      <h2 data-t="batchTitle"></h2>
-      <label for="bno" data-t="batchLabel"></label>
-      <input id="bno" name="bno" autocomplete="off" placeholder="GTF2281A" required>
-      <label for="maker" data-t="makerLabel"></label>
-      <input id="maker" name="maker" autocomplete="off" placeholder="Mfd. by ...">
-      <button class="submit" data-t="checkBatch"></button>
-    </form>
+    <section class="sec" id="sources">
+      <div class="wrap two">
+        <div>
+          <h2 data-t="srcTitle"></h2>
+          <p class="lead" data-t="srcLead"></p>
+          <dl class="sources">
+            <div><dt>705</dt><dd data-t="src1"></dd></div>
+            <div><dt>7,521</dt><dd data-t="src2"></dd></div>
+            <div><dt>299</dt><dd data-t="src3"></dd></div>
+            <div><dt>2,453</dt><dd data-t="src4"></dd></div>
+          </dl>
+          <p class="small"><a href="https://github.com/AtharvaError/Dawa_Setu/blob/main/data/SOURCES.md" target="_blank" rel="noopener" data-t="srcLink"></a></p>
+        </div>
+        <div>
+          <h2 data-t="neverTitle"></h2>
+          <p class="lead" data-t="neverLead"></p>
+          <ul class="never">
+            <li data-t="never1"></li><li data-t="never2"></li><li data-t="never3"></li><li data-t="never4"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <section id="out" aria-live="polite"></section>
-    <footer><p data-t="privacy"></p><p data-t="dataNote"></p></footer>
+    <section class="sec" id="help">
+      <div class="wrap">
+        <div class="help">
+          <div><h2 data-t="helpTitle"></h2><p data-t="helpText"></p></div>
+          <div><a class="call" href="tel:1800222365">📞 1800-222-365</a><p style="margin-top:10px"><a class="web" href="https://complaints.mahafda.in/" target="_blank" rel="noopener" data-t="reportOnline"></a></p></div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <p data-t="privacy"></p>
+      <p data-t="dataNote"></p>
+      <p><a href="https://github.com/AtharvaError/Dawa_Setu" target="_blank" rel="noopener" data-t="footCode"></a></p>
+    </div>
+  </footer>
   <script type="module" src="./main.js"></script>
 </body>
 </html>

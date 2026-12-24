@@ -67,6 +67,7 @@ photo / voice / typed text
 | Ask the pharmacist (spoken request + English evidence panel) | ✅ **Real** (Web Speech) |
 | Offline photo reading | ✅ **Real**: tesseract.js OCR on the phone (less accurate than the AI) |
 | Voice in (mr-IN / hi-IN / en-IN) and read-aloud verdicts | ✅ **Real**: the browser's Web Speech API. Needs Chrome on Android; voice input needs a connection |
+| Website: blister-strip home with four tools, how-it-works, sources, help | ✅ **Real**: plain HTML/CSS, no framework, no web fonts (Android's own Devanagari font), so it stays light on 3G and works offline |
 | Offline mode (PWA) | ✅ **Real**: a service worker keeps the app and all the lists on the phone after the first visit |
 | Marathi / Hindi / English interface | ✅ **Real**, hand-written strings, no machine translation at run time |
 | WhatsApp bot | ⏸️ **Built and tested, not live.** `api/whatsapp-meta.js` (Meta Cloud API, signed webhooks, photo + text) passes its tests. Meta locked the business portfolio (error 131031) and only delivers to published apps, so there's no live number. A review has been requested. |
@@ -84,7 +85,7 @@ Sample data: none needed. The demo inputs are below.
 | A photo of a *Nimesulide + Paracetamol Dispersible Tablets* strip | 🔴 Banned, S.O. 2394(E) (2023) |
 | `पैरासिटामोल + निमेसुलाइड` (Hindi script) | AI reads it as *Paracetamol + Nimesulide* → 🟠 restricted / close matches with notices |
 | `Phenylpropanolamine` | 🟠 Ban stayed by a court, G.S.R. 82(E) |
-| Batch `B95Y032`, maker `Mankind Pharma` | 🔴 CDSCO fake-drug alert |
+| Batch `2513000079`, maker `Alembic Pharmaceuticals` | 🔴 CDSCO fake-drug alert (Telmisartan 40 mg) |
 | Batch `UOME1801`, maker `Bal Pharma` | 🔴 Failed quality test |
 | `Crocin` | 🟠 Not sure (a brand, not an ingredient: type the composition from the pack) |
 | `Mefenamic Acid + Paracetamol`, form empty | ❓ asks *what form?* → tap **Injection** → 🔴 Banned, S.O. 3293(E) |
