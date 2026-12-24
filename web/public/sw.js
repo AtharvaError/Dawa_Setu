@@ -1,6 +1,6 @@
 // Offline: keep the app shell and the government lists on the phone after the first visit.
 // Pages: network first (so a new deploy shows up), cached copy when offline. Hashed assets: cache first.
-const CACHE = 'dawa-setu-v3';
+const CACHE = 'dawa-setu-v4';
 const EXTRA = ['https://cdn.jsdelivr.net', 'https://tessdata.projectnaptha.com']; // tesseract files, cached after first use
 
 self.addEventListener('install', e => {
@@ -15,7 +15,7 @@ self.addEventListener('install', e => {
       for (const m of js.matchAll(/\.\/(alerts-[\w-]+\.js)/g)) assets.push('/assets/' + m[1]);
     }
     await c.put('/', page);
-    await c.addAll([...assets, '/manifest.webmanifest', '/icon-192.png', '/img/strip.webp', '/img/worry.webp', '/img/village.webp']);
+    await c.addAll([...assets, '/manifest.webmanifest', '/icon-192.png', '/img/strip.webp', '/img/worry.webp', '/img/village.webp', '/fonts/mukta-800-dev.woff2', '/fonts/mukta-800-lat.woff2']);
     self.skipWaiting();
   })());
 });

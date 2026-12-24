@@ -227,7 +227,7 @@ $('#out').addEventListener('click', e => {
   if (d.say) sayText(d.say);
   if (d.form) { $('#form').value = d.form === 'other' ? t('otherForm') : d.form; $('#combo').requestSubmit(); }
   if ('pharma' in d) { b.closest('.result').querySelector('.pharma').hidden = false; sayText(t('pharmaLine')); }
-  if ('save' in d && current) { saveMed(current); b.replaceWith(Object.assign(document.createElement('p'), { className: 'small', textContent: t('savedOk') })); }
+  if ('save' in d && current) { saveMed(current); b.replaceWith(Object.assign(document.createElement('p'), { className: 'saved', textContent: t('savedOk') })); }
   if ('share' in d) navigator.share ? navigator.share({ text: d.share }).catch(() => {}) : open('https://wa.me/?text=' + encodeURIComponent(d.share));
   if ('go' in d) { openPanel('photo'); $('#check').scrollIntoView({ behavior: 'smooth' }); }
 });

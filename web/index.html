@@ -18,7 +18,15 @@
       --red: #b3261e; --red-bg: #fbe9e7; --amber: #8a5300; --amber-bg: #fdf1dc; --green: #1e6b34; --green-bg: #e5f3e9;
       --font: "Noto Sans Devanagari", "Noto Sans", Roboto, "Segoe UI", system-ui, sans-serif;
     }
+    /* Mukta (SIL OFL) for headings only, self-hosted so it also works offline; body text stays on the phone's own font. */
+    @font-face { font-family: Mukta; font-weight: 800; font-display: swap; src: url(/fonts/mukta-800-dev.woff2) format("woff2");
+      unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+    @font-face { font-family: Mukta; font-weight: 800; font-display: swap; src: url(/fonts/mukta-800-lat.woff2) format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     * { box-sizing: border-box; }
+    h1, h2, h3, .brand > span, .stats dt, .who strong, .sources dt, .facts b, .help a.call { font-family: Mukta, var(--font); font-weight: 800; }
+    button, .btn-main, .btn-ghost, .submit, label.btn2 { -webkit-tap-highlight-color: transparent; }
+    button:active, .btn-main:active, .btn-ghost:active, label.submit:active, label.btn2:active { transform: scale(.97); }
     html { scroll-behavior: smooth; }
     body { margin: 0; font: 17px/1.6 var(--font); color: var(--ink); background: var(--paper); }
     a { color: var(--seal); }
@@ -164,13 +172,23 @@
     .mic.on { background: var(--red-bg); border-color: var(--red); }
 
     .result { border-radius: 16px; padding: 16px; margin: 0 0 14px; border: 2px solid; background: #fff; animation: rise .35s ease-out; }
-    .result h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; }
+    .result h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; display: flex; align-items: center; gap: 10px; }
+    .result.banned > h3::before, .result.restricted > h3::before, .result.stayed > h3::before, .result.close > h3::before, .result.possible > h3::before,
+    .result.unsure > h3::before, .result.clear > h3::before, .result.none > h3::before, .result.other_maker > h3::before {
+      content: ""; flex: none; width: 34px; height: 34px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'12'%20fill%3D'%231e6b34'%2F%3E%3Cpath%20d%3D'M7%2012.5l3.2%203.2L17%209'%20stroke%3D'%23fff'%20stroke-width%3D'2.6'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; animation: stamp .45s cubic-bezier(.2,1.4,.4,1); }
+    .result.banned > h3::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'12'%20fill%3D'%23b3261e'%2F%3E%3Cpath%20d%3D'M8%208l8%208M16%208l-8%208'%20stroke%3D'%23fff'%20stroke-width%3D'2.6'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"); }
+    .result.restricted > h3::before, .result.stayed > h3::before, .result.close > h3::before, .result.possible > h3::before, .result.unsure > h3::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'12'%20fill%3D'%238a5300'%2F%3E%3Cpath%20d%3D'M12%206.5v7M12%2017.5v.01'%20stroke%3D'%23fff'%20stroke-width%3D'2.6'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"); }
+    .saved { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--green); }
+    .saved::before { content: ""; width: 24px; height: 24px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'12'%20fill%3D'%231e6b34'%2F%3E%3Cpath%20d%3D'M7%2012.5l3.2%203.2L17%209'%20stroke%3D'%23fff'%20stroke-width%3D'2.6'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; animation: stamp .45s cubic-bezier(.2,1.4,.4,1); }
+    @keyframes stamp { from { transform: scale(.3); opacity: 0; } }
     .banned { border-color: var(--red); background: var(--red-bg); } .banned h3 { color: var(--red); }
     .restricted, .stayed, .close, .possible, .unsure { border-color: var(--amber); background: var(--amber-bg); }
     .restricted h3, .stayed h3, .close h3, .possible h3, .unsure h3 { color: var(--amber); }
     .clear, .none, .other_maker { border-color: var(--green); background: var(--green-bg); } .clear h3, .none h3, .other_maker h3 { color: var(--green); }
     .info { border-color: #8197c9; background: var(--seal-bg); }
-    .hit { border-top: 1px solid rgba(22,35,63,.14); padding-top: 8px; margin-top: 8px; font-size: 15.5px; }
+    /* Each government order reads as a document: white sheet, seal-blue rule at the top */
+    .hit { background: #fff; border: 1px solid rgba(22,35,63,.12); border-top: 3px solid var(--seal); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 15.5px;
+      box-shadow: 0 6px 14px -10px rgba(22,35,63,.35); }
     .hit b { display: block; }
     .small { font-size: 14.5px; color: var(--ink-2); }
     .actions { display: grid; gap: 8px; margin-top: 10px; }
