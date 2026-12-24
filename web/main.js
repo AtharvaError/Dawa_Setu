@@ -1,4 +1,5 @@
 import { makeMatcher, parseIngredients } from '../shared/matcher.js';
+import { mountBhai } from './bhai.js';
 import { RAW, FDA, T, ddmmyyyy } from '../shared/strings.js';
 import banned from '../data/build/banned_fdc.json';
 import h2 from '../data/build/schedule_h2.json';
@@ -336,3 +337,4 @@ setLang(lang);
 document.documentElement.classList.add('js');
 const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: .25 });
 document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
+mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy });
