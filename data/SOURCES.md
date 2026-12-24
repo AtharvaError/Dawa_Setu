@@ -13,6 +13,7 @@ Everything in `raw/` is an unchanged copy from an official Government of India s
 | `raw/cdsco_alerts/spurious/` (16 files) | Monthly fake (spurious) alerts on the separate tab, 58 rows. A further 76 NSQ rows mention "spurious". | `/CDSCO/filteredSpuriousDrugTable` |
 | `raw/schedule_h2/` (3 files) | QR-code rule: G.S.R. 823(E) top 300 brands (17 Nov 2022), plus expansions G.S.R. 757(E) (Oct 2025) and G.S.R. 506(E) (Jun 2026) | cdsco.gov.in Gazette Notifications |
 | `raw/nlem_2022/NLEM_2022.pdf` | National List of Essential Medicines 2022 | cdsco.gov.in (`num_id=OTAxMw==`) |
+| `raw/nppa_ceiling/` (17 files) | NPPA ceiling-price calculation sheets for NLEM 2022 medicines, approved by the Authority, 26 Dec 2022 – 25 Nov 2025: every brand on the market under its composition. File names are `date_` + NPPA's own file name | nppa.gov.in → Archive, "Display of calculation of ceiling price …" (`/storage/uploads/tender/<file>`) |
 | `raw/jan_aushadhi/` | Jan Aushadhi product + MRP list: 2,453 products (JSON from the site's own API, and the official PDF) | janaushadhi.gov.in (PMBI) |
 
 **Maharashtra FDA complaints** (from fda.maharashtra.gov.in/contact-us, checked 24 Dec 2026):
@@ -23,7 +24,7 @@ Everything in `raw/` is an unchanged copy from an official Government of India s
 
 ## Built files (`build/`, made by `scripts/pipeline/build_*.py` from `raw/` only)
 
-Run: `pip install pypdf`, then `python scripts/pipeline/build_banned.py` (and `build_alerts.py`, `build_jan_aushadhi.py`, `build_schedule_h2.py`, `build_nlem.py`).
+Run: `pip install pypdf`, then `python scripts/pipeline/build_banned.py` (and `build_alerts.py`, `build_jan_aushadhi.py`, `build_schedule_h2.py`, `build_nlem.py`, `build_brands.py`).
 
 | File | Rows | From |
 |---|---|---|
@@ -32,10 +33,12 @@ Run: `pip install pypdf`, then `python scripts/pipeline/build_banned.py` (and `b
 | `schedule_h2.json` | 299 products (273 brands) that must carry a QR code, plus the 2027 categories as "upcoming" | G.S.R. 823(E) and G.S.R. 506(E) |
 | `nlem.json` | 427 entries (357 medicines) | NLEM 2022 |
 | `jan_aushadhi.json` | 2,453 generic products with MRP | Jan Aushadhi API |
+| `brands.json` | 4,129 brand rows (4,069 brand names, 274 compositions) | NPPA sheets in `raw/nppa_ceiling/` |
 | `synonyms.json` | 23 spelling groups | Written by hand from spellings in the files above |
 
 **Known gaps (say so in the app, never guess):**
 - S.O. 4707(E) (2018) and S.O. 241(E) (2019): the PDF text layer for these two pages is unreadable, so they are not in `banned_fdc.json`.
+- `brands.json`: rows where the PDF text runs the composition into the brand (e.g. "Benzoyl PeroxideACBENZ") have no readable ingredient and are skipped, so those brands say "not sure".
 - Schedule H2 serial 300 is missing from the text layer (299 of 300 rows).
 - `2011-02-10_GSR82E_drugs_prohibited.pdf` is a scan with no text; its five entries are already in the consolidated list.
 

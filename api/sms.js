@@ -13,10 +13,11 @@ import h2 from '../data/build/schedule_h2.json' with { type: 'json' };
 import nlem from '../data/build/nlem.json' with { type: 'json' };
 import janAushadhi from '../data/build/jan_aushadhi.json' with { type: 'json' };
 import synonyms from '../data/build/synonyms.json' with { type: 'json' };
+import brands from '../data/build/brands.json' with { type: 'json' };
 
 let matcher = null;
 const getMatcher = async () => matcher ??= makeMatcher({
-  banned, h2, nlem, janAushadhi, synonyms,
+  banned, h2, nlem, janAushadhi, synonyms, brands,
   alerts: (await import('../data/build/alerts.json', { with: { type: 'json' } })).default,
 });
 
@@ -29,7 +30,7 @@ export async function smsReply(text) {
   if (found.batch) return smsVerdict(m, lang, { batch: found.batch, maker: found.manufacturer || '' });
   if (GREETING.test(text) || !/\p{L}/u.test(text)) return smsVerdict(m, lang);
   const route = routeCheck(m, text, true);
-  if (route.action === 'confirm') return smsVerdict(m, lang, { names: route.names, form: route.form || '' });
+  if (route.action === 'confirm') return smsVerdict(m, lang, { names: route.names, form: route.form || '', brands: route.brands });
   if (route.action === 'ai') {
     const r = await readText(text).catch(() => null);
     if (r?.names?.length && aiNamesOk(m, r.names, route.parts)) return smsVerdict(m, lang, { names: r.names, form: route.form || '' });

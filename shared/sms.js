@@ -11,7 +11,7 @@ export function smsLang(text) {
   return 'mr';
 }
 
-export function smsVerdict(m, lang, { names = [], form = '', batch = '', maker = '' } = {}) {
+export function smsVerdict(m, lang, { names = [], form = '', batch = '', maker = '', brands = [] } = {}) {
   const t = k => T[lang][k] ?? T.en[k];
   const out = ['Dawa Setu'];
   if (batch) {
@@ -21,6 +21,7 @@ export function smsVerdict(m, lang, { names = [], form = '', batch = '', maker =
     out.push(a ? `${a.product} · CDSCO ${a.month}\n${t('next1')} FDA ${FDA.num}` : t('smsBatchNone'));
   } else if (names.length) {
     const r = m.checkCombo(names, form);
+    for (const b of [...brands, ...r.brands]) out.push(`${b.typed} = ${b.ingredients.join(' + ')} (NPPA)`); // a brand read from NPPA's list
     out.push(`${t(r.level)}: ${[...r.input, ...(r.unknown || [])].join(' + ')}${form ? ' · ' + form : ''}`);
     const h = r.hits.find(x => x.level === r.level)?.row;
     if (h) out.push(`${h.notice}, ${ddmmyyyy(h.date)}`);

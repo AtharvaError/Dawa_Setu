@@ -10,7 +10,7 @@ const CORTICOSTEROIDS = ['betamethasone', 'dexamethasone', 'prednisolone', 'pred
   'deflazacort', 'triamcinolone', 'beclomethasone', 'budesonide', 'fluticasone', 'clobetasol', 'mometasone'];
 const RANK = { banned: 5, restricted: 4, stayed: 3, close: 2, unsure: 1, clear: 0 };
 
-export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms }) {
+export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms, brands = { files: [], comps: [], brands: [] } }) {
   const syn = new Map();
   for (const [name, aliases] of Object.entries(synonyms)) if (Array.isArray(aliases)) for (const a of aliases) syn.set(a, name);
 
@@ -44,10 +44,12 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
   // A name we do not recognise (misspelt, Hindi script, a brand) is never treated as safe: the level becomes "unsure".
   // asOf "YYYY-MM-DD": only notices published by then (shows what changed for a medicine saved earlier).
   function checkCombo(ingredients, form = '', asOf = '') {
-    const unknown = [], names = [];
+    const unknown = [], names = [], brandsRead = [];
     for (const raw of ingredients) {
       if (known.has(norm(raw))) { names.push(raw); continue; }
       const { ingredients: found, rest } = readLabelText(raw); // "paracetamol wali goli" -> paracetamol
+      const b = !found.length && brandOf(raw); // "Dolo 650" -> paracetamol, from NPPA's price sheets
+      if (b) { names.push(...b.ingredients); brandsRead.push({ typed: String(raw).trim(), ...b }); continue; }
       names.push(...found);
       // Anything left that could be a medicine name ("aur निमेसुलाइड", "aur nimesulid") must not be silently dropped.
       if (!found.length || /[\u0900-\u097F]/.test(raw) || rest.some(w => w.length >= 4 && !FILLER.has(w) && !/^\d/.test(w))) unknown.push(String(raw).trim());
@@ -81,7 +83,7 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
     }
     hits.sort((a, b) => RANK[b.level] - RANK[a.level]);
     const level = hits[0]?.level ?? (unknown.length ? 'unsure' : 'clear');
-    return { level, hits, input: [...U], unknown };
+    return { level, hits, input: [...U], unknown, brands: brandsRead };
   }
 
   // Batch numbers: ignore spaces/dashes and treat look-alikes 0/O, 1/I, 8/B as equal.
@@ -157,6 +159,28 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
     const manufacturer = String(text).match(/(?:Mfd|Mfg|Manufactured)\.?\s*by\s*[:.]?\s*([^\n]{3,80})/i)?.[1].trim() ?? null;
     const form = String(text).match(/\b(dispersible tablets?|tablets?|capsules?|syrup|suspension|injection|drops|cream|ointment|gel|lotion|oral liquid)\b/i)?.[1] ?? null;
     return { ingredients: [...new Set(found)], batch, manufacturer, form, rest: hay.split(/[\s|]+/).filter(Boolean) };
+  }
+
+  // Brand -> ingredients, from NPPA's ceiling-price calculation sheets: every brand of an NLEM medicine, listed under its
+  // composition. A brand name listed with two different compositions is left out, so it stays "not sure".
+  // Only numbers, units and form words may be left over: "Dolo 650 tablet" is DOLO, but "Dolo Cold" is another product.
+  const BRAND_OK = new Set('mg mcg ml gm g iu tab tabs tablet tablets cap caps capsule capsules syrup suspension injection inj drops strip goli goliya goliyan golya wali wala vali vala ki ka ke ko'.split(' '));
+  const brandKey = s => String(s).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/([a-z])(\d)|(\d)([a-z])/g, '$1$3 $2$4')
+    .split(/[^a-z0-9]+/).filter(w => w && !/^\d/.test(w) && !BRAND_OK.has(w)).join(' ');
+  // Brand names that are also everyday words (or a generic, ORS): typing "new" or "fine" must never pick a medicine.
+  const WORDS = new Set('new one easy fine back well sun star life day pill gel ors must can demo fact base tax stat vac pro ace let tri con dope pony emty bact pil wik leon luna sane lone mile safe cold'.split(' '));
+  const compIngredients = brands.comps.map(c => [...set(readLabelText(c).ingredients)].sort());
+  const byBrand = new Map();
+  for (const [brand, c, f] of brands.brands) {
+    const k = brandKey(brand), ingredients = compIngredients[c];
+    if (k.length < 3 || !ingredients.length || known.has(k) || WORDS.has(k)) continue;
+    const seen = byBrand.get(k);
+    if (!seen) byBrand.set(k, { brand, ingredients, source: brands.files[f] });
+    else if (seen.ingredients.join('+') !== ingredients.join('+')) seen.ambiguous = true;
+  }
+  function brandOf(text) {
+    const b = byBrand.get(brandKey(text));
+    return b && !b.ambiguous ? b : null;
   }
 
   // For rumours ("X is banned"): is X banned by itself, and which banned combinations contain it?

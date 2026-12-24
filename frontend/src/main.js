@@ -13,12 +13,14 @@ const t = k => T[lang][k] ?? T.en[k] ?? k;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = s => document.querySelector(s);
 
-let m, janAushadhi = [], alerts = [];
-const build = (a = alerts) => (m = makeMatcher({ banned, alerts: (alerts = a), h2, nlem, janAushadhi, synonyms }));
+let m, janAushadhi = [], alerts = [], brands;
+const build = (a = alerts) => (m = makeMatcher({ banned, alerts: (alerts = a), h2, nlem, janAushadhi, synonyms, brands }));
 build();
 // The Jan Aushadhi price list (55 KB of a 121 KB first load) arrives right after the page; until then a name found
 // only in that list reads "not sure", never green.
 import('../../data/build/jan_aushadhi.json').then(({ default: ja }) => { janAushadhi = ja; build(); });
+// Brand names ("Dolo 650") -> ingredients, from NPPA's price sheets. Until it arrives a brand reads "not sure".
+import('../../data/build/brands.json').then(({ default: b }) => { brands = b; build(); });
 let withAlerts = null; // the 2.8 MB alert list loads only when it is needed
 const loadAll = () => withAlerts ??= import('../../data/build/alerts.json').then(({ default: a }) => build(a));
 // Online, Neon Postgres returns just this batch's alerts (a few KB on 3G); offline or on any error, the bundled full list.
@@ -130,7 +132,7 @@ function renderCombo(ingredients, form, brand) {
       <br><span class="small">Source: CDSCO / Gazette of India. Please check the pack against this order.</span></div>` : '';
   // "Not sure" (usually a brand name like Dolo 650): the composition is printed on the back of the strip, so offer the camera.
   // A photo taken here joins any earlier one of the same pack and both are read together.
-  const back = r.level === 'unsure' ? `<div class="chips"><button type="button" data-backphoto>${t('backPhoto')}</button></div>` : '';
+  const back = r.level === 'unsure' || r.brands.length ? `<div class="chips"><button type="button" data-backphoto>${t('backPhoto')}</button></div>` : '';
   // The phone's own SMS app, pre-filled with the same short verdict the SMS line sends: no account, works on any plan.
   const save = r.input.length && r.level !== 'unsure' ? `<div class="chips"><button type="button" data-save>${t('save')}</button>
       <a class="sms" href="sms:?&body=${encodeURIComponent(smsVerdict(m, lang, { names: r.input, form }))}">${t('smsSend')}</a></div>` : '';
@@ -143,8 +145,11 @@ function renderCombo(ingredients, form, brand) {
       ${h.row.form ? `<div class="small">${esc(h.row.form)}</div>` : ''}
       ${h.row.condition ? `<div><b>${t('condition')}:</b> ${esc(h.row.condition)}</div>` : ''}
     </div>`).join('');
-  const qr = brand && m.h2Check(brand);
-  return ask + `<div class="result ${r.level}">${speakBtn(r.level)}<h3>${t(r.level)}</h3><p>${t('say_' + r.level)}</p>
+  // A brand read from NPPA's list: say where the ingredients came from, and ask the user to check them on the strip.
+  const read = r.brands.map(b => `<p class="note">${fmt(t('brandNote'), { b: `<b>${esc(b.brand)}</b>`, i: `<b>${esc(b.ingredients.join(' + '))}</b>` })}
+      <br><span class="small">${esc(b.source.title)} · ${ddmmyyyy(b.source.date)} · <a href="${esc(b.source.url)}" target="_blank" rel="noopener">${t('readNotice')}</a></span></p>`).join('');
+  const qr = (brand || r.brands[0]?.typed) && m.h2Check(brand || r.brands[0].typed);
+  return ask + read + `<div class="result ${r.level}">${speakBtn(r.level)}<h3>${t(r.level)}</h3><p>${t('say_' + r.level)}</p>
       <p class="small">${t('youTyped')}: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}${r.unknown?.length ? ` · ${t('notKnown')}: ${esc(r.unknown.join(', '))}` : ''}</p>${asOf()}
       ${hits}${r.level === 'banned' ? nextSteps() : ''}${pharma}${back}${save}</div>
     ${qr ? `<div class="result info"><h3>${t('h2Title')}: ${esc(qr.brand)}</h3><p>${t('h2Say')}</p>

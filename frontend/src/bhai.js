@@ -142,9 +142,10 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     const details = evidence.slice(0, 3).map(row => [row.text, row.form, row.condition, row.notice, formatDate(row.date)].filter(Boolean).join(' · '));
     answer([names.join(' + '), translate(r.level), translate('say_' + r.level), ...details].join('\n'));
   }
-  function confirm(names, type) {
+  function confirm(names, type, brands = []) {
     pending = { confirm: [names, type || ''] };
-    answer(w[12] + '\n' + names.join(' + ') + (type ? ' · ' + type : ''), [[w[13], () => check(names, type || "")]]);
+    const read = brands.map(b => translate('brandNote').replace('{b}', b.brand).replace('{i}', b.ingredients.join(' + ')) + '\n').join('');
+    answer(read + w[12] + '\n' + names.join(' + ') + (type ? ' · ' + type : ''), [[w[13], () => check(names, type || "")]]);
   }
   async function ask(text) {
     const id = ++turn;
@@ -192,7 +193,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     const route = routeCheck(m, text, navigator.onLine);
     const backPhoto = photo ? [[translate('backPhoto'), photo]] : [];
     if (route.action === 'cannot') return answer(w[16], backPhoto);
-    if (route.action === 'confirm') return confirm(route.names, route.form);
+    if (route.action === 'confirm') return confirm(route.names, route.form, route.brands);
     if (route.action === 'retype') return answer(w[9], backPhoto);
     answer(w[9] + '\n' + w[19], [[w[14], async () => {
       if (id !== turn) return;

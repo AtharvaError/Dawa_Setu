@@ -18,9 +18,10 @@ export function intent(text, hasNames = false) {
 export const SENDABLE = /^(?=.*\p{L})(?!(?:\D*\d){7})[\p{L}\p{M}\p{N} +,&.-]{2,80}$/u;
 export function routeCheck(m, text, online = true) {
   const parts = text.split(/\s*[+,&]\s*|\s+and\s+/i);
-  const found = m.readLabelText(text);
+  const found = m.readLabelText(text), c = m.checkCombo(parts);
   // Confirm only a complete read: "paracetamol aur निमेसुलाइड" must not be offered as just paracetamol.
-  if (found.ingredients.length && !m.checkCombo(parts).unknown.length) return { action: 'confirm', names: found.ingredients, form: found.form };
+  // A brand in NPPA's lists ("Dolo 650") is read as its ingredients, and the user confirms them against the pack.
+  if (c.input.length && !c.unknown.length) return { action: 'confirm', names: c.input, form: found.form, brands: c.brands };
   // Misspelt or Hindi-script names go to the AI reader; aiNamesOk() then refuses any read that dropped a part.
   if (online && SENDABLE.test(text)) return { action: 'ai', parts, form: found.form };
   // Offline: an unreadable part of an explicitly joined list blocks any verdict, it is never silently dropped.

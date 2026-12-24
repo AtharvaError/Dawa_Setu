@@ -140,3 +140,29 @@ test('a batch alert for another medicine of the same company is not read as an a
   assert.equal(m.checkBatch('TJPE802', 'Unicure India').level, 'alert'); // ingredients unknown: unchanged
   assert.equal(m.checkBatch('TJPE802', '', ['Nimesulide']).level, 'other_product');
 });
+test('a brand from NPPA price sheets is read as its ingredients, and only an exact brand counts', () => {
+  const file = { file: 'nppa_ceiling/x.pdf', date: '2023-01-06', title: 'sheet' };
+  const b = makeMatcher({ banned: j('banned_fdc.json'), alerts: [], h2: j('schedule_h2.json'), nlem: j('nlem.json'),
+    janAushadhi: [], synonyms: j('synonyms.json'),
+    brands: { files: [file], comps: ['Paracetamol', 'Metformin', 'Metoprolol', 'Nimesulide'], brands: [['DOLO', 0, 0], ['MET', 1, 0], ['MET', 2, 0], ['NIMULID', 3, 0]] } });
+  for (const typed of ['Dolo 650', 'dolo650 tablet', 'DOLO 650 wali goli']) {
+    const r = b.checkCombo([typed]);
+    assert.deepEqual([r.level, r.input, r.brands[0]?.brand], ['clear', ['paracetamol'], 'DOLO'], typed);
+  }
+  assert.equal(b.checkCombo(['Dolo Cold']).level, 'unsure'); // another product: never guessed from "Dolo"
+  assert.equal(b.checkCombo(['Met 500']).level, 'unsure');   // one name, two compositions: not sure
+  assert.equal(b.checkCombo(['Nimulid', 'Paracetamol']).level, m.checkCombo(['Nimesulide', 'Paracetamol']).level);
+  assert.deepEqual(m.checkCombo(['Dolo 650']).brands, []);   // no brand list loaded: not sure, as before
+  assert.equal(m.checkCombo(['Dolo 650']).level, 'unsure');
+});
+test('common brands from the NPPA sheets read as their ingredients', () => {
+  const b = makeMatcher({ banned: j('banned_fdc.json'), alerts: [], h2: j('schedule_h2.json'), nlem: j('nlem.json'),
+    janAushadhi: j('jan_aushadhi.json'), synonyms: j('synonyms.json'), brands: j('brands.json') });
+  const read = t => b.checkCombo([t]).input.join('+');
+  assert.equal(read('Dolo 650'), 'paracetamol');
+  assert.equal(read('Crocin'), 'paracetamol');
+  assert.equal(read('Pan 40'), 'pantoprazole');
+  assert.equal(read('Thyronorm 50'), 'levothyroxine');
+  assert.equal(b.checkCombo(['Combiflam']).level, 'unsure'); // combination brands are not in the NLEM sheets
+  assert.equal(b.checkCombo(['new']).level, 'unsure');
+});

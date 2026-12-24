@@ -35,7 +35,8 @@ test('SMS verdicts match the website and stay short', async () => {
     ['Aceclofenac + Paracetamol + Rabeprazole english', /Banned medicine[\s\S]*S\.O\. 4379\(E\)/],
     ['kya nimesulide aur paracetamol safe hai', /शर्तों के साथ अनुमति[\s\S]*dispersible tablets/],
     ['Batch GTF2281A', /सूचनेत हा बॅच नंबर आहे: GTF2281A[\s\S]*CDSCO APR-2026[\s\S]*1800-222-365/],
-    ['Crocin', /खात्री नाही: Crocin/],
+    ['Crocin', /Crocin = paracetamol \(NPPA\)/],
+    ['Combiflam', /खात्री नाही: Combiflam/],
     ['hi', /Batch AB1234/],
   ];
   for (const [text, want] of cases) {
