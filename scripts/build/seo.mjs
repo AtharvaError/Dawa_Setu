@@ -1,11 +1,11 @@
 // Build-time SEO/AEO, used by vite.config.js. Nothing here is hand-written medical fact: every FAQ answer is the site's own
 // matcher run on the official lists at build time, so the page, its structured data and llms.txt can't disagree with a verdict.
 import fs from 'node:fs';
-import { makeMatcher } from '../shared/matcher.js';
-import { T } from '../shared/strings.js';
+import { makeMatcher } from '../../shared/matcher.js';
+import { T } from '../../shared/strings.js';
 
 export const SITE = 'https://dawa-setu-two.vercel.app';
-const j = f => JSON.parse(fs.readFileSync(new URL('../data/build/' + f, import.meta.url), 'utf8'));
+const j = f => JSON.parse(fs.readFileSync(new URL('../../data/build/' + f, import.meta.url), 'utf8'));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const short = s => s.length > 170 ? s.slice(0, 170).replace(/\s+\S*$/, '') + '…' : s;
 const dmy = d => d.split('-').reverse().join('.');
@@ -13,7 +13,7 @@ const dmy = d => d.split('-').reverse().join('.');
 // How fresh the data is: the download date in data/SOURCES.md and the newest month in the batch alerts.
 export function dataDates() {
   const M = 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC', mm = s => String(M.indexOf(s.toUpperCase()) / 3 + 1).padStart(2, '0');
-  const [, d, mon, y] = fs.readFileSync(new URL('../data/SOURCES.md', import.meta.url), 'utf8').match(/downloaded (\d{1,2}) (\w{3}) (\d{4})/);
+  const [, d, mon, y] = fs.readFileSync(new URL('../../data/SOURCES.md', import.meta.url), 'utf8').match(/downloaded (\d{1,2}) (\w{3}) (\d{4})/);
   const alerts = j('alerts.json').map(a => /^([A-Za-z]{3})-(\d{4})$/.exec(a.month)).filter(Boolean).map(([, m, yy]) => `${yy}-${mm(m)}`).sort().at(-1);
   return { lists: `${y}-${mm(mon)}-${d.padStart(2, '0')}`, alerts };
 }

@@ -1,11 +1,11 @@
-import { makeMatcher, parseIngredients, judgeClaim } from '../shared/matcher.js';
+import { makeMatcher, parseIngredients, judgeClaim } from '../../shared/matcher.js';
 import { mountBhai } from './bhai.js';
-import { RAW, FDA, NEON, T, ddmmyyyy } from '../shared/strings.js';
-import { smsVerdict } from '../shared/sms.js';
-import banned from '../data/build/banned_fdc.json';
-import h2 from '../data/build/schedule_h2.json';
-import nlem from '../data/build/nlem.json';
-import synonyms from '../data/build/synonyms.json';
+import { RAW, FDA, NEON, T, ddmmyyyy } from '../../shared/strings.js';
+import { smsVerdict } from '../../shared/sms.js';
+import banned from '../../data/build/banned_fdc.json';
+import h2 from '../../data/build/schedule_h2.json';
+import nlem from '../../data/build/nlem.json';
+import synonyms from '../../data/build/synonyms.json';
 
 
 let lang = localStorage.getItem('lang') || 'mr';
@@ -18,9 +18,9 @@ const build = (a = alerts) => (m = makeMatcher({ banned, alerts: (alerts = a), h
 build();
 // The Jan Aushadhi price list (55 KB of a 121 KB first load) arrives right after the page; until then a name found
 // only in that list reads "not sure", never green.
-import('../data/build/jan_aushadhi.json').then(({ default: ja }) => { janAushadhi = ja; build(); });
+import('../../data/build/jan_aushadhi.json').then(({ default: ja }) => { janAushadhi = ja; build(); });
 let withAlerts = null; // the 2.8 MB alert list loads only when it is needed
-const loadAll = () => withAlerts ??= import('../data/build/alerts.json').then(({ default: a }) => build(a));
+const loadAll = () => withAlerts ??= import('../../data/build/alerts.json').then(({ default: a }) => build(a));
 // Online, Neon Postgres returns just this batch's alerts (a few KB on 3G); offline or on any error, the bundled full list.
 async function loadAlerts(batch) {
   if (withAlerts || !batch || !navigator.onLine) return loadAll();

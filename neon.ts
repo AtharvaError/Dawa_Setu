@@ -11,7 +11,7 @@ export default defineConfig({
   functions: {
     data: {
       name: "Dawa Setu data API",
-      source: "./neon/data.ts",
+      source: "./database/data.ts",
       env: { NEON_REALTIME_SECRET: { value: process.env.NEON_REALTIME_SECRET, required: true } },
     },
   },

@@ -1,6 +1,6 @@
 # Mixed-language test set: results
 
-Run 2026-12-24T09:20 UTC against https://dawa-setu-two.vercel.app with `node scripts/eval-mixed.mjs`. Cases are in [tests/mixed-cases.js](mixed-cases.js); the true verdict is the matcher on the clean names.
+Run 2026-12-24T09:20 UTC against https://dawa-setu-two.vercel.app with `node scripts/eval/mixed-language.mjs`. Cases are in [tests/fixtures/mixed-cases.js](../../tests/fixtures/mixed-cases.js); the true verdict is the matcher on the clean names.
 
 - Cases: 52 (49 checks, 3 dose questions)
 - False greens: 0

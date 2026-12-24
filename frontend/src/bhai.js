@@ -1,3 +1,4 @@
+import { intent, routeCheck, aiNamesOk, SENDABLE } from '../../shared/routing.js';
 // A conversation holds only the last confirmed pack and an optional pending question.
 // No chat history is sent to a provider. Only an explicit spelling lookup uses the label API.
 const words = {
@@ -44,36 +45,6 @@ const words = {
     'मुझे सिर्फ़ सरकारी प्रतिबंध व बैच-अलर्ट सूचियाँ और जन औषधि दाम पता हैं। योजना के नियम मैं नहीं बता सकता: सरकारी अस्पताल या जन औषधि केंद्र में पूछें।'
   ]
 };
-
-// hasNames: the text names a medicine. "Is paracetamol + nimesulide safe?" is then a ban check, not a request for advice.
-export function intent(text, hasNames = false) {
-  if (/\b(dos(e|age)|how (many|much to take)|take|pregnan\w*|treat\w*|cure|symptoms?|side effects?|lena|khau|kitni|interaction\w*|le sakte|de sakte|bacc?h?e ko|bachon ko)\b|डोस|खुराक|उपचार|लेना|घ्याव|दुष्परिणाम|इलाज|कितना (सिरप|दवा|दूं|दें|लें)|कितनी (गोली|गोलियां|बार|खुराक)|किती (गोळ्या|वेळा|सिरप|द्याव)|गरोदर|गर्भ|प्रेग्नेंसी|बच्चे को|बच्चों को|मुलाला|मुलांना|घेऊ शकत|ले सकत|दे सकत/i.test(text)) return 'advice';
-  if (!hasNames && /\bsafe\b|सुरक्षित/i.test(text)) return 'advice';
-  // Scheme rules (PM-JAY, free medicine) are not in our lists: say so instead of guessing.
-  if (/\b(pm-?jay|ayushman|yojana|scheme|muft|free (dawa|dava|medicines?))\b|योजना|आयुष्मान|मोफत|मुफ्त|मुफ़्त/i.test(text)) return 'scheme';
-  if (/^(source|why|proof|notice|स्रोत|पुरावा|क्यों|का)\??$/i.test(text)) return 'source';
-  if (/^(batch|lot|बैच|बॅच)(?=$|[\s:#-])/i.test(text)) return 'batch';
-  if (/\b(price|cost|mrp|daam|kimat)\b|किंमत|कीमत|दाम|भाव/i.test(text)) return 'price';
-  return 'check';
-}
-
-// The chat's routing for one medicine check, kept pure so tests/mixed-language.test.js runs the same code without a page.
-// confirm: a complete local read · ai: offer the AI reader · cannot: an unreadable part blocks any verdict · retype: ask again.
-// Text the AI spelling reader may receive: at least one letter, at most 6 digits in all (a strength like "650", never a
-// phone number), spaces and list joiners, at most 80 characters.
-const SENDABLE = /^(?=.*\p{L})(?!(?:\D*\d){7})[\p{L}\p{M}\p{N} +,&.-]{2,80}$/u;
-export function routeCheck(m, text, online = true) {
-  const parts = text.split(/\s*[+,&]\s*|\s+and\s+/i);
-  const found = m.readLabelText(text);
-  // Confirm only a complete read: "paracetamol aur निमेसुलाइड" must not be offered as just paracetamol.
-  if (found.ingredients.length && !m.checkCombo(parts).unknown.length) return { action: 'confirm', names: found.ingredients, form: found.form };
-  // Misspelt or Hindi-script names go to the AI reader; aiNamesOk() then refuses any read that dropped a part.
-  if (online && SENDABLE.test(text)) return { action: 'ai', parts, form: found.form };
-  // Offline: an unreadable part of an explicitly joined list blocks any verdict, it is never silently dropped.
-  return { action: parts.length > 1 ? 'cannot' : 'retype' };
-}
-// AI names are used only if none of the typed parts was dropped and every name is in the official data.
-export const aiNamesOk = (m, names, parts) => names.length >= parts.length && names.every(n => m.aboutIngredient(n).known);
 
 export async function readName(name, send = fetch) {
   if (!SENDABLE.test(name)) return [];

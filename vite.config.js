@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadEnv } from 'vite';
-import { transformHtml, llms, dataDates } from './scripts/seo.mjs';
+import { transformHtml, llms, dataDates } from './scripts/build/seo.mjs';
 
 // Dev only: serve api/*.js (Vercel web handlers) from the Vite server, reading keys from .env.local (never committed).
 const api = {
@@ -37,5 +37,5 @@ const headers = Object.fromEntries(JSON.parse(fs.readFileSync('vercel.json', 'ut
 
 export default ({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
-  return { root: 'web', build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: { main: 'web/index.html', impact: 'web/impact.html' } } }, server: { headers }, preview: { headers }, plugins: [api, seo], define: { __DATA_DATES__: JSON.stringify(dataDates()) } };
+  return { root: 'frontend', build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: { main: 'frontend/index.html', impact: 'frontend/impact.html' } } }, server: { headers }, preview: { headers }, plugins: [api, seo], define: { __DATA_DATES__: JSON.stringify(dataDates()) } };
 };

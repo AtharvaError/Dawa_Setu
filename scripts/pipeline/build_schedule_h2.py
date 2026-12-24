@@ -8,8 +8,8 @@ import re, os, json
 import pypdf
 
 HERE = os.path.dirname(__file__)
-SRC = os.path.join(HERE, '..', 'data', 'raw', 'schedule_h2', '2022-11-17_GSR823E_Schedule_H2_top_300_brands.pdf')
-OUT = os.path.join(HERE, '..', 'data', 'build', 'schedule_h2.json')
+SRC = os.path.join(HERE, '..', '..', 'data', 'raw', 'schedule_h2', '2022-11-17_GSR823E_Schedule_H2_top_300_brands.pdf')
+OUT = os.path.join(HERE, '..', '..', 'data', 'build', 'schedule_h2.json')
 
 lines = '\n'.join((p.extract_text() or '') for p in pypdf.PdfReader(SRC).pages).splitlines()
 start = next(i for i, l in enumerate(lines) if 'SCHEDULE H2' in l)

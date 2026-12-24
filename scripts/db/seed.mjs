@@ -1,16 +1,16 @@
 // Load the official datasets (data/build/*.json) into Neon Postgres and the source PDFs into the public "notices" bucket.
-// Run: node --env-file=.env.local scripts/neon-seed.mjs   (env from `neon deploy` / `neon env pull`)
+// Run: node --env-file=.env.local scripts/db/seed.mjs   (env from `neon deploy` / `neon env pull`)
 // Re-runnable: government tables are replaced each time; the anonymous `checks` table is left alone.
 import fs from 'node:fs';
 import path from 'node:path';
 import pg from 'pg';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 
-const root = path.resolve(import.meta.dirname, '..');
+const root = path.resolve(import.meta.dirname, '..', '..');
 const read = f => JSON.parse(fs.readFileSync(path.join(root, 'data/build', f), 'utf8'));
 const db = new pg.Client({ connectionString: process.env.DATABASE_URL_UNPOOLED }); // direct: schema + bulk load
 await db.connect();
-await db.query(fs.readFileSync(path.join(root, 'neon/schema.sql'), 'utf8'));
+await db.query(fs.readFileSync(path.join(root, 'database/schema.sql'), 'utf8'));
 
 // One INSERT ... FROM jsonb per table: a single round trip each, even for 7,521 alerts.
 const arr = k => `ARRAY(SELECT jsonb_array_elements_text(coalesce(e->'${k}', '[]')))`;

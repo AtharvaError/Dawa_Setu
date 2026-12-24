@@ -2,8 +2,8 @@
 import json, os
 
 HERE = os.path.dirname(__file__)
-SRC = os.path.join(HERE, '..', 'data', 'raw', 'jan_aushadhi', 'jan_aushadhi_products.json')
-OUT = os.path.join(HERE, '..', 'data', 'build', 'jan_aushadhi.json')
+SRC = os.path.join(HERE, '..', '..', 'data', 'raw', 'jan_aushadhi', 'jan_aushadhi_products.json')
+OUT = os.path.join(HERE, '..', '..', 'data', 'build', 'jan_aushadhi.json')
 
 rows = json.load(open(SRC, encoding='utf-8-sig'))['responseBody']['newProductResponsesList']
 out = [{'code': r['drugCode'], 'name': r['genericName'].strip(), 'group': r['groupName'],

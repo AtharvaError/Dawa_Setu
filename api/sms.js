@@ -4,7 +4,39 @@
 // Env: SMS_WEBHOOK_KEY (the app's webhook signing key), SMS_GATEWAY_USER, SMS_GATEWAY_PASS, optional SMS_GATEWAY_URL.
 // Privacy: the sender's number is used only to send the reply. Nothing typed, and no number, is stored or logged.
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { smsReply } from '../shared/bot.js';
+import { makeMatcher } from '../shared/matcher.js';
+import { smsLang, smsVerdict } from '../shared/sms.js';
+import { readText } from './read-label.js';
+import { routeCheck, aiNamesOk } from '../shared/routing.js';
+import banned from '../data/build/banned_fdc.json' with { type: 'json' };
+import h2 from '../data/build/schedule_h2.json' with { type: 'json' };
+import nlem from '../data/build/nlem.json' with { type: 'json' };
+import janAushadhi from '../data/build/jan_aushadhi.json' with { type: 'json' };
+import synonyms from '../data/build/synonyms.json' with { type: 'json' };
+
+let matcher = null;
+const getMatcher = async () => matcher ??= makeMatcher({
+  banned, h2, nlem, janAushadhi, synonyms,
+  alerts: (await import('../data/build/alerts.json', { with: { type: 'json' } })).default,
+});
+
+// One SMS in, one short SMS out. Typed names are read the same way as in the Bhai chat: known names straight to the
+// matcher, misspelt or Devanagari ones through the AI name reader (never with a phone number in them), and a name nobody
+// can confirm (a brand like Crocin) ends at "not sure", never at "safe".
+const GREETING = /^\s*(hi|hii|hello|help|start|namaste|marathi|hindi|english|नमस्कार|नमस्ते|मराठी|हिंदी|हिन्दी|\?)\s*$/i;
+export async function smsReply(text) {
+  const m = await getMatcher(), lang = smsLang(text), found = m.readLabelText(text);
+  if (found.batch) return smsVerdict(m, lang, { batch: found.batch, maker: found.manufacturer || '' });
+  if (GREETING.test(text) || !/\p{L}/u.test(text)) return smsVerdict(m, lang);
+  const route = routeCheck(m, text, true);
+  if (route.action === 'confirm') return smsVerdict(m, lang, { names: route.names, form: route.form || '' });
+  if (route.action === 'ai') {
+    const r = await readText(text).catch(() => null);
+    if (r?.names?.length && aiNamesOk(m, r.names, route.parts)) return smsVerdict(m, lang, { names: r.names, form: route.form || '' });
+    if (r?.names?.length || r?.brand) return smsVerdict(m, lang, { names: [...(r.names || []), r.brand].filter(Boolean) });
+  }
+  return smsVerdict(m, lang, { names: route.parts || [text] }); // unknown words: "not sure", with how to send the composition
+}
 
 export function validSmsSignature(raw, timestamp, signature, key, now = Date.now()) {
   if (!/^\d{9,11}$/.test(timestamp || '') || Math.abs(now / 1000 - Number(timestamp)) > 300) return false; // 5-minute replay window

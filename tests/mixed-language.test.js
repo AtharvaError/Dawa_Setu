@@ -1,12 +1,12 @@
 // The offline half of the mixed-language test set: both input paths (the website's name box and the Bhai chat) on all
 // 52 cases, with no AI. The rule that must never break: a medicine the official data restricts or bans never shows green.
-// The online half (the live AI reader) is scripts/eval-mixed.mjs.
+// The online half (the live AI reader) is scripts/eval/mixed-language.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { makeMatcher, parseIngredients } from '../shared/matcher.js';
-import { intent, routeCheck } from '../web/bhai.js';
-import { CASES } from './mixed-cases.js';
+import { intent, routeCheck } from '../shared/routing.js';
+import { CASES } from './fixtures/mixed-cases.js';
 
 const j = f => JSON.parse(fs.readFileSync(new URL('../data/build/' + f, import.meta.url), 'utf8'));
 const m = makeMatcher({ banned: j('banned_fdc.json'), alerts: [], h2: j('schedule_h2.json'),

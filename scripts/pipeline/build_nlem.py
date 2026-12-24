@@ -6,8 +6,8 @@ import re, os, json
 import pypdf
 
 HERE = os.path.dirname(__file__)
-SRC = os.path.join(HERE, '..', 'data', 'raw', 'nlem_2022', 'NLEM_2022.pdf')
-OUT = os.path.join(HERE, '..', 'data', 'build', 'nlem.json')
+SRC = os.path.join(HERE, '..', '..', 'data', 'raw', 'nlem_2022', 'NLEM_2022.pdf')
+OUT = os.path.join(HERE, '..', '..', 'data', 'build', 'nlem.json')
 
 lines = '\n'.join((p.extract_text() or '') for p in pypdf.PdfReader(SRC).pages).splitlines()
 ROW = re.compile(r'^(\d{1,2}(?:\.\d{1,2}){1,4})\s+(.+?)\s+((?:[PST],)*[PST])\b\s*(.*)$')

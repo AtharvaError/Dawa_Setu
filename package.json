@@ -1,22 +1,29 @@
 {
   "name": "dawa-setu",
   "private": true,
+  "description": "Dawa Setu: checks whether a medicine is banned or fake against official Government of India lists, in Marathi, Hindi and English",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite --port 5173 --strictPort",
     "build": "vite build",
-    "test": "node --test"
-  },
-  "devDependencies": {
-    "@aws-sdk/client-s3": "^3.1197.0",
-    "vite": "^8.4.5"
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "node --test",
+    "db:seed": "node --env-file=.env.local scripts/db/seed.mjs",
+    "eval:mixed": "node scripts/eval/mixed-language.mjs",
+    "eval:photos": "node scripts/eval/messy-photos.mjs"
   },
   "dependencies": {
     "@neon/config": "^1.19.0",
-    "@neon/env": "^2.1.32",
     "@neon/functions": "^0.12.0",
     "@neon/realtime": "^0.3.0",
     "pg": "^8.23.1",
     "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "vite": "^8.4.5"
   }
 }

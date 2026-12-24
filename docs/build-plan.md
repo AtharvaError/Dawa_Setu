@@ -1,5 +1,7 @@
 # BandiDawa: phase-by-phase build plan
 
+> Historical: the plan written before the build window (the project was first called BandiDawa). Folder names below are the original plan; the current layout is in the README.
+
 **Problem:** A first-time smartphone user in rural Maharashtra struggles to tell whether the cough syrup or painkiller their chemist sold is banned or fake, which risks their health and wastes their money.
 
 **Rules we never break:**

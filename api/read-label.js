@@ -84,7 +84,7 @@ export async function POST(request) {
   return Response.json({ ok: true, ...out });
 }
 
-// Shared with the WhatsApp bot. Returns { label, model } or { error, upstream? }.
+// Returns { label, model } or { error, upstream? }.
 // image: one data URL, or an array of photos of the same pack (front, back, side), read together into one label.
 export async function readLabel(image, timeoutMs = 25_000) {
   const imgs = [].concat(image);

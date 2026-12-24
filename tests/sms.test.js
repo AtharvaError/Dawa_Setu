@@ -2,8 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
-import { validSmsSignature, isPhone, allowed, POST } from '../api/sms.js';
-import { smsReply } from '../shared/bot.js';
+import { validSmsSignature, isPhone, allowed, POST, smsReply } from '../api/sms.js';
 import { smsLang, smsParts } from '../shared/sms.js';
 
 const KEY = 'test-signing-key';

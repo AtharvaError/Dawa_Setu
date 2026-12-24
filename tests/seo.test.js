@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { transformHtml, faq, llms, dataDates } from '../scripts/seo.mjs';
+import { transformHtml, faq, llms, dataDates } from '../scripts/build/seo.mjs';
 
 test('index.html carries its text, FAQ and valid structured data before any script runs', () => {
-  const html = transformHtml(fs.readFileSync(new URL('../web/index.html', import.meta.url), 'utf8'));
+  const html = transformHtml(fs.readFileSync(new URL('../frontend/index.html', import.meta.url), 'utf8'));
   assert.equal((html.match(/data-t="[^"]+"><\//g) || []).length, 0, 'an element is still empty');
   assert.match(html, /<h1[^>]*>हे औषध/);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);

@@ -1,6 +1,6 @@
 # Messy-photo check: results
 
-Synthetic pack labels (scripts/eval-photos.browser.js) read by the live AI reader, scored by `node scripts/eval-photos.mjs`.
+Synthetic pack labels (scripts/eval/messy-photos.browser.js) read by the live AI reader, scored by `node scripts/eval/messy-photos.mjs`.
 
 - Photos: 24
 - False greens: 0

@@ -12,8 +12,8 @@ import re, os, json, glob
 import pypdf
 
 HERE = os.path.dirname(__file__)
-RAW = os.path.join(HERE, '..', 'data', 'raw', 'banned_fdc')
-OUT = os.path.join(HERE, '..', 'data', 'build', 'banned_fdc.json')
+RAW = os.path.join(HERE, '..', '..', 'data', 'raw', 'banned_fdc')
+OUT = os.path.join(HERE, '..', '..', 'data', 'build', 'banned_fdc.json')
 
 FORM_WORDS = r'(dispersible tablets?|tablets?|capsules?|suspension|syrup|injection|ointment|cream|gel|drops|lotion|oral liquid|liquid oral|for human use)'
 

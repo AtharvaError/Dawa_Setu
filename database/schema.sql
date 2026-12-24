@@ -1,4 +1,4 @@
--- Dawa Setu schema. Applied by scripts/neon-seed.mjs (idempotent). Government tables are reloaded from data/build on every seed.
+-- Dawa Setu schema. Applied by scripts/db/seed.mjs (idempotent). Government tables are reloaded from data/build on every seed.
 CREATE TABLE IF NOT EXISTS banned_fdc (
   id serial PRIMARY KEY, ingredients text[] NOT NULL, text text, form text, condition text,
   status text NOT NULL, rule text, notice text, date text, source text);

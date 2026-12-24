@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { makeMatcher, judgeClaim } from '../shared/matcher.js';
-import { intent } from '../web/bhai.js';
+import { intent } from '../shared/routing.js';
 import { T } from '../shared/strings.js';
 
 const j = f => JSON.parse(fs.readFileSync(new URL('../data/build/' + f, import.meta.url), 'utf8'));
@@ -19,7 +19,7 @@ test('dose, pregnancy and child-dose questions are refused in Marathi, Hindi and
 
 test('scheme questions get the "I can\'t answer scheme rules" reply, not a price or a guess', () => {
   for (const q of ['PMJAY me free dawa milti hai kya', 'Ayushman card', 'मोफत औषध योजना', 'मुफ्त दवा']) assert.equal(intent(q), 'scheme', q);
-  const words = fs.readFileSync(new URL('../web/bhai.js', import.meta.url), 'utf8');
+  const words = fs.readFileSync(new URL('../frontend/src/bhai.js', import.meta.url), 'utf8');
   assert.equal((words.match(/scheme rules|योजनेचे नियम|योजना के नियम/g) || []).length, 3, 'one scheme reply per language');
 });
 

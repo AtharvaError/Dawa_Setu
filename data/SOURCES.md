@@ -21,9 +21,9 @@ Everything in `raw/` is an unchanged copy from an official Government of India s
 - Grievance cell phone: 022-26590548 (from the Attached Offices page)
 - Address: Survey No. 341, 2nd Floor, Bandra Kurla Complex, Bandra East, Mumbai 400051
 
-## Built files (`build/`, made by `scripts/build_*.py` from `raw/` only)
+## Built files (`build/`, made by `scripts/pipeline/build_*.py` from `raw/` only)
 
-Run: `pip install pypdf`, then `python scripts/build_banned.py` (and `build_alerts.py`, `build_jan_aushadhi.py`, `build_schedule_h2.py`, `build_nlem.py`).
+Run: `pip install pypdf`, then `python scripts/pipeline/build_banned.py` (and `build_alerts.py`, `build_jan_aushadhi.py`, `build_schedule_h2.py`, `build_nlem.py`).
 
 | File | Rows | From |
 |---|---|---|

@@ -2,7 +2,9 @@ node_modules/
 dist/
 .vercel/
 .env*
+!.env.example
 __pycache__/
 Code_Clash_2026_Round_2_Problem_Statement.pdf
-scripts/.cache/
+scripts/pipeline/.cache/
 .neon
+.claude/

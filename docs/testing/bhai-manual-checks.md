@@ -1,6 +1,6 @@
 # Bhai integration and release checks
 
-Bhai lives in web/bhai.js. The only app changes are its import and mount in web/main.js.
+Bhai lives in frontend/src/bhai.js (the chat UI) and shared/routing.js (its pure routing rules), mounted from frontend/src/main.js.
 The existing language picker determines the response language. A language change or Reset
 clears this in-memory conversation. Close the panel to return to scanning.
 

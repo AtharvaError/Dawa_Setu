@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { intent, readName } from '../web/bhai.js';
+import { readName } from '../frontend/src/bhai.js';
+import { intent } from '../shared/routing.js';
 
 test('Bhai routes mixed-language questions and prioritizes clinical boundaries', () => {
   for (const q of ['डोस किती?', 'how many tablets', 'is it safe?', 'खुराक', 'price and dose']) assert.equal(intent(q), 'advice');

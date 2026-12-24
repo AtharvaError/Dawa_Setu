@@ -1,8 +1,8 @@
 // Messy-photo check. Paste into the browser console on the live site (same origin as /api/read-label), then
 //   await evalPhotos()
 // It draws 4 pack labels, spoils each 5 ways (blur, glare over an ingredient, tilt, dark + heavy JPEG, last line cut off),
-// and sends every photo to the live AI reader. Copy window.__photoRows into tests/photo-reads.json, then
-//   node scripts/eval-photos.mjs   runs the site's matcher on each read and counts false greens. Paced for the 10/min limit.
+// and sends every photo to the live AI reader. Copy window.__photoRows into tests/fixtures/photo-reads.json, then
+//   node scripts/eval/messy-photos.mjs   runs the site's matcher on each read and counts false greens. Paced for the 10/min limit.
 // The packs and the maker "Sample Remedies" are invented for the test; the ingredient combinations are real CDSCO bans.
 const PACKS = [
   { brand: 'NIMOSAMPLE-P', lines: ['Nimesulide 100 mg', 'Paracetamol 325 mg'], form: 'Dispersible Tablets', names: ['nimesulide', 'paracetamol'], batch: 'NP24031' },

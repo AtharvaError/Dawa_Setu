@@ -1,8 +1,8 @@
 """CDSCO monthly NSQ + spurious alert files -> data/build/alerts.json"""
 import json, glob, os, re
 
-RAW = os.path.join(os.path.dirname(__file__), '..', 'data', 'raw', 'cdsco_alerts')
-OUT = os.path.join(os.path.dirname(__file__), '..', 'data', 'build', 'alerts.json')
+RAW = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'raw', 'cdsco_alerts')
+OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'build', 'alerts.json')
 
 
 def clean(s):

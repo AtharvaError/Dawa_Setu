@@ -1,7 +1,7 @@
-// UI text in Marathi, Hindi and English, shared by the web app and the WhatsApp bot.
+// UI text in Marathi, Hindi and English, shared by the web app and the SMS line.
 // The official PDFs every verdict cites, in a public Neon Object Storage bucket (no login needed to read them).
 export const RAW = 'https://br-green-breeze-bl52xjv0.storage.c-17.us-east-1.aws.neon.tech/notices/';
-// Public Neon endpoints (not secrets): the data API Function and the Realtime socket. See neon.ts and neon/data.ts.
+// Public Neon endpoints (not secrets): the data API Function and the Realtime socket. See neon.ts and database/data.ts.
 export const NEON = {
   api: 'https://br-green-breeze-bl52xjv0-data.compute.c-17.us-east-1.aws.neon.tech',
   realtime: 'wss://ep-wild-unit-bl8s0jjq.rt.c-17.us-east-1.aws.neon.tech/',
@@ -92,9 +92,6 @@ export const T = {
     micRetry: 'आवाज ऐकू आला नाही. पुन्हा माइक दाबा आणि बोला.', micBlocked: 'या साइटला मायक्रोफोन वापरण्याची परवानगी द्या.', speaking: 'उत्तर ऐकवत आहे…', 
     micHint: 'औषधांची नावे इंग्रजीत बोला, उदा. “Nimesulide Paracetamol”.', listening: 'ऐकत आहे… बोला', speak: '🔊 ऐका',
     offline: 'ऑफलाइन — सरकारी यादी फोनमध्येच आहे, तपासणी चालू राहील.',
-    waHelp: 'नमस्कार! दवा सेतू औषधावर सरकारी बंदी आहे का ते तपासते.\n• पाकिटाचा फोटो पाठवा (घटक आणि बॅच नंबर दिसेल असा), किंवा\n• घटक लिहा: Nimesulide + Paracetamol\n• बॅच तपासा: Batch AB1234\nभाषा बदला: हिंदी / English',
-    waCheck: 'हे तुमच्या पाकिटाशी जुळते का ते पाहा. निर्णय सरकारी यादीवरून आहे, AI चा नाही.',
-    waRead: 'AI ने पाकिटावर वाचले', waNoRead: 'फोटोवरील घटक वाचता आले नाहीत. स्पष्ट फोटो पाठवा किंवा घटक लिहा.',
     empty: 'घटकांची नावे लिहा.', loading: 'तपासत आहे…',
     privacy: 'आम्ही तुमचे नाव, फोटो किंवा माहिती साठवत नाही.', dataNote: 'माहिती: CDSCO, आरोग्य मंत्रालय राजपत्र, NLEM 2022, जन औषधी (२४ डिसेंबर २०२६ पर्यंत).',
   },
@@ -181,9 +178,6 @@ export const T = {
     micRetry: 'आवाज़ सुनाई नहीं दी। फिर से माइक दबाकर बोलें।', micBlocked: 'इस साइट को माइक्रोफ़ोन की अनुमति दें।', speaking: 'जवाब सुना रहा हूँ…', 
     micHint: 'दवाओं के नाम अंग्रेज़ी में बोलें, जैसे “Nimesulide Paracetamol”.', listening: 'सुन रहे हैं… बोलिए', speak: '🔊 सुनें',
     offline: 'ऑफ़लाइन — सरकारी सूची फ़ोन में ही है, जाँच चलती रहेगी।',
-    waHelp: 'नमस्ते! दवा सेतु जाँचता है कि दवा पर सरकारी प्रतिबंध है या नहीं।\n• पैक की फ़ोटो भेजें (जिसमें घटक और बैच नंबर दिखे), या\n• घटक लिखें: Nimesulide + Paracetamol\n• बैच जाँचें: Batch AB1234\nभाषा बदलें: मराठी / English',
-    waCheck: 'देखें कि यह आपके पैक से मिलता है। फ़ैसला सरकारी सूची से है, AI से नहीं।',
-    waRead: 'AI ने पैक पर पढ़ा', waNoRead: 'फ़ोटो से घटक नहीं पढ़े जा सके। साफ़ फ़ोटो भेजें या घटक लिखें।',
     empty: 'घटकों के नाम लिखें।', loading: 'जाँच रहे हैं…',
     privacy: 'हम आपका नाम, फ़ोटो या जानकारी सेव नहीं करते।', dataNote: 'स्रोत: CDSCO, स्वास्थ्य मंत्रालय राजपत्र, NLEM 2022, जन औषधि (24 दिसंबर 2026 तक)।',
   },
@@ -270,9 +264,6 @@ export const T = {
     micRetry: "Didn't hear anything. Tap the mic and speak again.", micBlocked: 'Allow this site to use the microphone.', speaking: 'Reading the answer…', 
     micHint: 'Say the medicine names in English, e.g. “Nimesulide Paracetamol”.', listening: 'Listening… speak now', speak: '🔊 Listen',
     offline: 'Offline — the government lists are on your phone, checks still work.',
-    waHelp: 'Hello! Dawa Setu checks whether a medicine is banned by the Government of India.\n• Send a photo of the pack (showing ingredients and batch number), or\n• type the ingredients: Nimesulide + Paracetamol\n• check a batch: Batch AB1234\nChange language: मराठी / हिंदी',
-    waCheck: 'Check this matches your pack. The verdict comes from the government lists, not the AI.',
-    waRead: 'AI read on the pack', waNoRead: 'Could not read the ingredients in the photo. Send a clearer photo or type them.',
     empty: 'Type the ingredient names.', loading: 'Checking…',
     privacy: 'We do not store your name, photos or details.', dataNote: 'Data: CDSCO, Health Ministry gazettes, NLEM 2022, Jan Aushadhi (up to 24 Dec 2026).',
   },
