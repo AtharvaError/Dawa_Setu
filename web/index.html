@@ -408,9 +408,10 @@
               <p class="small" data-t="multiHint"></p>
               <div class="shots" id="shots" hidden></div>
               <div id="addShots">
-                <button type="button" class="submit photo-btn" data-pick="pic"><span id="picLabel" data-t="takePhoto"></span></button>
+                <button type="button" class="submit photo-btn" id="cameraBtn" data-pick="pic"><span id="picLabel" data-t="takePhoto"></span></button>
                 <button type="button" class="btn2 gal" data-pick="gal"><span data-t="fromGallery"></span></button>
               </div>
+              <button type="submit" class="submit" id="submitShots" data-t="scanPhotos" hidden disabled></button>
               <input id="pic" type="file" accept="image/*" capture="environment" hidden>
               <input id="gal" type="file" accept="image/*" multiple hidden>
             </form>
