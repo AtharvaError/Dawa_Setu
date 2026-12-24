@@ -27,3 +27,15 @@ test('falls back to the second provider when the first one fails', async () => {
     assert.equal(hit.length, 2);
   } finally { globalThis.fetch = realFetch; delete process.env.OPENAI_API_KEY; delete process.env.EXPLABS_API_KEY; }
 });
+
+test('typed Hindi-script names come back as English ingredient names', async () => {
+  process.env.EXPLABS_API_KEY = 'k';
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => { assert.match(opts.body, /पैरासिटामोल/);
+    return Response.json({ choices: [{ message: { content: '{"names":["Paracetamol","Nimesulide"],"brand":null}' } }] }); };
+  try {
+    const { POST } = await import('../api/read-label.js');
+    const res = await POST(new Request('http://x/api/read-label', { method: 'POST', body: JSON.stringify({ text: 'पैरासिटामोल + nimesulid' }) }));
+    assert.deepEqual((await res.json()).names, ['Paracetamol', 'Nimesulide']);
+  } finally { globalThis.fetch = realFetch; delete process.env.EXPLABS_API_KEY; }
+});

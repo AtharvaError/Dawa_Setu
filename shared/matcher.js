@@ -8,7 +8,7 @@ const MINERALS = new Set('sodium potassium calcium magnesium zinc ferrous ferric
 const MAKER_NOISE = new Set('m s ms pvt ltd limited private pharma pharmaceuticals pharmaceutical laboratories labs lab india healthcare co and the plot no'.split(' '));
 const CORTICOSTEROIDS = ['betamethasone', 'dexamethasone', 'prednisolone', 'prednisone', 'hydrocortisone', 'methylprednisolone',
   'deflazacort', 'triamcinolone', 'beclomethasone', 'budesonide', 'fluticasone', 'clobetasol', 'mometasone'];
-const RANK = { banned: 5, restricted: 4, stayed: 3, close: 2, clear: 0 };
+const RANK = { banned: 5, restricted: 4, stayed: 3, close: 2, unsure: 1, clear: 0 };
 
 export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms }) {
   const syn = new Map();
@@ -40,9 +40,16 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
     return 'restricted'; // restricted, revoked_with_conditions
   }
 
-  // ingredients: ["Nimesulide", "Paracetamol"], form: "dispersible tablet" -> { level, hits:[{level, match, row}], input }
+  // ingredients: ["Nimesulide", "Paracetamol"], form: "dispersible tablet" -> { level, hits:[{level, match, row}], input, unknown }
+  // A name we do not recognise (misspelt, Hindi script, a brand) is never treated as safe: the level becomes "unsure".
   function checkCombo(ingredients, form = '') {
-    const U = set(ingredients);
+    const unknown = [], names = [];
+    for (const raw of ingredients) {
+      if (known.has(norm(raw))) { names.push(raw); continue; }
+      const found = readLabelText(raw).ingredients; // "paracetamol wali goli" -> paracetamol
+      if (found.length) names.push(...found); else unknown.push(String(raw).trim());
+    }
+    const U = set(names);
     const hits = [];
     for (const row of rows) {
       const R = row.keys;
@@ -69,7 +76,8 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
       }
     }
     hits.sort((a, b) => RANK[b.level] - RANK[a.level]);
-    return { level: hits[0]?.level ?? 'clear', hits, input: [...U] };
+    const level = hits[0]?.level ?? (unknown.length ? 'unsure' : 'clear');
+    return { level, hits, input: [...U], unknown };
   }
 
   // Batch numbers: ignore spaces/dashes and treat look-alikes 0/O, 1/I, 8/B as equal.
@@ -116,6 +124,9 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
     }));
   }
 
+  // Every ingredient name in the official lists (ban notices, NLEM, Jan Aushadhi) plus synonyms.
+  const known = new Set([...rows.flatMap(r => [...r.keys]), ...nlem.flatMap(n => n.ingredients.map(norm)),
+    ...ja.flatMap(p => [...p.keys]), ...syn.keys(), ...syn.values()].filter(v => v.length >= 3));
   // Offline fallback: raw OCR text (tesseract) -> known ingredient names, batch number, maker. No AI involved.
   const vocab = [...new Set([...rows.flatMap(r => [...r.keys]), ...nlem.flatMap(n => n.ingredients.map(norm)), ...syn.keys()])]
     .filter(v => v.length >= 4).sort((a, b) => b.length - a.length);

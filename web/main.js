@@ -66,7 +66,7 @@ function renderCombo(ingredients, form, brand) {
     </div>`).join('');
   const qr = brand && m.h2Check(brand);
   return `<div class="result ${r.level}">${speakBtn(r.level)}<h3>${t(r.level)}</h3><p>${t('say_' + r.level)}</p>
-      <p class="small">${t('youTyped')}: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}</p>
+      <p class="small">${t('youTyped')}: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}${r.unknown?.length ? ` · ${t('notKnown')}: ${esc(r.unknown.join(', '))}` : ''}</p>
       ${hits}${r.level === 'banned' ? nextSteps() : ''}</div>
     ${qr ? `<div class="result info"><h3>${t('h2Title')}: ${esc(qr.brand)}</h3><p>${t('h2Say')}</p>
       <p class="small">${esc(qr.notice)} · ${ddmmyyyy(qr.date)}</p></div>` : ''}
@@ -89,11 +89,18 @@ function renderBatch(batch, maker) {
 
 function show(html) { $('#out').innerHTML = html; $('#out').scrollIntoView({ behavior: 'smooth' }); }
 
-$('#combo').addEventListener('submit', e => {
+$('#combo').addEventListener('submit', async e => {
   e.preventDefault();
-  const ingredients = parseIngredients($('#ing').value);
+  const typed = $('#ing').value, ingredients = parseIngredients(typed);
   const form = $('#form').value.trim(), brand = $('#brand').value.trim();
   last = () => show(ingredients.length ? renderCombo(ingredients, form, brand) : `<p>${t('empty')}</p>`);
+  last();
+  // Names we don't recognise (Hindi script, misspelt): ask the AI to fix the spelling, then the matcher decides again.
+  if (!ingredients.length || !m.checkCombo(ingredients, form).unknown.length || !navigator.onLine) return;
+  const r = await fetch('/api/read-label', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: typed }) })
+    .then(r => r.json()).catch(() => ({}));
+  if (!r.ok || !r.names?.length || typed !== $('#ing').value) return;
+  last = () => show(`<p class="note">${t('aiUnderstood')}: <b>${esc(r.names.join(' + '))}</b></p>` + renderCombo(r.names, form, brand || r.brand || ''));
   last();
 });
 
@@ -157,19 +164,20 @@ $('#batch').addEventListener('submit', async e => {
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 $('#out').addEventListener('click', e => { const b = e.target.closest('[data-speak]'); if (b) say(b.dataset.speak); });
 
-// Voice input: drug names are printed in English, so listen in Indian English and pick known names out of what was said.
+// Voice input in the chosen language; Hindi/Marathi words are spelt out by the AI when the form is checked.
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SR) {
   $('#mic').hidden = false; $('#micHint').hidden = false;
   $('#mic').addEventListener('click', () => {
     const rec = new SR();
-    rec.lang = 'en-IN'; rec.interimResults = false; rec.maxAlternatives = 1;
+    rec.lang = VOICE_LANG[lang]; rec.interimResults = false; rec.maxAlternatives = 1;
     const before = $('#ing').placeholder;
     $('#mic').classList.add('on'); $('#ing').placeholder = t('listening');
     rec.onresult = e => {
       const said = e.results[0][0].transcript;
       const found = m.readLabelText(said).ingredients;
       $('#ing').value = found.length ? found.join(' + ') : said;
+      $('#combo').requestSubmit();
     };
     rec.onend = () => { $('#mic').classList.remove('on'); $('#ing').placeholder = before; };
     rec.start();

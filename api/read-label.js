@@ -1,4 +1,5 @@
 // POST { image: "data:image/jpeg;base64,..." } -> { ok, label }
+// POST { text: "पैरासिटामोल + nimesulid" } -> { ok, names, brand }: spelling / script fixes for typed or spoken names.
 // The AI only copies what is printed on the pack. The verdict always comes from shared/matcher.js and the government data.
 // The photo is passed through and never stored or logged.
 
@@ -20,6 +21,14 @@ ingredient names in English as printed, without IP/BP/USP; "manufacturer" is the
 set legible to false if the photo is too blurred to read the ingredients;
 never say whether the medicine is genuine, safe, banned or what dose to take.`;
 
+const TEXT_PROMPT = `An Indian user typed or spoke the name of a medicine or its ingredients. It may be in Devanagari (Hindi/Marathi),
+Hinglish, or misspelt. Reply with JSON only: {"names": [string], "brand": string|null}.
+"names": the English generic ingredient names they wrote, spelling fixed (e.g. "पैरासिटामोल" -> "Paracetamol", "nimesulid" -> "Nimesulide").
+"brand": a brand name they wrote, as written in English letters, else null.
+Rules: only fix spelling and script; never add an ingredient they did not write; never fill in what a brand contains from memory;
+skip words that are not medicine names (goli, wali, tablet, dawa); never say whether it is safe, banned or what dose to take.
+Text: `;
+
 const str = (v, n = 120) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null);
 
 export function clean(x) {
@@ -40,6 +49,11 @@ export async function POST(request) {
 
   if (!providers().length) return Response.json({ ok: false, error: 'no_key' }, { status: 503 });
   const body = await request.json().catch(() => ({}));
+  if (typeof body.text === 'string') {
+    if (!body.text.trim() || body.text.length > 300) return Response.json({ ok: false, error: 'bad_text' }, { status: 400 });
+    const out = await readText(body.text);
+    return out.error ? Response.json({ ok: false, ...out }, { status: 502 }) : Response.json({ ok: true, ...out });
+  }
   const image = body.image;
   if (typeof image !== 'string' || image.length > MAX_CHARS || !/^data:image\/(jpeg|png|webp);base64,/.test(image)) {
     return Response.json({ ok: false, error: 'bad_image' }, { status: 400 });
@@ -52,21 +66,33 @@ export async function POST(request) {
 
 // Shared with the WhatsApp bot. Returns { label, model } or { error, upstream? }.
 export async function readLabel(image, timeoutMs = 25_000) {
+  const out = await ask([{ type: 'text', text: PROMPT }, { type: 'image_url', image_url: { url: image } }], timeoutMs);
+  return out.error ? out : { label: clean(out.json), model: out.model };
+}
+
+export async function readText(text, timeoutMs = 15_000) {
+  const out = await ask([{ type: 'text', text: TEXT_PROMPT + JSON.stringify(text) }], timeoutMs);
+  if (out.error) return out;
+  const names = (Array.isArray(out.json.names) ? out.json.names : []).map(n => str(n, 60)).filter(Boolean).slice(0, 10);
+  return { names, brand: str(out.json.brand, 60), model: out.model };
+}
+
+async function ask(content, timeoutMs) {
   let out = { error: 'no_key' };
   for (const p of providers()) { // a wrong model name or empty quota on one provider falls through to the next
-    out = await askOne(p, image, timeoutMs);
+    out = await askOne(p, content, timeoutMs);
     if (!out.error || out.error === 'unreadable') return out;
   }
   return out;
 }
 
-async function askOne({ url, key, model }, image, timeoutMs) {
+async function askOne({ url, key, model }, content, timeoutMs) {
   const r = await fetch(url, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model,
-      messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, { type: 'image_url', image_url: { url: image } }] }],
+      messages: [{ role: 'user', content }],
     }),
     signal: AbortSignal.timeout(timeoutMs),
   }).catch(() => null);
@@ -75,8 +101,8 @@ async function askOne({ url, key, model }, image, timeoutMs) {
 
   const data = await r.json().catch(() => ({}));
   const text = data.choices?.[0]?.message?.content ?? '';
-  let label = null;
-  try { label = JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] ?? ''); } catch { /* fall through */ }
-  if (!label) return { error: 'unreadable' };
-  return { label: clean(label), model: data.model ?? model };
+  let json = null;
+  try { json = JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] ?? ''); } catch { /* fall through */ }
+  if (!json) return { error: 'unreadable' };
+  return { json, model: data.model ?? model };
 }

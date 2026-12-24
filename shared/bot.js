@@ -29,7 +29,7 @@ export function reply(m, lang, { ingredients = [], form = '', brand = '', batch 
   if (ingredients.length) {
     const r = m.checkCombo(ingredients, form);
     const hits = (r.level === 'banned' ? r.hits.filter(h => h.level === 'banned') : r.hits).slice(0, 3);
-    out.push(`*${t(r.level)}*\n${t('say_' + r.level)}\n${t('youTyped')}: ${r.input.join(' + ')}${form ? ' · ' + form : ''}`);
+    out.push(`*${t(r.level)}*\n${t('say_' + r.level)}\n${t('youTyped')}: ${r.input.join(' + ')}${form ? ' · ' + form : ''}${r.unknown.length ? `\n${t('notKnown')}: ${r.unknown.join(', ')}` : ''}`);
     for (const h of hits) out.push(`• ${h.row.text}\n  ${h.row.notice} · ${ddmmyyyy(h.row.date)}${h.row.condition ? `\n  ${t('condition')}: ${h.row.condition}` : ''}`);
     if (hits[0]) out.push(`${t('readNotice')}: ${RAW + hits[0].row.source}`);
     if (r.level === 'banned') nextSteps();

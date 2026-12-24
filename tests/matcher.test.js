@@ -102,3 +102,10 @@ test('OCR fallback pulls ingredients, batch and maker from raw label text', () =
 test('voice transcript (no punctuation) still yields the ingredient list', () => {
   assert.deepEqual(m.readLabelText('aceclofenac paracetamol and rabeprazole tablet').ingredients.sort(), ['aceclofenac', 'paracetamol', 'rabeprazole']);
 });
+
+test('a name we do not know is "unsure", never "clear"', () => {
+  assert.equal(m.checkCombo(['Crocin']).level, 'unsure');
+  assert.equal(m.checkCombo(['पैरासिटामोल']).level, 'unsure');
+  assert.equal(m.checkCombo(['paracetamol']).level, 'clear');
+  assert.equal(m.checkCombo(['Nimesulide', 'paracetamol wali goli']).input.includes('paracetamol'), true);
+});
