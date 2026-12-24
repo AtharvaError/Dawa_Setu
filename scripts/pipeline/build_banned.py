@@ -70,6 +70,8 @@ def parse_gazette(path):
     # bold text in the 2018 gazette is extracted 4x ("Metformin ER + Gliclazide Metformin ER + Gliclazide ...")
     t = re.sub(r'(\S.{4,80}?)(?: \1){3}', r'\1', text_of(path))
     t = re.sub(r'\bfi xed\b', 'fixed', t)
+    # page headers land mid-sentence when a notice runs onto the next page ("hereby <header> prohibits" hid S.O. 241(E) of 2019)
+    t = re.sub(r'\S*Hkkx II\S* 3\(ii\)\S* Hkkjr dk jkti=k % vlk/kj\.k \d+ |\d+ THE GAZETTE OF INDIA : EXTRAORDINARY \[P ?ART II—SEC ?\. 3\(ii\)\] ', '', t)
     out, last, prev_num = [], 0, None
     for a in ACTION.finditer(t):
         # header = last "S.O. N(E)" before this clause that is followed by "Whereas" (skips "in supersession of S.O. 818(E) dated...")
@@ -194,7 +196,9 @@ for r in rows:  # G.S.R. 255(E) of 2021 narrows the corticosteroid class ban
     if 'Corticosteroids with any other drug' in r['text']:
         r['condition'] = ('Does not cover Tamsulosin 0.4 mg + Deflazacort 30 mg capsules, metered-dose inhalers or dry-powder inhalers '
                           '(G.S.R. 255(E), 07.04.2021).')
-# Not included because the PDF text is unreadable glyphs: S.O. 4707(E) of 2018 and S.O. 241(E) of 2019 (see data/SOURCES.md).
+for r in rows:  # the 2018 gazette's English text misprints S.O. 4707(E) as "S.O. 4607(E)"; the Hindi text and the sequence (4706, 4708) say 4707
+    if r['notice'] == 'S.O. 4607(E)' and 'Benzoxonium Chloride' in r['ingredients']:
+        r['notice'] = 'S.O. 4707(E)'
 
 # S.O. 697(E) (2019) rescinds S.O. 4616(E) (2018)
 for r in rows:

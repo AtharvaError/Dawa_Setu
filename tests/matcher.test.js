@@ -166,3 +166,14 @@ test('common brands from the NPPA sheets read as their ingredients', () => {
   assert.equal(b.checkCombo(['Combiflam']).level, 'unsure'); // combination brands are not in the NLEM sheets
   assert.equal(b.checkCombo(['new']).level, 'unsure');
 });
+
+test('the two once-missing gazette notices are in the ban list with their right numbers', () => {
+  const rows = j('banned_fdc.json'), find = n => rows.find(r => r.notice === n);
+  assert.deepEqual(find('S.O. 241(E)').ingredients, ['Glucosamine', 'Vitamin C', 'Calcium', 'Methyl Sulfonyl Methane', 'Chondroitin', 'Manganese']);
+  assert.equal(find('S.O. 4707(E)').status, 'restricted');
+  assert.ok(find('S.O. 4707(E)').ingredients.includes('Benzoxonium Chloride'));
+  assert.ok(!rows.some(r => r.notice === 'S.O. 4607(E)' && r.ingredients.includes('Benzoxonium Chloride')));
+  assert.ok(!rows.some(r => /Hkkx|GAZETTE OF INDIA/.test(r.condition + r.text)), 'no page headers inside notice text');
+  const m = makeMatcher({ banned: rows, alerts: [], h2: j('schedule_h2.json'), nlem: j('nlem.json'), janAushadhi: j('jan_aushadhi.json'), synonyms: j('synonyms.json') });
+  assert.equal(m.checkCombo(['Glucosamine', 'Vitamin C', 'Calcium', 'Methyl Sulfonyl Methane', 'Chondroitin', 'Manganese']).level, 'banned');
+});

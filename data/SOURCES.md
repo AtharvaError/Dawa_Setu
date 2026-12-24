@@ -28,7 +28,7 @@ Run: `pip install pypdf`, then `python scripts/pipeline/build_banned.py` (and `b
 
 | File | Rows | From |
 |---|---|---|
-| `banned_fdc.json` | 705: 689 banned, 13 restricted, 1 stayed (Madras HC), 1 revoked with conditions, 1 rescinded | Consolidated list (98 entries from 1983–2017; the 2016 S.O. 705–1048(E) entries are left out because Delhi HC quashed them and the 2018 gazette replaced them) + 2018, 2019, 2023, 2024, 2025 and 2026 gazettes |
+| `banned_fdc.json` | 706: 690 banned, 13 restricted, 1 stayed (Madras HC), 1 revoked with conditions, 1 rescinded | Consolidated list (98 entries from 1983–2017; the 2016 S.O. 705–1048(E) entries are left out because Delhi HC quashed them and the 2018 gazette replaced them) + 2018, 2019, 2023, 2024, 2025 and 2026 gazettes |
 | `alerts.json` | 7,521 batch alerts (133 spurious, the rest failed quality) | `raw/cdsco_alerts/`, duplicates removed |
 | `schedule_h2.json` | 299 products (273 brands) that must carry a QR code, plus the 2027 categories as "upcoming" | G.S.R. 823(E) and G.S.R. 506(E) |
 | `nlem.json` | 427 entries (357 medicines) | NLEM 2022 |
@@ -37,7 +37,7 @@ Run: `pip install pypdf`, then `python scripts/pipeline/build_banned.py` (and `b
 | `synonyms.json` | 23 spelling groups | Written by hand from spellings in the files above |
 
 **Known gaps (say so in the app, never guess):**
-- S.O. 4707(E) (2018) and S.O. 241(E) (2019): the PDF text layer for these two pages is unreadable, so they are not in `banned_fdc.json`.
+- None missing from the gazettes: every notice in each gazette PDF is read (334 of S.O. 4379–4712(E), 80 of S.O. 180–259(E)). Two needed care: S.O. 241(E) (2019) runs across a page break, and S.O. 4707(E) (2018) is misprinted as "S.O. 4607(E)" in the gazette's English text (the Hindi text and the sequence give 4707).
 - `brands.json`: rows where the PDF text runs the composition into the brand (e.g. "Benzoyl PeroxideACBENZ") have no readable ingredient and are skipped, so those brands say "not sure".
 - Schedule H2 serial 300 is missing from the text layer (299 of 300 rows).
 - `2011-02-10_GSR82E_drugs_prohibited.pdf` is a scan with no text; its five entries are already in the consolidated list.

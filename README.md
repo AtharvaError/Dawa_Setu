@@ -165,7 +165,7 @@ dawa-setu/
 │   ├── build/seo.mjs          Build step: Marathi text, FAQ and schema.org data written into the HTML
 │   └── eval/                  Live evaluations: mixed-language inputs, messy photos
 │
-├── tests/                     node:test suites (59 tests) + fixtures/
+├── tests/                     node:test suites (60 tests) + fixtures/
 ├── docs/
 │   ├── evaluation/            Results of the live evaluations
 │   ├── testing/               Manual QA checklist
@@ -198,7 +198,7 @@ dawa-setu/
 git clone https://github.com/AtharvaError/Dawa_Setu.git
 cd Dawa_Setu
 npm install
-npm test             # 59 tests, offline
+npm test             # 60 tests, offline
 npm run dev          # http://localhost:5173, with /api served by the dev server
 ```
 
@@ -306,7 +306,7 @@ All official, all Indian. Each file is an unchanged copy, with its source URL an
 
 | Dataset | Rows | Publisher |
 |---|---|---|
-| Banned / restricted fixed-dose combinations (Section 26A gazettes, 1983–2026) | 705 | CDSCO, MoHFW |
+| Banned / restricted fixed-dose combinations (Section 26A gazettes, 1983–2026) | 706 | CDSCO, MoHFW |
 | Not-of-standard-quality and spurious drug alerts (Jan 2019 – Nov 2026) | 7,521 | CDSCO |
 | Schedule H2 QR-code brands (G.S.R. 823(E), 757(E), 506(E)) | 299 | MoHFW |
 | National List of Essential Medicines 2022 | 427 | MoHFW |
@@ -343,7 +343,6 @@ All official, all Indian. Each file is an unchanged copy, with its source URL an
 
 ## Known limits
 
-- Two 2018–2019 gazette pages have unreadable PDF text, so their entries are missing (listed in `data/SOURCES.md`).
 - Class-wide bans worded like "vitamins with anti-inflammatory agents" aren't matched yet; only bans that name ingredients are.
 - The lists are as of 24 Dec 2026. A medicine that isn't on them is not proven genuine.
 - Brand names are read only for essential (NLEM) medicines in NPPA's sheets: 41 of the 273 top brands in Schedule H2. Combination brands such as Combiflam, Saridon and Augmentin say *not sure*, and the user is asked for the composition printed on the pack. A brand that changed its formula after NPPA's sheet is the reason the card says "check your strip".

@@ -6217,7 +6217,7 @@
   "condition": "the following conditions that ,- (i) the said drug shall not be used for systemic use; (ii) the said drug shall be used for local purpose only for duration not longer than two weeks for gingivitis, mild infections and ulcers of oral mucosa; and (iii) in respect of the said drug, all other standard contraindications and precautions for individual ingredients shall be mentioned in the package insert.",
   "status": "restricted",
   "rule": "exact",
-  "notice": "S.O. 4607(E)",
+  "notice": "S.O. 4707(E)",
   "date": "2018-09-07",
   "source": "banned_fdc/2018-09-07_SO4379-4712E_FDCs.pdf"
  },
@@ -6228,7 +6228,7 @@
   ],
   "text": "Paracetamol + Prochlorperazine Maleate",
   "form": "",
-  "condition": "the following conditions that ,- (i) the manufacture, sale or distribution of the said drug shall be in the strength of Paracetamol 500/650 mg + Prochlorperazine Maleate 5 mg only; and ¹Hkkx IIµ[k.M 3(ii)º Hkkjr dk jkti=k % vlk/kj.k 531 (ii) the said drug shall be used for treatment of acute migraine attack associated with nausea and/ or vomiting in adults only.",
+  "condition": "the following conditions that ,- (i) the manufacture, sale or distribution of the said drug shall be in the strength of Paracetamol 500/650 mg + Prochlorperazine Maleate 5 mg only; and (ii) the said drug shall be used for treatment of acute migraine attack associated with nausea and/ or vomiting in adults only.",
   "status": "restricted",
   "rule": "exact",
   "notice": "S.O. 4708(E)",
@@ -7202,6 +7202,24 @@
   "status": "banned",
   "rule": "exact",
   "notice": "S.O. 240(E)",
+  "date": "2019-01-11",
+  "source": "banned_fdc/2019-01-11_SO180-259E_FDCs_from_294_list.pdf"
+ },
+ {
+  "ingredients": [
+   "Glucosamine",
+   "Vitamin C",
+   "Calcium",
+   "Methyl Sulfonyl Methane",
+   "Chondroitin",
+   "Manganese"
+  ],
+  "text": "Glucosamine + Vitamin C + Calcium + Methyl Sulfonyl Methane + Chondroitin + Manganese",
+  "form": "",
+  "condition": "",
+  "status": "banned",
+  "rule": "exact",
+  "notice": "S.O. 241(E)",
   "date": "2019-01-11",
   "source": "banned_fdc/2019-01-11_SO180-259E_FDCs_from_294_list.pdf"
  },
