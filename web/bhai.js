@@ -57,7 +57,7 @@ export async function readName(name, send = fetch) {
   try {
     const res = await send('/api/read-label', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: name }), signal: AbortSignal.timeout(9000)
+      body: JSON.stringify({ text: name }), signal: AbortSignal.timeout(20000)
     });
     if (!res.ok) return [];
     const data = await res.json();
