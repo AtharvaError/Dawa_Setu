@@ -1,0 +1,1515 @@
+{
+ "notice": "G.S.R. 823(E)",
+ "date": "2022-11-17",
+ "in_force_from": "2023-08-01",
+ "source": "schedule_h2/2022-11-17_GSR823E_Schedule_H2_top_300_brands.pdf",
+ "brands": [
+  {
+   "serial": 1,
+   "brand": "ACILOC",
+   "product": "ACILOC 150 MG TABLET 30"
+  },
+  {
+   "serial": 2,
+   "brand": "ACILOC",
+   "product": "ACILOC 300 MG TABLET 20"
+  },
+  {
+   "serial": 3,
+   "brand": "ACTEMRA",
+   "product": "ACTEMRA 400 MG INJECTION 1"
+  },
+  {
+   "serial": 4,
+   "brand": "ACTRAPID HUMAN",
+   "product": "ACTRAPID HUMAN 40 IU INJECTION 10 ML"
+  },
+  {
+   "serial": 5,
+   "brand": "AEROCORT WITH DOSE COUNTER",
+   "product": "AEROCORT WITH DOSE COUNTER 50/50 MCG INHALER 200 MDI"
+  },
+  {
+   "serial": 6,
+   "brand": "AJADUO",
+   "product": "AJADUO 25/5 MG TABLET 10"
+  },
+  {
+   "serial": 7,
+   "brand": "ALLEGRA",
+   "product": "ALLEGRA 120 MG TABLET 10"
+  },
+  {
+   "serial": 8,
+   "brand": "ALLEGRA",
+   "product": "ALLEGRA 180 MG TABLET 10"
+  },
+  {
+   "serial": 9,
+   "brand": "AMBISOME",
+   "product": "AMBISOME 50 MG INJECTION 20 ML"
+  },
+  {
+   "serial": 10,
+   "brand": "AMICIN",
+   "product": "AMICIN 500 MG INJECTION 2 ML"
+  },
+  {
+   "serial": 11,
+   "brand": "AMLOKIND-AT",
+   "product": "AMLOKIND-AT 50/5 MG TABLET 10"
+  },
+  {
+   "serial": 12,
+   "brand": "ASCORIL D PLUS NEW",
+   "product": "ASCORIL D PLUS NEW 5/2/10 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 13,
+   "brand": "ASCORIL LS",
+   "product": "ASCORIL LS 1/30/50 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 14,
+   "brand": "ASCORIL PLUS",
+   "product": "ASCORIL PLUS 50/1.25/2 MG EXPECTORANT 120 ML"
+  },
+  {
+   "serial": 15,
+   "brand": "ASTHAKIND DX",
+   "product": "ASTHAKIND DX 5/2/15 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 16,
+   "brand": "ASTHALIN",
+   "product": "ASTHALIN 100 MCG INHALER 200 MDI"
+  },
+  {
+   "serial": 17,
+   "brand": "AUGMENTIN DUO",
+   "product": "AUGMENTIN DUO 500/125 MG TABLET 10"
+  },
+  {
+   "serial": 18,
+   "brand": "AVOMINE",
+   "product": "AVOMINE 25 MG TABLET 10"
+  },
+  {
+   "serial": 19,
+   "brand": "AXCER",
+   "product": "AXCER 90 MG TABLET 14"
+  },
+  {
+   "serial": 20,
+   "brand": "AZEE",
+   "product": "AZEE 500 MG TABLET 5"
+  },
+  {
+   "serial": 21,
+   "brand": "AZITHRAL",
+   "product": "AZITHRAL 500 MG TABLET 5"
+  },
+  {
+   "serial": 22,
+   "brand": "BECOSULES",
+   "product": "BECOSULES CAPSULE 20"
+  },
+  {
+   "serial": 23,
+   "brand": "BECOSULES Z",
+   "product": "BECOSULES Z CAPSULE 20"
+  },
+  {
+   "serial": 24,
+   "brand": "BETADINE",
+   "product": "BETADINE 10 % OINTMENT 20 GM"
+  },
+  {
+   "serial": 25,
+   "brand": "BETADINE",
+   "product": "BETADINE 10 % SOLUTION 100 ML"
+  },
+  {
+   "serial": 26,
+   "brand": "BETADINE MINT",
+   "product": "BETADINE MINT 2 % GARGLE 100 ML"
+  },
+  {
+   "serial": 27,
+   "brand": "BETNESOL",
+   "product": "BETNESOL 0.5 MG TABLET 20"
+  },
+  {
+   "serial": 28,
+   "brand": "BETNOVATE C",
+   "product": "BETNOVATE C 0.1/3 % CREAM 30 GM"
+  },
+  {
+   "serial": 29,
+   "brand": "BETNOVATE N",
+   "product": "BETNOVATE N 0.1/0.5 % CREAM 20 GM"
+  },
+  {
+   "serial": 30,
+   "brand": "BETNOVATE N",
+   "product": "BETNOVATE N 0.1/0.5 % CREAM 25 GM"
+  },
+  {
+   "serial": 31,
+   "brand": "BETT",
+   "product": "BETT 0.5 ML INJECTION 0.5 ML"
+  },
+  {
+   "serial": 32,
+   "brand": "BEVON",
+   "product": "BEVON SYRUP 200 ML"
+  },
+  {
+   "serial": 33,
+   "brand": "BIO D3 MAX",
+   "product": "BIO D3 MAX 500 MG/0.25MCG/400MCG/120MG CAPSULE 15"
+  },
+  {
+   "serial": 34,
+   "brand": "BRILINTA",
+   "product": "BRILINTA 90 MG TABLET 14"
+  },
+  {
+   "serial": 35,
+   "brand": "BRO ZEDEX",
+   "product": "BRO ZEDEX 50/1.25/4 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 36,
+   "brand": "BUDECORT",
+   "product": "BUDECORT 0.5 MG RESPULES 2 ML"
+  },
+  {
+   "serial": 37,
+   "brand": "CALCIROL",
+   "product": "CALCIROL 60000 IU GRANULES 1 GM"
+  },
+  {
+   "serial": 38,
+   "brand": "CALDIKIND PLUS",
+   "product": "CALDIKIND PLUS 500 MG/0.25MCG/400MCG/60MG CAPSULE 10"
+  },
+  {
+   "serial": 39,
+   "brand": "CALPOL",
+   "product": "CALPOL 500 MG TABLET 15"
+  },
+  {
+   "serial": 40,
+   "brand": "CALPOL",
+   "product": "CALPOL 650 MG TABLET 15"
+  },
+  {
+   "serial": 41,
+   "brand": "CALPOL PEAD",
+   "product": "CALPOL PEAD 250 MG SUSPENSION 60 ML"
+  },
+  {
+   "serial": 42,
+   "brand": "CANDIFORCE",
+   "product": "CANDIFORCE 200 MG CAPSULE 7"
+  },
+  {
+   "serial": 43,
+   "brand": "CCM",
+   "product": "CCM 250 MG TABLET 40"
+  },
+  {
+   "serial": 44,
+   "brand": "CEFAKIND",
+   "product": "CEFAKIND 500 MG TABLET 10"
+  },
+  {
+   "serial": 45,
+   "brand": "CEFTUM",
+   "product": "CEFTUM 500 MG TABLET 4"
+  },
+  {
+   "serial": 46,
+   "brand": "CEPODEM",
+   "product": "CEPODEM 200 MG TABLET 10"
+  },
+  {
+   "serial": 47,
+   "brand": "CHYMORAL FORTE",
+   "product": "CHYMORAL FORTE 100000 IU TABLET 20"
+  },
+  {
+   "serial": 48,
+   "brand": "CIDMUS",
+   "product": "CIDMUS 24/26 MG TABLET 14"
+  },
+  {
+   "serial": 49,
+   "brand": "CILACAR",
+   "product": "CILACAR 10 MG TABLET 15"
+  },
+  {
+   "serial": 50,
+   "brand": "CIPREMI",
+   "product": "CIPREMI 100 MG INJECTION 1"
+  },
+  {
+   "serial": 51,
+   "brand": "CLARIBID",
+   "product": "CLARIBID 500 MG TABLET 10"
+  },
+  {
+   "serial": 52,
+   "brand": "CLAVAM",
+   "product": "CLAVAM 500/125 MG TABLET 10"
+  },
+  {
+   "serial": 53,
+   "brand": "CLEXANE",
+   "product": "CLEXANE 40 MG INJECTION 0.4 ML"
+  },
+  {
+   "serial": 54,
+   "brand": "CLEXANE",
+   "product": "CLEXANE 60 MG INJECTION 0.6 ML"
+  },
+  {
+   "serial": 55,
+   "brand": "COBADEX CZS",
+   "product": "COBADEX CZS TABLET 15"
+  },
+  {
+   "serial": 56,
+   "brand": "CODISTAR",
+   "product": "CODISTAR 4/10 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 57,
+   "brand": "COMBIFLAM",
+   "product": "COMBIFLAM 400/325 MG TABLET 20"
+  },
+  {
+   "serial": 58,
+   "brand": "CONCOR",
+   "product": "CONCOR 5 MG TABLET 10"
+  },
+  {
+   "serial": 59,
+   "brand": "COREX DX",
+   "product": "COREX DX 4/10 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 60,
+   "brand": "CREMAFFIN PLUS SF",
+   "product": "CREMAFFIN PLUS SF 1.25 ML/3.75ML/3.33MG LIQUID 225 ML"
+  },
+  {
+   "serial": 61,
+   "brand": "CYPON",
+   "product": "CYPON 275/2 MG SYRUP 200 ML"
+  },
+  {
+   "serial": 62,
+   "brand": "CYRA D",
+   "product": "CYRA D 30/20 MG TABLET SR 10"
+  },
+  {
+   "serial": 63,
+   "brand": "DALACIN C",
+   "product": "DALACIN C 300 MG CAPSULE 10"
+  },
+  {
+   "serial": 64,
+   "brand": "DECA DURABOLIN",
+   "product": "DECA DURABOLIN 50 MG INJECTION 1"
+  },
+  {
+   "serial": 65,
+   "brand": "DEFCORT",
+   "product": "DEFCORT 6 MG TABLET 10"
+  },
+  {
+   "serial": 66,
+   "brand": "DERIPHYLLIN",
+   "product": "DERIPHYLLIN 25.3/84.7 MG INJECTION 2 ML"
+  },
+  {
+   "serial": 67,
+   "brand": "DEROBIN",
+   "product": "DEROBIN 1.15/1.15/5.3 % OINTMENT 30 GM"
+  },
+  {
+   "serial": 68,
+   "brand": "DEXONA (VIAL)",
+   "product": "DEXONA (VIAL) 4 MG INJECTION 2 ML"
+  },
+  {
+   "serial": 69,
+   "brand": "DEXORANGE",
+   "product": "DEXORANGE 160 MG/0.5MG/7.5MCG SYRUP 200 ML"
+  },
+  {
+   "serial": 70,
+   "brand": "DOLO",
+   "product": "DOLO 650 MG TABLET 15"
+  },
+  {
+   "serial": 71,
+   "brand": "DOLONEX",
+   "product": "DOLONEX 20 MG TABLET DT 15"
+  },
+  {
+   "serial": 72,
+   "brand": "DOXINATE",
+   "product": "DOXINATE 10/10 MG TABLET 30"
+  },
+  {
+   "serial": 73,
+   "brand": "DOXT SL",
+   "product": "DOXT SL 100 MG/5BIU CAPSULE 10"
+  },
+  {
+   "serial": 74,
+   "brand": "DOXY",
+   "product": "DOXY 1 FORTE L DR 100 MG/5BIU CAPSULE 10"
+  },
+  {
+   "serial": 75,
+   "brand": "DULCOFLEX",
+   "product": "DULCOFLEX 5 MG TABLET 10"
+  },
+  {
+   "serial": 76,
+   "brand": "DUOLIN",
+   "product": "DUOLIN 3 1.25 MG/500MCG RESPULES 3 ML"
+  },
+  {
+   "serial": 77,
+   "brand": "DUPHASTON",
+   "product": "DUPHASTON 10 MG TABLET 10"
+  },
+  {
+   "serial": 78,
+   "brand": "DYDROBOON",
+   "product": "DYDROBOON 10 MG TABLET 10"
+  },
+  {
+   "serial": 79,
+   "brand": "DYNAPAR AQ",
+   "product": "DYNAPAR AQ 75 MG INJECTION 1 ML"
+  },
+  {
+   "serial": 80,
+   "brand": "EASY SIX PREFILLED SYRINGE",
+   "product": "EASY SIX PREFILLED SYRINGE 0.5 ML"
+  },
+  {
+   "serial": 81,
+   "brand": "ECOSPRIN AV",
+   "product": "ECOSPRIN AV 10/75 MG CAPSULE 15"
+  },
+  {
+   "serial": 82,
+   "brand": "ECOSPRIN GOLD",
+   "product": "ECOSPRIN GOLD 75/20/75 MG TABLET 15"
+  },
+  {
+   "serial": 83,
+   "brand": "ELAXIM",
+   "product": "ELAXIM 40 MG INJECTION 1"
+  },
+  {
+   "serial": 84,
+   "brand": "ELECTRAL",
+   "product": "ELECTRAL SACHET 21.8 GM"
+  },
+  {
+   "serial": 85,
+   "brand": "ELIQUIS",
+   "product": "ELIQUIS 2.5 MG TABLET 10"
+  },
+  {
+   "serial": 86,
+   "brand": "ELIQUIS",
+   "product": "ELIQUIS 5 MG TABLET 10"
+  },
+  {
+   "serial": 87,
+   "brand": "ELTROXIN",
+   "product": "ELTROXIN 100 MCG TABLET 120"
+  },
+  {
+   "serial": 88,
+   "brand": "ENTEROGERMINA",
+   "product": "ENTEROGERMINA 2 BIU ORAL SUSPENSION 5 ML"
+  },
+  {
+   "serial": 89,
+   "brand": "EXHEP",
+   "product": "EXHEP 40 MG PREFILLED SYRINGE 0.4 ML"
+  },
+  {
+   "serial": 90,
+   "brand": "FABIFLU",
+   "product": "FABIFLU 200 MG TABLET 34"
+  },
+  {
+   "serial": 91,
+   "brand": "FABIFLU",
+   "product": "FABIFLU 400 MG TABLET 17"
+  },
+  {
+   "serial": 92,
+   "brand": "FABIFLU COPACK",
+   "product": "FABIFLU COPACK 800 MG TABLET 18"
+  },
+  {
+   "serial": 93,
+   "brand": "FARONEM",
+   "product": "FARONEM 200 MG TABLET 10"
+  },
+  {
+   "serial": 94,
+   "brand": "FARONEM",
+   "product": "FARONEM 300 MG TABLET ER 10"
+  },
+  {
+   "serial": 95,
+   "brand": "FORACORT",
+   "product": "FORACORT 20/500 MCG RESPULES 2 ML"
+  },
+  {
+   "serial": 96,
+   "brand": "FORACORT",
+   "product": "FORACORT 6/200 MCG ROTACAP 30"
+  },
+  {
+   "serial": 97,
+   "brand": "FORACORT",
+   "product": "FORACORT 6/400 MCG ROTACAP 30"
+  },
+  {
+   "serial": 98,
+   "brand": "FORXIGA",
+   "product": "FORXIGA 10 MG TABLET 14"
+  },
+  {
+   "serial": 99,
+   "brand": "GABAPIN NT",
+   "product": "GABAPIN NT 400/10 MG TABLET 15"
+  },
+  {
+   "serial": 100,
+   "brand": "GALVUS",
+   "product": "GALVUS 50 MG TABLET 15"
+  },
+  {
+   "serial": 101,
+   "brand": "GALVUS MET",
+   "product": "GALVUS MET 50/1000 MG TABLET 15"
+  },
+  {
+   "serial": 102,
+   "brand": "GALVUS MET",
+   "product": "GALVUS MET 50/500 MG TABLET 15"
+  },
+  {
+   "serial": 103,
+   "brand": "GEFTINAT",
+   "product": "GEFTINAT 250 MG TABLET 30"
+  },
+  {
+   "serial": 104,
+   "brand": "GELUSIL MPS",
+   "product": "GELUSIL MPS 250/50/250 MG LIQUID 200 ML"
+  },
+  {
+   "serial": 105,
+   "brand": "GEMCAL",
+   "product": "GEMCAL 500 MG/0.25MCG/7.5MG CAPSULE 15"
+  },
+  {
+   "serial": 106,
+   "brand": "GEMER",
+   "product": "GEMER 2/500 MG TABLET 10"
+  },
+  {
+   "serial": 107,
+   "brand": "GIBTULIO",
+   "product": "GIBTULIO 25 MG TABLET 10"
+  },
+  {
+   "serial": 108,
+   "brand": "GLUCONORM-G",
+   "product": "GLUCONORM-G 2/500 MG TABLET 15"
+  },
+  {
+   "serial": 109,
+   "brand": "GLYCOMET GP",
+   "product": "GLYCOMET GP 1/500 MG TABLET 15"
+  },
+  {
+   "serial": 110,
+   "brand": "GLYCOMET GP",
+   "product": "GLYCOMET GP 2/500 MG TABLET SR 15"
+  },
+  {
+   "serial": 111,
+   "brand": "GLYNASE MF",
+   "product": "GLYNASE MF 5/500 MG TABLET 10"
+  },
+  {
+   "serial": 112,
+   "brand": "GLYXAMBI",
+   "product": "GLYXAMBI 25/5 MG TABLET 10"
+  },
+  {
+   "serial": 113,
+   "brand": "GRILINCTUS",
+   "product": "GRILINCTUS 60/2.5/5/50 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 114,
+   "brand": "GUDCEF",
+   "product": "GUDCEF 200 MG TABLET 10"
+  },
+  {
+   "serial": 115,
+   "brand": "GUDCEF CV",
+   "product": "GUDCEF CV 200/125 MG TABLET 10"
+  },
+  {
+   "serial": 116,
+   "brand": "HCQS",
+   "product": "HCQS 200 MG TABLET 15"
+  },
+  {
+   "serial": 117,
+   "brand": "HEXAXIM",
+   "product": "HEXAXIM INJECTION 0.5 ML"
+  },
+  {
+   "serial": 118,
+   "brand": "HUCOG HP",
+   "product": "HUCOG HP 5000 IU INJECTION 1 ML"
+  },
+  {
+   "serial": 119,
+   "brand": "HUMINSULIN",
+   "product": "HUMINSULIN 30/70 100 IU CARTRIDGE 3 ML"
+  },
+  {
+   "serial": 120,
+   "brand": "INFANRIX HEXA",
+   "product": "INFANRIX HEXA INJECTION 0.5 ML"
+  },
+  {
+   "serial": 121,
+   "brand": "ISTAMET",
+   "product": "ISTAMET 50/500 MG TABLET 15"
+  },
+  {
+   "serial": 122,
+   "brand": "IVABRAD",
+   "product": "IVABRAD 5 MG TABLET 15"
+  },
+  {
+   "serial": 123,
+   "brand": "IVERMECTOL NEW",
+   "product": "IVERMECTOL NEW 12 MG TABLET 2"
+  },
+  {
+   "serial": 124,
+   "brand": "JALRA M",
+   "product": "JALRA M 50/500 MG TABLET 15"
+  },
+  {
+   "serial": 125,
+   "brand": "JANUMET",
+   "product": "JANUMET 50/1000 MG TABLET 15"
+  },
+  {
+   "serial": 126,
+   "brand": "JANUMET",
+   "product": "JANUMET 50/500 MG TABLET 15"
+  },
+  {
+   "serial": 127,
+   "brand": "JANUVIA",
+   "product": "JANUVIA 100 MG TABLET 7"
+  },
+  {
+   "serial": 128,
+   "brand": "JARDIANCE",
+   "product": "JARDIANCE 10 MG TABLET 10"
+  },
+  {
+   "serial": 129,
+   "brand": "JARDIANCE",
+   "product": "JARDIANCE 25 MG TABLET 10"
+  },
+  {
+   "serial": 130,
+   "brand": "KABIMOL",
+   "product": "KABIMOL 1000 MG INFUSION 100 ML"
+  },
+  {
+   "serial": 131,
+   "brand": "KARVOL PLUS",
+   "product": "KARVOL PLUS CAPSULE 10"
+  },
+  {
+   "serial": 132,
+   "brand": "KENACORT",
+   "product": "KENACORT 40 MG INJECTION 1 ML"
+  },
+  {
+   "serial": 133,
+   "brand": "KETOROL",
+   "product": "KETOROL 10 MG TABLET DT 15"
+  },
+  {
+   "serial": 134,
+   "brand": "KETOSTERIL",
+   "product": "KETOSTERIL TABLET 20"
+  },
+  {
+   "serial": 135,
+   "brand": "LANTUS",
+   "product": "LANTUS 100 IU CARTRIDGE 3 ML"
+  },
+  {
+   "serial": 136,
+   "brand": "LANTUS SOLOSTAR",
+   "product": "LANTUS SOLOSTAR 100 IU DISPOSABLE PEN 3 ML"
+  },
+  {
+   "serial": 137,
+   "brand": "LEVERA",
+   "product": "LEVERA 500 MG TABLET 15"
+  },
+  {
+   "serial": 138,
+   "brand": "LEVIPIL",
+   "product": "LEVIPIL 500 MG TABLET 10"
+  },
+  {
+   "serial": 139,
+   "brand": "LIBRAX",
+   "product": "LIBRAX 2.5/5 MG TABLET 20"
+  },
+  {
+   "serial": 140,
+   "brand": "LIMCEE CHEW ORANGE",
+   "product": "LIMCEE CHEW ORANGE 500 MG TABLET 15"
+  },
+  {
+   "serial": 141,
+   "brand": "LIPAGLYN",
+   "product": "LIPAGLYN 4 MG TABLET 10"
+  },
+  {
+   "serial": 142,
+   "brand": "LMWX",
+   "product": "LMWX 40 MG INJECTION 0.4 ML"
+  },
+  {
+   "serial": 143,
+   "brand": "LOBATE GM NEO",
+   "product": "LOBATE GM NEO 0.05/0.5/2 % CREAM 15 GM"
+  },
+  {
+   "serial": 144,
+   "brand": "LONOPIN",
+   "product": "LONOPIN 40 MG INJECTION 0.4 ML"
+  },
+  {
+   "serial": 145,
+   "brand": "LOSAR",
+   "product": "LOSAR 50 MG TABLET 15"
+  },
+  {
+   "serial": 146,
+   "brand": "LOSAR H",
+   "product": "LOSAR H 50/12.5 MG TABLET 15"
+  },
+  {
+   "serial": 147,
+   "brand": "MACBERY XT",
+   "product": "MACBERY XT 50/1.25/4 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 148,
+   "brand": "MAGNEX FORTE",
+   "product": "MAGNEX FORTE 1000/500 MG INJECTION 1"
+  },
+  {
+   "serial": 149,
+   "brand": "MANFORCE",
+   "product": "MANFORCE 100 MG TABLET 4"
+  },
+  {
+   "serial": 150,
+   "brand": "MANFORCE",
+   "product": "MANFORCE 50 MG TABLET 9"
+  },
+  {
+   "serial": 151,
+   "brand": "MAXTRA",
+   "product": "MAXTRA 5/2 MG SYRUP 60 ML"
+  },
+  {
+   "serial": 152,
+   "brand": "MEFTAL SPAS",
+   "product": "MEFTAL SPAS 10/250 MG TABLET 10"
+  },
+  {
+   "serial": 153,
+   "brand": "MEGALIS",
+   "product": "MEGALIS 20 MG TABLET 4"
+  },
+  {
+   "serial": 154,
+   "brand": "MEGANEURON OD PLUS",
+   "product": "MEGANEURON OD PLUS 1500 MCG CAPSULE 10"
+  },
+  {
+   "serial": 155,
+   "brand": "MENACTRA",
+   "product": "MENACTRA INJECTION 0.5 ML"
+  },
+  {
+   "serial": 156,
+   "brand": "MERO",
+   "product": "MERO 1000 MG INJECTION 1"
+  },
+  {
+   "serial": 157,
+   "brand": "MEROMAC",
+   "product": "MEROMAC 1000 MG INJECTION 1"
+  },
+  {
+   "serial": 158,
+   "brand": "MERONEM",
+   "product": "MERONEM 1000 MG INJECTION 1"
+  },
+  {
+   "serial": 159,
+   "brand": "MEROZA",
+   "product": "MEROZA 1000 MG INJECTION 1 ML"
+  },
+  {
+   "serial": 160,
+   "brand": "MIFEGEST KIT",
+   "product": "MIFEGEST KIT 200 MG/200MCG TABLET 1"
+  },
+  {
+   "serial": 161,
+   "brand": "MIKACIN",
+   "product": "MIKACIN 500 MG INJECTION 2 ML"
+  },
+  {
+   "serial": 162,
+   "brand": "MINIPRESS XL",
+   "product": "MINIPRESS XL 5 MG TABLET XL 30"
+  },
+  {
+   "serial": 163,
+   "brand": "MIXTARD HM PENFILL",
+   "product": "MIXTARD HM PENFILL 30/70 100 IU INJECTION 3 ML"
+  },
+  {
+   "serial": 164,
+   "brand": "MIXTARD HUMAN",
+   "product": "MIXTARD HUMAN 30/70 40 IU INJECTION 10 ML"
+  },
+  {
+   "serial": 165,
+   "brand": "MIXTARD HUMAN",
+   "product": "MIXTARD HUMAN 50/50 40 IU INJECTION 10 ML"
+  },
+  {
+   "serial": 166,
+   "brand": "MONOCEF",
+   "product": "MONOCEF 1000 MG INJECTION 5 ML"
+  },
+  {
+   "serial": 167,
+   "brand": "MONOCEF O",
+   "product": "MONOCEF O 200 MG TABLET 10"
+  },
+  {
+   "serial": 168,
+   "brand": "MONOCEF SB",
+   "product": "MONOCEF SB 1000/500 MG INJECTION 1"
+  },
+  {
+   "serial": 169,
+   "brand": "MONTAIR LC",
+   "product": "MONTAIR LC 10/5 MG TABLET 15"
+  },
+  {
+   "serial": 170,
+   "brand": "MONTAZ",
+   "product": "MONTAZ 1000/125 MG INJECTION 1"
+  },
+  {
+   "serial": 171,
+   "brand": "MONTEK-LC",
+   "product": "MONTEK-LC 10/5 MG TABLET 10"
+  },
+  {
+   "serial": 172,
+   "brand": "MONTICOPE",
+   "product": "MONTICOPE 10/5 MG TABLET 10"
+  },
+  {
+   "serial": 173,
+   "brand": "MOX",
+   "product": "MOX 500 MG CAPSULE 15"
+  },
+  {
+   "serial": 174,
+   "brand": "MOX CV",
+   "product": "MOX CV 500/125 MG TABLET 10"
+  },
+  {
+   "serial": 175,
+   "brand": "MOXCLAV",
+   "product": "MOXCLAV 500/125 MG TABLET 10"
+  },
+  {
+   "serial": 176,
+   "brand": "MOXIKIND CV",
+   "product": "MOXIKIND CV 500/125 MG TABLET 10"
+  },
+  {
+   "serial": 177,
+   "brand": "MUCAINE MINT",
+   "product": "MUCAINE MINT 10/291/98 MG GEL 200 ML"
+  },
+  {
+   "serial": 178,
+   "brand": "MUCINAC SF ORANGE",
+   "product": "MUCINAC SF ORANGE 600 MG TABLET 10"
+  },
+  {
+   "serial": 179,
+   "brand": "NEBICARD",
+   "product": "NEBICARD 5 MG TABLET 10"
+  },
+  {
+   "serial": 180,
+   "brand": "NEFROSAVE",
+   "product": "NEFROSAVE 150/500 MG TABLET 15"
+  },
+  {
+   "serial": 181,
+   "brand": "NEUROBION FORTE",
+   "product": "NEUROBION FORTE TABLET 30"
+  },
+  {
+   "serial": 182,
+   "brand": "NEXPRO",
+   "product": "NEXPRO 40 MG TABLET 15"
+  },
+  {
+   "serial": 183,
+   "brand": "NEXPRO RD",
+   "product": "NEXPRO RD 30/40 MG CAPSULE 10"
+  },
+  {
+   "serial": 184,
+   "brand": "NIKORAN",
+   "product": "NIKORAN 5 MG TABLET 20"
+  },
+  {
+   "serial": 185,
+   "brand": "NISE",
+   "product": "NISE 100 MG TABLET 15"
+  },
+  {
+   "serial": 186,
+   "brand": "NITROCONTIN",
+   "product": "NITROCONTIN 2.6 MG TABLET CR 30"
+  },
+  {
+   "serial": 187,
+   "brand": "NOVOMIX",
+   "product": "NOVOMIX 100 IU CARTRIDGE 3 ML"
+  },
+  {
+   "serial": 188,
+   "brand": "NOVOMIX",
+   "product": "NOVOMIX 30/70 MG FLEXPEN 3 ML"
+  },
+  {
+   "serial": 189,
+   "brand": "NOVORAPID",
+   "product": "NOVORAPID 100 IU CARTRIDGE 3 ML"
+  },
+  {
+   "serial": 190,
+   "brand": "NUROKIND LC",
+   "product": "NUROKIND LC 500 MG/1.5MG/1500MCG TABLET 15"
+  },
+  {
+   "serial": 191,
+   "brand": "NUROKIND PLUS RF",
+   "product": "NUROKIND PLUS RF 1500 MCG CAPSULE 10"
+  },
+  {
+   "serial": 192,
+   "brand": "O2",
+   "product": "O2 200/500 MG TABLET 10"
+  },
+  {
+   "serial": 193,
+   "brand": "OMEZ",
+   "product": "OMEZ 20 MG CAPSULE 20"
+  },
+  {
+   "serial": 194,
+   "brand": "OMEZ D",
+   "product": "OMEZ D 30/20 MG CAPSULE SR 15"
+  },
+  {
+   "serial": 195,
+   "brand": "OMNIKACIN",
+   "product": "OMNIKACIN 500 MG INJECTION 2 ML"
+  },
+  {
+   "serial": 196,
+   "brand": "ONDERO",
+   "product": "ONDERO 5 MG TABLET 10"
+  },
+  {
+   "serial": 197,
+   "brand": "ONDERO MET",
+   "product": "ONDERO MET 2.5/500 MG TABLET 10"
+  },
+  {
+   "serial": 198,
+   "brand": "OROFER FCM",
+   "product": "OROFER FCM INJECTION 10 ML"
+  },
+  {
+   "serial": 199,
+   "brand": "OROFER-XT",
+   "product": "OROFER-XT 100/1.5 MG TABLET 10"
+  },
+  {
+   "serial": 200,
+   "brand": "OROFER-XT PLUS",
+   "product": "OROFER-XT PLUS 30 MG/500MCG/500MCG SUSPENSION 200 ML"
+  },
+  {
+   "serial": 201,
+   "brand": "OTRIVIN OXY FAST RELIEF",
+   "product": "OTRIVIN OXY FAST RELIEF 0.05 % SPRAY 10 ML"
+  },
+  {
+   "serial": 202,
+   "brand": "OVRAL L",
+   "product": "OVRAL L 0.03/0.15 MG TABLET 21"
+  },
+  {
+   "serial": 203,
+   "brand": "OXRA",
+   "product": "OXRA 10 MG TABLET 14"
+  },
+  {
+   "serial": 204,
+   "brand": "PAN",
+   "product": "PAN 40 MG TABLET 15"
+  },
+  {
+   "serial": 205,
+   "brand": "PAN D",
+   "product": "PAN D 30/40 MG CAPSULE 15"
+  },
+  {
+   "serial": 206,
+   "brand": "PANDERM PLUS PLUS",
+   "product": "PANDERM PLUS PLUS 0.05/0.5/2 % CREAM 15 GM"
+  },
+  {
+   "serial": 207,
+   "brand": "PANTIN IV",
+   "product": "PANTIN IV 40 MG INJECTION 10 ML"
+  },
+  {
+   "serial": 208,
+   "brand": "PANTOCID",
+   "product": "PANTOCID 40 MG TABLET 15"
+  },
+  {
+   "serial": 209,
+   "brand": "PANTOCID DSR",
+   "product": "PANTOCID DSR 30/40 MG CAPSULE 15"
+  },
+  {
+   "serial": 210,
+   "brand": "PANTODAC",
+   "product": "PANTODAC 40 MG TABLET 15"
+  },
+  {
+   "serial": 211,
+   "brand": "PANTODAC DSR",
+   "product": "PANTODAC DSR 30/40 MG CAPSULE 15"
+  },
+  {
+   "serial": 212,
+   "brand": "PANTOP",
+   "product": "PANTOP 40 MG INJECTION 10 ML"
+  },
+  {
+   "serial": 213,
+   "brand": "PANTOP",
+   "product": "PANTOP 40 MG TABLET 15"
+  },
+  {
+   "serial": 214,
+   "brand": "PANTOP D",
+   "product": "PANTOP D 10/20 MG CAPSULE 10"
+  },
+  {
+   "serial": 215,
+   "brand": "PANTOP D SR",
+   "product": "PANTOP D SR 30/40 MG CAPSULE SR 10"
+  },
+  {
+   "serial": 216,
+   "brand": "PHENSEDYL COUGH LINCTUS",
+   "product": "PHENSEDYL COUGH LINCTUS 4/10 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 217,
+   "brand": "PIPZO",
+   "product": "PIPZO 4000/500 MG INJECTION 10 ML"
+  },
+  {
+   "serial": 218,
+   "brand": "PRACTIN",
+   "product": "PRACTIN 4 MG TABLET 10"
+  },
+  {
+   "serial": 219,
+   "brand": "PREGA NEWS KIT",
+   "product": "PREGA NEWS KIT 6"
+  },
+  {
+   "serial": 220,
+   "brand": "PREVENAR",
+   "product": "PREVENAR 13 INJECTION 0.5 ML"
+  },
+  {
+   "serial": 221,
+   "brand": "R.B TONE",
+   "product": "R.B TONE SYRUP 200 ML"
+  },
+  {
+   "serial": 222,
+   "brand": "RABLET-D",
+   "product": "RABLET-D 30/20 MG CAPSULE 10"
+  },
+  {
+   "serial": 223,
+   "brand": "RANTAC",
+   "product": "RANTAC 150 MG TABLET 30"
+  },
+  {
+   "serial": 224,
+   "brand": "RAZO",
+   "product": "RAZO 20 MG TABLET 15"
+  },
+  {
+   "serial": 225,
+   "brand": "RAZO D",
+   "product": "RAZO D 30/20 MG TABLET 15"
+  },
+  {
+   "serial": 226,
+   "brand": "REFRESH TEARS",
+   "product": "REFRESH TEARS 0.5 % EYE DROPS 10 ML"
+  },
+  {
+   "serial": 227,
+   "brand": "REJUNEX-CD3",
+   "product": "REJUNEX-CD3 TABLET 10"
+  },
+  {
+   "serial": 228,
+   "brand": "REMDAC",
+   "product": "REMDAC 100 MG INJECTION 1"
+  },
+  {
+   "serial": 229,
+   "brand": "ROSUVAS",
+   "product": "ROSUVAS 10 MG TABLET 15"
+  },
+  {
+   "serial": 230,
+   "brand": "ROSUVAS",
+   "product": "ROSUVAS 20 MG TABLET 10"
+  },
+  {
+   "serial": 231,
+   "brand": "RYZODEG",
+   "product": "RYZODEG 2.56/1.05 MG PENFILL 3 ML"
+  },
+  {
+   "serial": 232,
+   "brand": "SARIDON",
+   "product": "SARIDON 250/50/150 MG TABLET 10"
+  },
+  {
+   "serial": 233,
+   "brand": "SEROFLO",
+   "product": "SEROFLO 50/250 MCG ROTACAP 30"
+  },
+  {
+   "serial": 234,
+   "brand": "SHELCAL",
+   "product": "SHELCAL 500 MG/250IU TABLET 15"
+  },
+  {
+   "serial": 235,
+   "brand": "SHELCAL XT",
+   "product": "SHELCAL XT 500 MG/2000IU/1500MCG/1MG/20MG TABLET 15"
+  },
+  {
+   "serial": 236,
+   "brand": "SILODAL",
+   "product": "SILODAL 8 MG TABLET 10"
+  },
+  {
+   "serial": 237,
+   "brand": "SILODAL D",
+   "product": "SILODAL D 8/0.5 MG TABLET 10"
+  },
+  {
+   "serial": 238,
+   "brand": "SINAREST",
+   "product": "SINAREST 125/5/1 MG SYRUP 60 ML"
+  },
+  {
+   "serial": 239,
+   "brand": "SINAREST NEW",
+   "product": "SINAREST NEW 500/10/2 MG TABLET 10"
+  },
+  {
+   "serial": 240,
+   "brand": "SINAREST NEW",
+   "product": "SINAREST NEW 500/10/2 MG TABLET 15"
+  },
+  {
+   "serial": 241,
+   "brand": "SKINLITE",
+   "product": "SKINLITE 2/0.1/0.025 % CREAM 25 GM"
+  },
+  {
+   "serial": 242,
+   "brand": "SOMPRAZ D",
+   "product": "SOMPRAZ D 30/40 MG CAPSULE 15"
+  },
+  {
+   "serial": 243,
+   "brand": "SPASMO PROXYVON PLUS",
+   "product": "SPASMO PROXYVON PLUS 10/325/50 MG CAPSULE 8"
+  },
+  {
+   "serial": 244,
+   "brand": "SPEGRA",
+   "product": "SPEGRA 50/200/25 MG TABLET 30"
+  },
+  {
+   "serial": 245,
+   "brand": "STAMLO",
+   "product": "STAMLO 5 MG TABLET 30"
+  },
+  {
+   "serial": 246,
+   "brand": "STAMLO BETA",
+   "product": "STAMLO BETA 50/5 MG TABLET 15"
+  },
+  {
+   "serial": 247,
+   "brand": "STEMETIL",
+   "product": "STEMETIL 5 MG TABLET MD 15"
+  },
+  {
+   "serial": 248,
+   "brand": "SUCRAFIL O",
+   "product": "SUCRAFIL O 1000/20 MG GEL 200 ML"
+  },
+  {
+   "serial": 249,
+   "brand": "SUMO",
+   "product": "SUMO 100/325 MG TABLET 15"
+  },
+  {
+   "serial": 250,
+   "brand": "SUMO L IV",
+   "product": "SUMO L IV 1000 MG INFUSION 100 ML"
+  },
+  {
+   "serial": 251,
+   "brand": "SUPRADYN",
+   "product": "SUPRADYN TABLET 15"
+  },
+  {
+   "serial": 252,
+   "brand": "SYNFLORIX",
+   "product": "SYNFLORIX INJECTION 1"
+  },
+  {
+   "serial": 253,
+   "brand": "T BACT",
+   "product": "T BACT 2 % OINTMENT 15 GM"
+  },
+  {
+   "serial": 254,
+   "brand": "T BACT",
+   "product": "T BACT 2 % OINTMENT 5 GM"
+  },
+  {
+   "serial": 255,
+   "brand": "TARGOCID",
+   "product": "TARGOCID 400 MG INJECTION 1 ML"
+  },
+  {
+   "serial": 256,
+   "brand": "TAXIM O",
+   "product": "TAXIM O 200 MG TABLET 10"
+  },
+  {
+   "serial": 257,
+   "brand": "TAZOMAC",
+   "product": "TAZOMAC 4000/500 MG INJECTION 2 ML"
+  },
+  {
+   "serial": 258,
+   "brand": "TELEKAST-L",
+   "product": "TELEKAST-L 10/5 MG TABLET 15"
+  },
+  {
+   "serial": 259,
+   "brand": "TELMA",
+   "product": "TELMA 40 MG TABLET 30"
+  },
+  {
+   "serial": 260,
+   "brand": "TELMA AM",
+   "product": "TELMA AM 40/5 MG TABLET 15"
+  },
+  {
+   "serial": 261,
+   "brand": "TELMA H",
+   "product": "TELMA H 40/12.5 MG TABLET 15"
+  },
+  {
+   "serial": 262,
+   "brand": "TELMIKIND",
+   "product": "TELMIKIND 40 MG TABLET 10"
+  },
+  {
+   "serial": 263,
+   "brand": "TELMIKIND AM",
+   "product": "TELMIKIND AM 40/5 MG TABLET 10"
+  },
+  {
+   "serial": 264,
+   "brand": "TELMIKIND H",
+   "product": "TELMIKIND H 40/12.5 MG TABLET 10"
+  },
+  {
+   "serial": 265,
+   "brand": "THROMBOPHOB",
+   "product": "THROMBOPHOB OINTMENT 20 GM"
+  },
+  {
+   "serial": 266,
+   "brand": "THYRONORM",
+   "product": "THYRONORM 100 MCG TABLET 120"
+  },
+  {
+   "serial": 267,
+   "brand": "THYRONORM",
+   "product": "THYRONORM 25 MCG TABLET 120"
+  },
+  {
+   "serial": 268,
+   "brand": "THYRONORM",
+   "product": "THYRONORM 50 MCG TABLET 120"
+  },
+  {
+   "serial": 269,
+   "brand": "TOSSEX NEW",
+   "product": "TOSSEX NEW 4/10 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 270,
+   "brand": "TRAJENTA",
+   "product": "TRAJENTA 5 MG TABLET 10"
+  },
+  {
+   "serial": 271,
+   "brand": "TRESIBA FLEXTOUCH",
+   "product": "TRESIBA FLEXTOUCH 100 IU DISPOSABLE PEN 3 ML"
+  },
+  {
+   "serial": 272,
+   "brand": "TUSQ DX",
+   "product": "TUSQ DX 5/2/15 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 273,
+   "brand": "UDILIV",
+   "product": "UDILIV 150 MG TABLET 15"
+  },
+  {
+   "serial": 274,
+   "brand": "UDILIV",
+   "product": "UDILIV 300 MG TABLET 15"
+  },
+  {
+   "serial": 275,
+   "brand": "ULTRACET",
+   "product": "ULTRACET 325/37.5 MG TABLET 15"
+  },
+  {
+   "serial": 276,
+   "brand": "UNIENZYME",
+   "product": "UNIENZYME TABLET 15"
+  },
+  {
+   "serial": 277,
+   "brand": "UNWANTED",
+   "product": "UNWANTED 72 1.5 MG TABLET 1"
+  },
+  {
+   "serial": 278,
+   "brand": "UNWANTED KIT",
+   "product": "UNWANTED KIT 200 MG/200MCG TABLET 1"
+  },
+  {
+   "serial": 279,
+   "brand": "UPRISE D3",
+   "product": "UPRISE D3 60000 IU CAPSULE 8"
+  },
+  {
+   "serial": 280,
+   "brand": "URIMAX",
+   "product": "URIMAX 0.4 MG CAPSULE 20"
+  },
+  {
+   "serial": 281,
+   "brand": "URIMAX D",
+   "product": "URIMAX D 0.4/0.5 MG TABLET 15"
+  },
+  {
+   "serial": 282,
+   "brand": "URSOCOL",
+   "product": "URSOCOL 300 MG TABLET 15"
+  },
+  {
+   "serial": 283,
+   "brand": "VARILRIX",
+   "product": "VARILRIX INJECTION 0.5 ML"
+  },
+  {
+   "serial": 284,
+   "brand": "VELOZ D",
+   "product": "VELOZ D 30/20 MG CAPSULE SR 10"
+  },
+  {
+   "serial": 285,
+   "brand": "VELPANAT",
+   "product": "VELPANAT 400/100 MG TABLET 28"
+  },
+  {
+   "serial": 286,
+   "brand": "VERTIN",
+   "product": "VERTIN 16 MG TABLET 15"
+  },
+  {
+   "serial": 287,
+   "brand": "VOLINI",
+   "product": "VOLINI 1.16 % SPRAY 40 GM"
+  },
+  {
+   "serial": 288,
+   "brand": "VORIER",
+   "product": "VORIER 200 MG TABLET 4"
+  },
+  {
+   "serial": 289,
+   "brand": "VOVERAN SR",
+   "product": "VOVERAN SR 100 MG TABLET SR 15"
+  },
+  {
+   "serial": 290,
+   "brand": "VYMADA",
+   "product": "VYMADA 24/26 MG TABLET 14"
+  },
+  {
+   "serial": 291,
+   "brand": "WYSOLONE",
+   "product": "WYSOLONE 10 MG TABLET DT 15"
+  },
+  {
+   "serial": 292,
+   "brand": "WYSOLONE",
+   "product": "WYSOLONE 5 MG TABLET DT 15"
+  },
+  {
+   "serial": 293,
+   "brand": "XONE",
+   "product": "XONE 1000 MG INJECTION 5 ML"
+  },
+  {
+   "serial": 294,
+   "brand": "ZAVICEFTA",
+   "product": "ZAVICEFTA 2000/500 MG VIAL 10 ML"
+  },
+  {
+   "serial": 295,
+   "brand": "ZEDEX",
+   "product": "ZEDEX 4/5/50 MG SYRUP 100 ML"
+  },
+  {
+   "serial": 296,
+   "brand": "ZERODOL P",
+   "product": "ZERODOL P 100/325 MG TABLET 10"
+  },
+  {
+   "serial": 297,
+   "brand": "ZERODOL SP",
+   "product": "ZERODOL SP 100/325/15 MG TABLET 10"
+  },
+  {
+   "serial": 298,
+   "brand": "ZIFI",
+   "product": "ZIFI 200 MG TABLET 10"
+  },
+  {
+   "serial": 299,
+   "brand": "ZORYL-M",
+   "product": "ZORYL-M 2/500 MG TABLET 20"
+  }
+ ],
+ "upcoming": {
+  "notice": "G.S.R. 506(E)",
+  "date": "2026-06-22",
+  "in_force_from": "2027-07-01",
+  "categories": [
+   "All vaccines",
+   "All antimicrobials (from 2028-07-01)",
+   "All NDPS Act narcotic and psychotropic drugs",
+   "All anticancer drugs"
+  ],
+  "source": "schedule_h2/2026-06-22_GSR506E_Schedule_H2_more_categories.pdf"
+ }
+}

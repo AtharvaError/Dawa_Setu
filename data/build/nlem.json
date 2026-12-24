@@ -1,0 +1,6561 @@
+[
+ {
+  "code": "1.1.1",
+  "name": "Halothane",
+  "ingredients": [
+   "Halothane"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Liquid for inhalation"
+  ]
+ },
+ {
+  "code": "1.1.2",
+  "name": "Isoflurane",
+  "ingredients": [
+   "Isoflurane"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Liquid for inhalation"
+  ]
+ },
+ {
+  "code": "1.1.3",
+  "name": "Ketamine",
+  "ingredients": [
+   "Ketamine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 10 mg/mL Injection 50 mg/mL"
+  ]
+ },
+ {
+  "code": "1.1.4",
+  "name": "Nitrous oxide",
+  "ingredients": [
+   "Nitrous oxide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed for medical purpose"
+  ]
+ },
+ {
+  "code": "1.1.5",
+  "name": "Oxygen",
+  "ingredients": [
+   "Oxygen"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed for medical purpose"
+  ]
+ },
+ {
+  "code": "1.1.6",
+  "name": "Propofol",
+  "ingredients": [
+   "Propofol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 10 mg/mL"
+  ]
+ },
+ {
+  "code": "1.1.7",
+  "name": "Sevoflurane",
+  "ingredients": [
+   "Sevoflurane"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Liquid for inhalation"
+  ]
+ },
+ {
+  "code": "1.1.8",
+  "name": "Thiopentone",
+  "ingredients": [
+   "Thiopentone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for injection 0.5 g Powder for injection 1 g"
+  ]
+ },
+ {
+  "code": "1.2.1",
+  "name": "Bupivacaine",
+  "ingredients": [
+   "Bupivacaine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 0.25 %",
+   "Injection 0.5 %",
+   "Injection 0.5 % with 7.5 %"
+  ]
+ },
+ {
+  "code": "1.2.2",
+  "name": "Lignocaine",
+  "ingredients": [
+   "Lignocaine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 1 %",
+   "Injection 2 %",
+   "Injection 5 % with 7.5 % glucose"
+  ]
+ },
+ {
+  "code": "1.2.3",
+  "name": "Lignocaine + Adrenaline",
+  "ingredients": [
+   "Lignocaine",
+   "Adrenaline"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 1% (A) + 1:200000",
+   "Injection 2% (A) + 1:200000"
+  ]
+ },
+ {
+  "code": "1.3.1",
+  "name": "Atropine",
+  "ingredients": [
+   "Atropine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 0.6 mg/mL"
+  ]
+ },
+ {
+  "code": "1.3.2",
+  "name": "Glycopyrrolate",
+  "ingredients": [
+   "Glycopyrrolate"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 0.2 mg/mL"
+  ]
+ },
+ {
+  "code": "1.3.3",
+  "name": "Midazolam",
+  "ingredients": [
+   "Midazolam"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 7.5 mg",
+   "Injection 1 mg/mL",
+   "Injection 5 mg/mL"
+  ]
+ },
+ {
+  "code": "1.3.4",
+  "name": "Morphine",
+  "ingredients": [
+   "Morphine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 10 mg/mL Injection 15 mg/mL"
+  ]
+ },
+ {
+  "code": "1.4.1",
+  "name": "Atracurium",
+  "ingredients": [
+   "Atracurium"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 10 mg/mL"
+  ]
+ },
+ {
+  "code": "1.4.2",
+  "name": "Baclofen",
+  "ingredients": [
+   "Baclofen"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Tablet 20 mg"
+  ]
+ },
+ {
+  "code": "1.4.3",
+  "name": "Neostigmine",
+  "ingredients": [
+   "Neostigmine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 15 mg Injection 0.5 mg/mL"
+  ]
+ },
+ {
+  "code": "1.4.4",
+  "name": "Succinylcholine",
+  "ingredients": [
+   "Succinylcholine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 50 mg/mL"
+  ]
+ },
+ {
+  "code": "1.4.5",
+  "name": "Vecuronium",
+  "ingredients": [
+   "Vecuronium"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for injection 4 mg Powder for injection 10 mg"
+  ]
+ },
+ {
+  "code": "2.1.1",
+  "name": "Acetylsalicylic acid",
+  "ingredients": [
+   "Acetylsalicylic acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg to 500 mg"
+  ]
+ },
+ {
+  "code": "2.1.2",
+  "name": "Diclofenac",
+  "ingredients": [
+   "Diclofenac"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg Injection 25 mg/mL"
+  ]
+ },
+ {
+  "code": "2.1.3",
+  "name": "Ibuprofen",
+  "ingredients": [
+   "Ibuprofen"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Oral liquid 100 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "2.1.4",
+  "name": "Mefenamic acid",
+  "ingredients": [
+   "Mefenamic acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg",
+   "Oral liquid 100 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "2.1.5",
+  "name": "Paracetamol",
+  "ingredients": [
+   "Paracetamol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg",
+   "Tablet 650 mg",
+   "Oral liquid 120 mg/5 mL (p)",
+   "Oral Liquid 125 mg/5 mL (p)",
+   "Oral Liquid 250 mg/5 mL (p)",
+   "Injection 150 mg/ mL",
+   "Suppository 80 mg",
+   "Suppository 170 mg"
+  ]
+ },
+ {
+  "code": "2.2.1",
+  "name": "Fentanyl",
+  "ingredients": [
+   "Fentanyl"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 50 mcg/mL"
+  ]
+ },
+ {
+  "code": "2.2.2",
+  "name": "Morphine",
+  "ingredients": [
+   "Morphine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg",
+   "Injection 10 mg/mL",
+   "Injection 15 mg/mL"
+  ]
+ },
+ {
+  "code": "2.2.3",
+  "name": "Tramadol",
+  "ingredients": [
+   "Tramadol"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 50 mg",
+   "Capsule 100 mg",
+   "Injection 50 mg/mL"
+  ]
+ },
+ {
+  "code": "2.3.1",
+  "name": "Allopurinol",
+  "ingredients": [
+   "Allopurinol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg Tablet 300 mg"
+  ]
+ },
+ {
+  "code": "2.3.2",
+  "name": "Colchicine",
+  "ingredients": [
+   "Colchicine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.5 mg"
+  ]
+ },
+ {
+  "code": "2.4.1",
+  "name": "Azathioprine",
+  "ingredients": [
+   "Azathioprine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 25 mg (p) Tablet 50 mg"
+  ]
+ },
+ {
+  "code": "2.4.2",
+  "name": "Hydroxychloroquine",
+  "ingredients": [
+   "Hydroxychloroquine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg Tablet 400 mg"
+  ]
+ },
+ {
+  "code": "2.4.3",
+  "name": "Methotrexate",
+  "ingredients": [
+   "Methotrexate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2.5 mg",
+   "Tablet 5 mg",
+   "Tablet 10 mg"
+  ]
+ },
+ {
+  "code": "2.4.4",
+  "name": "Sulfasalazine",
+  "ingredients": [
+   "Sulfasalazine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg"
+  ]
+ },
+ {
+  "code": "3.1",
+  "name": "Adrenaline",
+  "ingredients": [
+   "Adrenaline"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 1 mg/mL"
+  ]
+ },
+ {
+  "code": "3.2",
+  "name": "Cetirizine",
+  "ingredients": [
+   "Cetirizine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg Oral liquid 5 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "3.3",
+  "name": "Dexamethasone",
+  "ingredients": [
+   "Dexamethasone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.5 mg",
+   "Tablet 2 mg",
+   "Tablet 4 mg",
+   "Oral liquid 0.5 mg/5 mL (p)",
+   "Injection 4 mg/mL"
+  ]
+ },
+ {
+  "code": "3.4",
+  "name": "Hydrocortisone",
+  "ingredients": [
+   "Hydrocortisone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Powder for Injection 100 mg",
+   "Powder for Injection 200 mg"
+  ]
+ },
+ {
+  "code": "3.5",
+  "name": "Pheniramine",
+  "ingredients": [
+   "Pheniramine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 22.75 mg/mL"
+  ]
+ },
+ {
+  "code": "3.6",
+  "name": "Prednisolone",
+  "ingredients": [
+   "Prednisolone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Tablet 20 mg",
+   "Oral liquid 5 mg/5 mL (p)",
+   "Oral liquid 15 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "4.1.1",
+  "name": "Activated Charcoal",
+  "ingredients": [
+   "Activated Charcoal"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder (as licensed)"
+  ]
+ },
+ {
+  "code": "4.2.1",
+  "name": "Atropine",
+  "ingredients": [
+   "Atropine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 0.6 mg/mL"
+  ]
+ },
+ {
+  "code": "4.2.2",
+  "name": "Calcium gluconate",
+  "ingredients": [
+   "Calcium gluconate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 100 mg/mL"
+  ]
+ },
+ {
+  "code": "4.2.3",
+  "name": "D- Penicillamine",
+  "ingredients": [
+   "D- Penicillamine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 150 mg (p) Capsule 250 mg"
+  ]
+ },
+ {
+  "code": "4.2.4",
+  "name": "Desferrioxamine",
+  "ingredients": [
+   "Desferrioxamine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for injection 500 mg"
+  ]
+ },
+ {
+  "code": "4.2.6",
+  "name": "N-acetylcysteine",
+  "ingredients": [
+   "N-acetylcysteine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Sachet 200 mg Injection 200 mg/mL"
+  ]
+ },
+ {
+  "code": "4.2.7",
+  "name": "Naloxone",
+  "ingredients": [
+   "Naloxone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 0.4 mg/mL"
+  ]
+ },
+ {
+  "code": "4.2.8",
+  "name": "Neostigmine",
+  "ingredients": [
+   "Neostigmine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 0.5 mg/mL"
+  ]
+ },
+ {
+  "code": "4.2.9",
+  "name": "Pralidoxime chloride (2-PAM)",
+  "ingredients": [
+   "Pralidoxime chloride (2-PAM)"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 25 mg/mL"
+  ]
+ },
+ {
+  "code": "4.2.10",
+  "name": "Snake venom antiserum",
+  "ingredients": [
+   "Snake venom antiserum"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": []
+ },
+ {
+  "code": "4.2.11",
+  "name": "Sodium nitrite",
+  "ingredients": [
+   "Sodium nitrite"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 30 mg/mL"
+  ]
+ },
+ {
+  "code": "4.2.12",
+  "name": "Sodium thiosulphate",
+  "ingredients": [
+   "Sodium thiosulphate"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 250 mg/mL"
+  ]
+ },
+ {
+  "code": "5.1.1",
+  "name": "Carbamazepine",
+  "ingredients": [
+   "Carbamazepine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg",
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Modified Release -",
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Oral liquid 100 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "5.1.2",
+  "name": "Clobazam",
+  "ingredients": [
+   "Clobazam"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg Tablet 10 mg"
+  ]
+ },
+ {
+  "code": "5.1.3",
+  "name": "Diazepam",
+  "ingredients": [
+   "Diazepam"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Oral liquid 2 mg/5 mL (p)",
+   "Injection 5 mg/mL",
+   "Suppository 5 mg"
+  ]
+ },
+ {
+  "code": "5.1.4",
+  "name": "Levetiracetam",
+  "ingredients": [
+   "Levetiracetam"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg",
+   "Tablet 500 mg",
+   "Tablet 750 mg",
+   "Modified Release Tablet 750 mg",
+   "Oral liquid 100 mg/mL (p)",
+   "Injection 100 mg/mL"
+  ]
+ },
+ {
+  "code": "5.1.5",
+  "name": "Lorazepam",
+  "ingredients": [
+   "Lorazepam"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 1 mg",
+   "Tablet 2 mg",
+   "Injection 2 mg/mL",
+   "Injection 4 mg/mL"
+  ]
+ },
+ {
+  "code": "5.1.6",
+  "name": "Magnesium sulphate",
+  "ingredients": [
+   "Magnesium sulphate"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 500 mg/mL"
+  ]
+ },
+ {
+  "code": "5.1.7",
+  "name": "Midazolam",
+  "ingredients": [
+   "Midazolam"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 7.5 mg",
+   "Tablet 15 mg",
+   "Injection 1 mg/mL",
+   "Injection 5 mg/mL",
+   "Tablet 30 mg",
+   "Tablet 60 mg",
+   "Oral liquid 20 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "5.1.9",
+  "name": "Phenytoin",
+  "ingredients": [
+   "Phenytoin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg",
+   "Tablet 100 mg",
+   "Tablet 300 mg",
+   "Modified Release Tablet 300 mg",
+   "Oral liquid 30 mg/5 mL (p)",
+   "Oral liquid 125 mg/5 mL (p)",
+   "Injection 25 mg/mL",
+   "Injection 50 mg/mL",
+   "Tablet 200 mg",
+   "Tablet 300 mg",
+   "Tablet 500 mg",
+   "Modified Release -",
+   "Tablet 300 mg",
+   "Tablet 500 mg",
+   "Oral liquid 200 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "5.2.1",
+  "name": "Acetylsalicylic acid",
+  "ingredients": [
+   "Acetylsalicylic acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg to 500 mg Effervescent/ Dispersible/ Enteric coated Tablet 300 mg to 500 mg"
+  ]
+ },
+ {
+  "code": "5.2.2",
+  "name": "Ibuprofen",
+  "ingredients": [
+   "Ibuprofen"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Oral liquid 100 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "5.2.3",
+  "name": "Paracetamol",
+  "ingredients": [
+   "Paracetamol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg",
+   "Tablet 650 mg",
+   "Oral liquid 120 mg/5mL (p)",
+   "Oral Liquid 125 mg/5mL (p)",
+   "Oral Liquid 250 mg/5mL (p)"
+  ]
+ },
+ {
+  "code": "5.2.4",
+  "name": "Sumatriptan",
+  "ingredients": [
+   "Sumatriptan"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 25 mg Tablet 50 mg"
+  ]
+ },
+ {
+  "code": "5.2.1.1",
+  "name": "Amitriptyline",
+  "ingredients": [
+   "Amitriptyline"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg",
+   "Tablet 25 mg",
+   "Tablet 75 mg"
+  ]
+ },
+ {
+  "code": "5.2.1.2",
+  "name": "Flunarizine",
+  "ingredients": [
+   "Flunarizine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg Tablet 10 mg"
+  ]
+ },
+ {
+  "code": "5.2.1.3",
+  "name": "Propranolol",
+  "ingredients": [
+   "Propranolol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg",
+   "Tablet 20 mg",
+   "Tablet 40 mg"
+  ]
+ },
+ {
+  "code": "5.3.1",
+  "name": "Levodopa + Carbidopa",
+  "ingredients": [
+   "Levodopa",
+   "Carbidopa"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg (A) + 10 mg (B)",
+   "Tablet 100 mg (A) + 25 mg (B)",
+   "Tablet 250 mg (A) + 25 mg (B)",
+   "Modified Release -",
+   "Tablet 100 mg (A) + 25 mg (B)",
+   "Tablet 200 mg (A) + 50 mg (B)"
+  ]
+ },
+ {
+  "code": "5.3.2",
+  "name": "Trihexyphenidyl",
+  "ingredients": [
+   "Trihexyphenidyl"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2 mg"
+  ]
+ },
+ {
+  "code": "5.4.1",
+  "name": "Donepezil",
+  "ingredients": [
+   "Donepezil"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg Tablet 10 mg"
+  ]
+ },
+ {
+  "code": "6.1.1.1",
+  "name": "Albendazole",
+  "ingredients": [
+   "Albendazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 400 mg",
+   "Oral liquid 200 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.1.1.2",
+  "name": "Mebendazole",
+  "ingredients": [
+   "Mebendazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg Oral liquid 100 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.1.2.1",
+  "name": "Albendazole",
+  "ingredients": [
+   "Albendazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 400 mg",
+   "Oral liquid 200 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.1.2.2",
+  "name": "Diethylcarbamazine (DEC)",
+  "ingredients": [
+   "Diethylcarbamazine (DEC)"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg Tablet 100 mg Oral liquid 120 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.1.2.3",
+  "name": "Ivermectin",
+  "ingredients": [
+   "Ivermectin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 6 mg Tablet 12 mg"
+  ]
+ },
+ {
+  "code": "6.1.3.1",
+  "name": "Praziquantel",
+  "ingredients": [
+   "Praziquantel"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 600 mg"
+  ]
+ },
+ {
+  "code": "6.2.1.1",
+  "name": "Amoxicillin",
+  "ingredients": [
+   "Amoxicillin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 250 mg",
+   "Capsule 500 mg",
+   "Oral liquid 125 mg/5 mL (p)",
+   "Oral liquid 250 mg/5 mL (p)",
+   "Powder for Injection 250 mg",
+   "Powder for Injection 500 mg",
+   "Powder for injection 1000 mg",
+   "Tablet 500 mg (A) + 125 mg (B)",
+   "Oral liquid 200 mg (A) + 28.5",
+   "Powder for Injection 500 mg (A)",
+   "Powder for Injection 1 g (A) +"
+  ]
+ },
+ {
+  "code": "6.2.1.3",
+  "name": "Ampicillin",
+  "ingredients": [
+   "Ampicillin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 500 mg Powder for Injection 1000 mg"
+  ]
+ },
+ {
+  "code": "6.2.1.4",
+  "name": "Benzathine benzylpenicillin",
+  "ingredients": [
+   "Benzathine benzylpenicillin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 6 lac units Powder for Injection 12 lac units Powder for injection 24 lac units"
+  ]
+ },
+ {
+  "code": "6.2.1.5",
+  "name": "Benzylpenicillin",
+  "ingredients": [
+   "Benzylpenicillin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for injection 5 lac units Powder for injection 10 lac units"
+  ]
+ },
+ {
+  "code": "6.2.1.6",
+  "name": "Cefadroxil",
+  "ingredients": [
+   "Cefadroxil"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg",
+   "Tablet 100 mg",
+   "Oral liquid 125 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.2.1.7",
+  "name": "Cefazolin",
+  "ingredients": [
+   "Cefazolin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 500 mg Powder for Injection 1000 mg"
+  ]
+ },
+ {
+  "code": "6.2.1.8",
+  "name": "Cefixime",
+  "ingredients": [
+   "Cefixime"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Oral liquid 50 mg/5 mL (p)",
+   "Oral liquid 100 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.2.1.9",
+  "name": "Cefotaxime",
+  "ingredients": [
+   "Cefotaxime"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 250 mg",
+   "Powder for Injection 500 mg",
+   "Powder for Injection 1000 mg"
+  ]
+ },
+ {
+  "code": "6.2.1.10",
+  "name": "Ceftazidime",
+  "ingredients": [
+   "Ceftazidime"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 250 mg Powder for Injection 1000 mg"
+  ]
+ },
+ {
+  "code": "6.2.1.11",
+  "name": "Ceftriaxone",
+  "ingredients": [
+   "Ceftriaxone"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 250 mg",
+   "Powder for Injection 500 mg",
+   "Powder for Injection 1000 mg",
+   "Powder for Injection 2000 mg"
+  ]
+ },
+ {
+  "code": "6.2.1.12",
+  "name": "Cloxacillin",
+  "ingredients": [
+   "Cloxacillin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 250 mg",
+   "Capsule 500 mg",
+   "Oral Liquid 125 mg/5 mL (p)",
+   "Powder for Injection 250 mg"
+  ]
+ },
+ {
+  "code": "6.2.1.13",
+  "name": "Piperacillin + Tazobactam",
+  "ingredients": [
+   "Piperacillin",
+   "Tazobactam"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 1000 mg",
+   "Powder for Injection 2000 mg",
+   "Powder for Injection 4000 mg"
+  ]
+ },
+ {
+  "code": "6.2.1.14",
+  "name": "Meropenem",
+  "ingredients": [
+   "Meropenem"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 500 mg (as",
+   "Powder for Injection 1000 mg"
+  ]
+ },
+ {
+  "code": "6.2.2.1",
+  "name": "Azithromycin",
+  "ingredients": [
+   "Azithromycin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg",
+   "Tablet 500 mg",
+   "Oral liquid 200 mg/5 mL (p)",
+   "Powder for Injection 500 mg"
+  ]
+ },
+ {
+  "code": "6.2.2.2",
+  "name": "Cefuroxime",
+  "ingredients": [
+   "Cefuroxime"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg",
+   "Oral liquid 125 mg/ 5 mL (p)",
+   "Injection 1500 mg"
+  ]
+ },
+ {
+  "code": "6.2.2.3",
+  "name": "Ciprofloxacin",
+  "ingredients": [
+   "Ciprofloxacin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg",
+   "Tablet 500 mg",
+   "Oral liquid 250 mg/ 5 mL (p)",
+   "Injection 200 mg/ 100 mL"
+  ]
+ },
+ {
+  "code": "6.2.2.4",
+  "name": "Clarithromycin",
+  "ingredients": [
+   "Clarithromycin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg",
+   "Tablet 500 mg",
+   "Oral liquid 125 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.2.2.5",
+  "name": "Clindamycin",
+  "ingredients": [
+   "Clindamycin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 150 mg",
+   "Capsule 300 mg",
+   "Injection 150 mg /mL",
+   "Tablet 400 mg (A) + 80 mg (B)",
+   "Tablet 800 mg (A) + 160 mg (B)",
+   "Oral liquid 200 mg (A) + 40 mg"
+  ]
+ },
+ {
+  "code": "6.2.2.7",
+  "name": "Doxycycline",
+  "ingredients": [
+   "Doxycycline"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 100 mg"
+  ]
+ },
+ {
+  "code": "6.2.2.8",
+  "name": "Gentamicin",
+  "ingredients": [
+   "Gentamicin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 10 mg/mL Injection 40 mg/mL"
+  ]
+ },
+ {
+  "code": "6.2.2.9",
+  "name": "Metronidazole",
+  "ingredients": [
+   "Metronidazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Oral liquid 200 mg/5 mL (p)",
+   "Injection 500 mg/100 mL"
+  ]
+ },
+ {
+  "code": "6.2.2.10",
+  "name": "Nitrofurantoin",
+  "ingredients": [
+   "Nitrofurantoin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg Oral liquid 25 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.2.2.11",
+  "name": "Phenoxymethyl penicillin",
+  "ingredients": [
+   "Phenoxymethyl penicillin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg"
+  ]
+ },
+ {
+  "code": "6.2.2.12",
+  "name": "Procaine Benzylpenicillin",
+  "ingredients": [
+   "Procaine Benzylpenicillin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for injection 1000 mg (=1 million IU)"
+  ]
+ },
+ {
+  "code": "6.2.2.13",
+  "name": "Vancomycin",
+  "ingredients": [
+   "Vancomycin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 125 mg",
+   "Capsule 250 mg",
+   "Powder for Injection 250 mg",
+   "Powder for Injection 500 mg",
+   "Powder for Injection 1000 mg"
+  ]
+ },
+ {
+  "code": "6.3.1",
+  "name": "Clofazimine",
+  "ingredients": [
+   "Clofazimine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 50 mg Capsule 100 mg"
+  ]
+ },
+ {
+  "code": "6.3.2",
+  "name": "Dapsone",
+  "ingredients": [
+   "Dapsone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg Tablet 100 mg"
+  ]
+ },
+ {
+  "code": "6.3.3",
+  "name": "Rifampicin",
+  "ingredients": [
+   "Rifampicin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 150 mg Capsule 300 mg"
+  ]
+ },
+ {
+  "code": "6.4.1",
+  "name": "Amikacin",
+  "ingredients": [
+   "Amikacin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 100 mg/mL",
+   "Injection 250 mg/mL",
+   "Injection 500 mg/mL"
+  ]
+ },
+ {
+  "code": "6.4.2",
+  "name": "Bedaquiline",
+  "ingredients": [
+   "Bedaquiline"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg"
+  ]
+ },
+ {
+  "code": "6.4.3",
+  "name": "Clarithromycin",
+  "ingredients": [
+   "Clarithromycin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg",
+   "Tablet 500 mg",
+   "Tablet 750 mg"
+  ]
+ },
+ {
+  "code": "6.4.4",
+  "name": "Clofazimine",
+  "ingredients": [
+   "Clofazimine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 50 mg Capsule 100 mg"
+  ]
+ },
+ {
+  "code": "6.4.5",
+  "name": "Cycloserine",
+  "ingredients": [
+   "Cycloserine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 125 mg Capsule 250 mg"
+  ]
+ },
+ {
+  "code": "6.4.6",
+  "name": "Delamanid",
+  "ingredients": [
+   "Delamanid"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg"
+  ]
+ },
+ {
+  "code": "6.4.7",
+  "name": "Ethambutol",
+  "ingredients": [
+   "Ethambutol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Tablet 600 mg",
+   "Tablet 800 mg"
+  ]
+ },
+ {
+  "code": "6.4.8",
+  "name": "Ethionamide",
+  "ingredients": [
+   "Ethionamide"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 125 mg Tablet 250 mg"
+  ]
+ },
+ {
+  "code": "6.4.9",
+  "name": "Isoniazid",
+  "ingredients": [
+   "Isoniazid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg",
+   "Tablet 300 mg",
+   "Oral Liquid 50 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.4.10",
+  "name": "Levofloxacin",
+  "ingredients": [
+   "Levofloxacin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg",
+   "Tablet 500 mg",
+   "Tablet 750 mg"
+  ]
+ },
+ {
+  "code": "6.4.11",
+  "name": "Linezolid",
+  "ingredients": [
+   "Linezolid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg Tablet 600 mg"
+  ]
+ },
+ {
+  "code": "6.4.12",
+  "name": "Moxifloxacin",
+  "ingredients": [
+   "Moxifloxacin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 400 mg"
+  ]
+ },
+ {
+  "code": "6.4.14",
+  "name": "Pyrazinamide",
+  "ingredients": [
+   "Pyrazinamide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg",
+   "Tablet 750 mg",
+   "Tablet 1000 mg",
+   "Tablet 1500 mg",
+   "Oral liquid 250 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.4.15",
+  "name": "Rifampicin",
+  "ingredients": [
+   "Rifampicin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 150 mg",
+   "Capsule 300 mg",
+   "Capsule 450 mg",
+   "Capsule 600 mg",
+   "Oral liquid 100 mg/ 5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.4.16",
+  "name": "Streptomycin",
+  "ingredients": [
+   "Streptomycin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 750 mg Powder for Injection 1000 mg"
+  ]
+ },
+ {
+  "code": "6.5.1",
+  "name": "Amphotericin B",
+  "ingredients": [
+   "Amphotericin B"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 50 mg/vial",
+   "Injection 50 mg/vial"
+  ]
+ },
+ {
+  "code": "6.5.2",
+  "name": "Clotrimazole",
+  "ingredients": [
+   "Clotrimazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Pessary 100 mg",
+   "Tablet 50 mg",
+   "Tablet 100 mg",
+   "Tablet 150 mg",
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Oral liquid 50 mg/ 5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.5.4",
+  "name": "Griseofulvin",
+  "ingredients": [
+   "Griseofulvin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 125 mg",
+   "Tablet 250 mg",
+   "Tablet 375 mg"
+  ]
+ },
+ {
+  "code": "6.5.5",
+  "name": "Itraconazole",
+  "ingredients": [
+   "Itraconazole"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 100 mg",
+   "Capsule 200 mg",
+   "Oral liquid 10 mg/mL"
+  ]
+ },
+ {
+  "code": "6.5.6",
+  "name": "Mupirocin",
+  "ingredients": [
+   "Mupirocin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Ointment 2%"
+  ]
+ },
+ {
+  "code": "6.5.7",
+  "name": "Nystatin",
+  "ingredients": [
+   "Nystatin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Pessary 1 Lac IU Oral Liquid 1 Lac IU/mL (p)"
+  ]
+ },
+ {
+  "code": "6.5.8",
+  "name": "Terbinafine",
+  "ingredients": [
+   "Terbinafine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Cream 1%"
+  ]
+ },
+ {
+  "code": "6.6.1.1",
+  "name": "Acyclovir",
+  "ingredients": [
+   "Acyclovir"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Tablet 800 mg",
+   "Powder for Injection 250 mg",
+   "Powder for Injection 500 mg",
+   "Oral liquid 400 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.6.2.1",
+  "name": "Valganciclovir",
+  "ingredients": [
+   "Valganciclovir"
+  ],
+  "levels": [
+   "S"
+  ],
+  "forms": [
+   ", T",
+   "Tablet 450 mg",
+   "Powder for oral solution 50"
+  ]
+ },
+ {
+  "code": "6.7.1.1",
+  "name": "Abacavir",
+  "ingredients": [
+   "Abacavir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 60 mg (p) Tablet 300 mg"
+  ]
+ },
+ {
+  "code": "6.7.1.2",
+  "name": "Abacavir + Lamivudine",
+  "ingredients": [
+   "Abacavir",
+   "Lamivudine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 60 mg (A) + 30 mg (B) (p) Tablet 600 mg (A) + 300 mg (B)"
+  ]
+ },
+ {
+  "code": "6.7.1.3",
+  "name": "Lamivudine",
+  "ingredients": [
+   "Lamivudine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg Tablet 150 mg"
+  ]
+ },
+ {
+  "code": "6.7.1.4",
+  "name": "Tenofovir Disproxil Fumarate (TDF)",
+  "ingredients": [
+   "Tenofovir Disproxil Fumarate (TDF)"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg"
+  ]
+ },
+ {
+  "code": "6.7.1.8",
+  "name": "Zidovudine",
+  "ingredients": [
+   "Zidovudine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg Oral liquid 50 mg/5 mL (p)",
+   "Tablet 60 mg (A) + 30 mg (B)",
+   "Tablet 300 mg (A) + 150 mg (B)",
+   "Tablet 60 mg (A) + 30 mg (B) +",
+   "Tablet 300 mg (A) + 150 mg (B)"
+  ]
+ },
+ {
+  "code": "6.7.2.1",
+  "name": "Efavirenz",
+  "ingredients": [
+   "Efavirenz"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg (p) Tablet 600 mg"
+  ]
+ },
+ {
+  "code": "6.7.2.2",
+  "name": "Nevirapine",
+  "ingredients": [
+   "Nevirapine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg",
+   "Dispersible Tablet 50 mg (p)",
+   "Oral liquid 50 mg/ 5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.7.3.1",
+  "name": "Dolutegravir",
+  "ingredients": [
+   "Dolutegravir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg"
+  ]
+ },
+ {
+  "code": "6.7.3.2",
+  "name": "Raltegravir",
+  "ingredients": [
+   "Raltegravir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 400 mg"
+  ]
+ },
+ {
+  "code": "6.7.4.1",
+  "name": "Atazanavir + Ritonavir",
+  "ingredients": [
+   "Atazanavir",
+   "Ritonavir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg (A) + Tablet 100 mg (B)"
+  ]
+ },
+ {
+  "code": "6.7.4.2",
+  "name": "Darunavir",
+  "ingredients": [
+   "Darunavir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 600 mg",
+   "Tablet 100 mg (A) + 25 mg (B)",
+   "Tablet 200 mg (A) + 50 mg (B)",
+   "Oral Liquid 80 mg (A) +",
+   "Capsule/ Sachet (containing"
+  ]
+ },
+ {
+  "code": "6.7.4.5",
+  "name": "Ritonavir",
+  "ingredients": [
+   "Ritonavir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg"
+  ]
+ },
+ {
+  "code": "6.7.5.1",
+  "name": "Acyclovir",
+  "ingredients": [
+   "Acyclovir"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 250 mg"
+  ]
+ },
+ {
+  "code": "6.7.5.2",
+  "name": "Cefotaxime",
+  "ingredients": [
+   "Cefotaxime"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 1000 mg"
+  ]
+ },
+ {
+  "code": "6.7.5.3",
+  "name": "Clindamycin",
+  "ingredients": [
+   "Clindamycin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg"
+  ]
+ },
+ {
+  "code": "6.7.5.4",
+  "name": "Clotrimazole",
+  "ingredients": [
+   "Clotrimazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Ointment 1 %"
+  ]
+ },
+ {
+  "code": "6.7.5.5",
+  "name": "Valganciclovir",
+  "ingredients": [
+   "Valganciclovir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet/Capsule 450 mg"
+  ]
+ },
+ {
+  "code": "6.7.6.1",
+  "name": "Azithromycin",
+  "ingredients": [
+   "Azithromycin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 1000 mg"
+  ]
+ },
+ {
+  "code": "6.8.1",
+  "name": "Daclatasvir",
+  "ingredients": [
+   "Daclatasvir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 30 mg Tablet 60 mg"
+  ]
+ },
+ {
+  "code": "6.8.2",
+  "name": "Entecavir",
+  "ingredients": [
+   "Entecavir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.5 mg",
+   "Tablet 1 mg",
+   "Oral liquid 0.05 mg/mL (p)"
+  ]
+ },
+ {
+  "code": "6.8.3",
+  "name": "Ribavirin",
+  "ingredients": [
+   "Ribavirin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 200 mg"
+  ]
+ },
+ {
+  "code": "6.8.4",
+  "name": "Sofosbuvir",
+  "ingredients": [
+   "Sofosbuvir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 400 mg"
+  ]
+ },
+ {
+  "code": "6.8.6",
+  "name": "Tenofovir Disproxil Fumarate (TDF)",
+  "ingredients": [
+   "Tenofovir Disproxil Fumarate (TDF)"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg"
+  ]
+ },
+ {
+  "code": "6.9.1.1",
+  "name": "Metronidazole",
+  "ingredients": [
+   "Metronidazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Injection 500 mg/100 mL",
+   "Oral liquid 200 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "6.9.2.1",
+  "name": "Amphotericin B",
+  "ingredients": [
+   "Amphotericin B"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 50 mg",
+   "Injection 50 mg"
+  ]
+ },
+ {
+  "code": "6.9.2.2",
+  "name": "Miltefosine",
+  "ingredients": [
+   "Miltefosine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 50 mg"
+  ]
+ },
+ {
+  "code": "6.9.2.3",
+  "name": "Paromomycin",
+  "ingredients": [
+   "Paromomycin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 375 mg/mL"
+  ]
+ },
+ {
+  "code": "6.9.3.1",
+  "name": "Clindamycin",
+  "ingredients": [
+   "Clindamycin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 150 mg Capsule 300 mg",
+   "Tablet 400 mg (A) + 80 mg (B)",
+   "Tablet 800 mg (A) + 160 mg (B)",
+   "Oral liquid 200 mg (A) +"
+  ]
+ },
+ {
+  "code": "6.10.1.1",
+  "name": "Artemether + Lumefantrine",
+  "ingredients": [
+   "Artemether",
+   "Lumefantrine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 20 mg (A) + 120 mg (B) Tablet 40 mg (A) + 240 mg (B) Tablet 80 mg (A) + 480 mg (B)"
+  ]
+ },
+ {
+  "code": "6.10.1.2",
+  "name": "Artesunate",
+  "ingredients": [
+   "Artesunate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 60 mg Powder for Injection 120 mg"
+  ]
+ },
+ {
+  "code": "6.10.1.4",
+  "name": "Chloroquine",
+  "ingredients": [
+   "Chloroquine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 150 mg Oral liquid 50 mg/5 mL"
+  ]
+ },
+ {
+  "code": "6.10.1.5",
+  "name": "Clindamycin",
+  "ingredients": [
+   "Clindamycin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 150 mg Capsule 300 mg"
+  ]
+ },
+ {
+  "code": "6.10.1.6",
+  "name": "Primaquine",
+  "ingredients": [
+   "Primaquine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2.5 mg",
+   "Tablet 7.5 mg",
+   "Tablet 15 mg"
+  ]
+ },
+ {
+  "code": "6.10.1.7",
+  "name": "Quinine",
+  "ingredients": [
+   "Quinine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg Injection 300 mg/mL"
+  ]
+ },
+ {
+  "code": "6.10.2.1",
+  "name": "Doxycycline#",
+  "ingredients": [
+   "Doxycycline#"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 100 mg",
+   "Oral liquid 50 mg/ 5mL"
+  ]
+ },
+ {
+  "code": "6.10.2.2",
+  "name": "Mefloquine#",
+  "ingredients": [
+   "Mefloquine#"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg"
+  ]
+ },
+ {
+  "code": "7.1.1",
+  "name": "5-Fluorouracil",
+  "ingredients": [
+   "5-Fluorouracil"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 250 mg/ 5 mL"
+  ]
+ },
+ {
+  "code": "7.1.2",
+  "name": "6-Mercaptopurine",
+  "ingredients": [
+   "6-Mercaptopurine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg"
+  ]
+ },
+ {
+  "code": "7.1.3",
+  "name": "Actinomycin D",
+  "ingredients": [
+   "Actinomycin D"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 0.5 mg"
+  ]
+ },
+ {
+  "code": "7.1.4",
+  "name": "All-trans retinoic acid",
+  "ingredients": [
+   "All-trans retinoic acid"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Capsule 10 mg"
+  ]
+ },
+ {
+  "code": "7.1.5",
+  "name": "Arsenic trioxide",
+  "ingredients": [
+   "Arsenic trioxide"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 1mg/ mL"
+  ]
+ },
+ {
+  "code": "7.1.6",
+  "name": "Bendamustine hydrochloride",
+  "ingredients": [
+   "Bendamustine hydrochloride"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 25 mg/ vial Injection 100 mg/vial"
+  ]
+ },
+ {
+  "code": "7.1.7",
+  "name": "Bleomycin",
+  "ingredients": [
+   "Bleomycin"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 15 units"
+  ]
+ },
+ {
+  "code": "7.1.8",
+  "name": "Bortezomib",
+  "ingredients": [
+   "Bortezomib"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 2 mg"
+  ]
+ },
+ {
+  "code": "7.1.9",
+  "name": "Calcium folinate",
+  "ingredients": [
+   "Calcium folinate"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 15 mg Injection 3 mg/mL"
+  ]
+ },
+ {
+  "code": "7.1.10",
+  "name": "Capecitabine",
+  "ingredients": [
+   "Capecitabine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg"
+  ]
+ },
+ {
+  "code": "7.1.11",
+  "name": "Carboplatin",
+  "ingredients": [
+   "Carboplatin"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 10 mg/mL"
+  ]
+ },
+ {
+  "code": "7.1.12",
+  "name": "Chlorambucil",
+  "ingredients": [
+   "Chlorambucil"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 2 mg Tablet 5 mg"
+  ]
+ },
+ {
+  "code": "7.1.13",
+  "name": "Cisplatin",
+  "ingredients": [
+   "Cisplatin"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 1mg/mL"
+  ]
+ },
+ {
+  "code": "7.1.14",
+  "name": "Cyclophosphamide",
+  "ingredients": [
+   "Cyclophosphamide"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg Powder for Injection 500 mg"
+  ]
+ },
+ {
+  "code": "7.1.15",
+  "name": "Cytosine arabinoside",
+  "ingredients": [
+   "Cytosine arabinoside"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 100 mg/vial",
+   "Injection 500 mg/vial",
+   "Injection 1000 mg/vial"
+  ]
+ },
+ {
+  "code": "7.1.16",
+  "name": "Dacarbazine",
+  "ingredients": [
+   "Dacarbazine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 200 mg Powder for Injection 500 mg"
+  ]
+ },
+ {
+  "code": "7.1.17",
+  "name": "Daunorubicin",
+  "ingredients": [
+   "Daunorubicin"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 5 mg/mL"
+  ]
+ },
+ {
+  "code": "7.1.18",
+  "name": "Docetaxel",
+  "ingredients": [
+   "Docetaxel"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 20 mg Powder for Injection 80 mg"
+  ]
+ },
+ {
+  "code": "7.1.19",
+  "name": "Doxorubicin",
+  "ingredients": [
+   "Doxorubicin"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 2 mg/mL"
+  ]
+ },
+ {
+  "code": "7.1.20",
+  "name": "Etoposide",
+  "ingredients": [
+   "Etoposide"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Capsule 50 mg Injection 20 mg/mL"
+  ]
+ },
+ {
+  "code": "7.1.21",
+  "name": "Gefitinib",
+  "ingredients": [
+   "Gefitinib"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg"
+  ]
+ },
+ {
+  "code": "7.1.22",
+  "name": "Gemcitabine",
+  "ingredients": [
+   "Gemcitabine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 200 mg",
+   "Powder for Injection 1000 mg"
+  ]
+ },
+ {
+  "code": "7.1.23",
+  "name": "Hydroxyurea",
+  "ingredients": [
+   "Hydroxyurea"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Capsule 500 mg"
+  ]
+ },
+ {
+  "code": "7.1.24",
+  "name": "Ifosfamide",
+  "ingredients": [
+   "Ifosfamide"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 1000 mg",
+   "Powder for Injection 2000 mg"
+  ]
+ },
+ {
+  "code": "7.1.25",
+  "name": "Imatinib",
+  "ingredients": [
+   "Imatinib"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg Tablet 400 mg"
+  ]
+ },
+ {
+  "code": "7.1.26",
+  "name": "Irinotecan HCl trihydrate",
+  "ingredients": [
+   "Irinotecan HCl trihydrate"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Solution for injection 20 mg/ mL"
+  ]
+ },
+ {
+  "code": "7.1.27",
+  "name": "L-Asparaginase",
+  "ingredients": [
+   "L-Asparaginase"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 5000 KU Powder for Injection 10000 KU"
+  ]
+ },
+ {
+  "code": "7.1.28",
+  "name": "Lenalidomide",
+  "ingredients": [
+   "Lenalidomide"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Capsule 5 mg",
+   "Capsule 25 mg"
+  ]
+ },
+ {
+  "code": "7.1.29",
+  "name": "Melphalan",
+  "ingredients": [
+   "Melphalan"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 2 mg Tablet 5 mg"
+  ]
+ },
+ {
+  "code": "7.1.30",
+  "name": "Methotrexate",
+  "ingredients": [
+   "Methotrexate"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2.5 mg",
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Injection 50 mg/mL"
+  ]
+ },
+ {
+  "code": "7.1.31",
+  "name": "Oxaliplatin",
+  "ingredients": [
+   "Oxaliplatin"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 5 mg/mL in 10 mL vial Injection 5 mg/mL in 20 mL vial"
+  ]
+ },
+ {
+  "code": "7.1.32",
+  "name": "Paclitaxel",
+  "ingredients": [
+   "Paclitaxel"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 30 mg/5 mL Injection 100 mg/16.7 mL"
+  ]
+ },
+ {
+  "code": "7.1.33",
+  "name": "Rituximab",
+  "ingredients": [
+   "Rituximab"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 10 mg/mL"
+  ]
+ },
+ {
+  "code": "7.1.34",
+  "name": "Temozolomide",
+  "ingredients": [
+   "Temozolomide"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Capsule 20 mg",
+   "Capsule 100 mg",
+   "Capsule 250 mg"
+  ]
+ },
+ {
+  "code": "7.1.35",
+  "name": "Thalidomide",
+  "ingredients": [
+   "Thalidomide"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Capsule 50 mg Capsule 100 mg"
+  ]
+ },
+ {
+  "code": "7.1.36",
+  "name": "Trastuzumab",
+  "ingredients": [
+   "Trastuzumab"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 440 mg/50 mL"
+  ]
+ },
+ {
+  "code": "7.1.37",
+  "name": "Vinblastine",
+  "ingredients": [
+   "Vinblastine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 1 mg/mL"
+  ]
+ },
+ {
+  "code": "7.1.38",
+  "name": "Vincristine",
+  "ingredients": [
+   "Vincristine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 1 mg/mL"
+  ]
+ },
+ {
+  "code": "7.2.1",
+  "name": "Bicalutamide",
+  "ingredients": [
+   "Bicalutamide"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg"
+  ]
+ },
+ {
+  "code": "7.2.2",
+  "name": "Letrozole",
+  "ingredients": [
+   "Letrozole"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 2.5 mg"
+  ]
+ },
+ {
+  "code": "7.2.3",
+  "name": "Leuprolide acetate",
+  "ingredients": [
+   "Leuprolide acetate"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for injection 3.75 mg",
+   "Powder for injection 11.25 mg",
+   "Powder for injection 22.5 mg"
+  ]
+ },
+ {
+  "code": "7.2.4",
+  "name": "Prednisolone",
+  "ingredients": [
+   "Prednisolone"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg",
+   "Tablet 20 mg",
+   "Tablet 40 mg",
+   "Oral liquid 5 mg/5 mL (p)",
+   "Oral liquid 15 mg/5 mL (p)",
+   "Injection 20 mg/2 mL"
+  ]
+ },
+ {
+  "code": "7.2.5",
+  "name": "Tamoxifen",
+  "ingredients": [
+   "Tamoxifen"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg Tablet 20 mg"
+  ]
+ },
+ {
+  "code": "7.3.1",
+  "name": "Azathioprine",
+  "ingredients": [
+   "Azathioprine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg"
+  ]
+ },
+ {
+  "code": "7.3.2",
+  "name": "Cyclosporine",
+  "ingredients": [
+   "Cyclosporine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Capsule 25 mg",
+   "Capsule 50 mg",
+   "Capsule 100 mg",
+   "Oral liquid 100 mg/mL (p)",
+   "Injection 50 mg/mL"
+  ]
+ },
+ {
+  "code": "7.3.3",
+  "name": "Mycophenolate mofetil",
+  "ingredients": [
+   "Mycophenolate mofetil"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg Tablet 500 mg"
+  ]
+ },
+ {
+  "code": "7.3.4",
+  "name": "Tacrolimus",
+  "ingredients": [
+   "Tacrolimus"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Capsule 0.5 mg",
+   "Capsule 1 mg",
+   "Capsule 2 mg"
+  ]
+ },
+ {
+  "code": "7.4.1",
+  "name": "Allopurinol",
+  "ingredients": [
+   "Allopurinol"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg"
+  ]
+ },
+ {
+  "code": "7.4.2",
+  "name": "Amitriptyline",
+  "ingredients": [
+   "Amitriptyline"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg Tablet 25 mg"
+  ]
+ },
+ {
+  "code": "7.4.3",
+  "name": "Dexamethasone",
+  "ingredients": [
+   "Dexamethasone"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.5 mg",
+   "Tablet 4 mg",
+   "Injection 4 mg/mL"
+  ]
+ },
+ {
+  "code": "7.4.4",
+  "name": "Diazepam",
+  "ingredients": [
+   "Diazepam"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2 mg",
+   "Tablet 5 mg",
+   "Injection 5 mg/mL"
+  ]
+ },
+ {
+  "code": "7.4.5",
+  "name": "Filgrastim",
+  "ingredients": [
+   "Filgrastim"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 300 mcg"
+  ]
+ },
+ {
+  "code": "7.4.6",
+  "name": "Fluoxetine",
+  "ingredients": [
+   "Fluoxetine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 20 mg"
+  ]
+ },
+ {
+  "code": "7.4.7",
+  "name": "Haloperidol",
+  "ingredients": [
+   "Haloperidol"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 1.5 mg",
+   "Tablet 5 mg",
+   "Injection 5 mg/mL"
+  ]
+ },
+ {
+  "code": "7.4.8",
+  "name": "Lactulose",
+  "ingredients": [
+   "Lactulose"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Oral liquid 10 g/15 mL"
+  ]
+ },
+ {
+  "code": "7.4.9",
+  "name": "Loperamide",
+  "ingredients": [
+   "Loperamide"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2 mg",
+   "Tablet 10 mg",
+   "Oral liquid 5 mg/5 mL (p)",
+   "Injection 5 mg/mL"
+  ]
+ },
+ {
+  "code": "7.4.11",
+  "name": "Mesna",
+  "ingredients": [
+   "Mesna"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 100 mg/mL"
+  ]
+ },
+ {
+  "code": "7.4.12",
+  "name": "Midazolam",
+  "ingredients": [
+   "Midazolam"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 1 mg/mL"
+  ]
+ },
+ {
+  "code": "7.4.13",
+  "name": "Morphine",
+  "ingredients": [
+   "Morphine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg Modified Release Tablet 30 mg"
+  ]
+ },
+ {
+  "code": "7.4.14",
+  "name": "Ondansetron",
+  "ingredients": [
+   "Ondansetron"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 4 mg",
+   "Tablet 8 mg",
+   "Oral liquid 2 mg/5 mL (p)",
+   "Injection 2 mg/mL"
+  ]
+ },
+ {
+  "code": "7.4.15",
+  "name": "Tramadol",
+  "ingredients": [
+   "Tramadol"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 50 mg",
+   "Capsule 100 mg",
+   "Injection 50 mg/mL"
+  ]
+ },
+ {
+  "code": "7.4.16",
+  "name": "Zoledronic acid",
+  "ingredients": [
+   "Zoledronic acid"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 4 mg"
+  ]
+ },
+ {
+  "code": "8.1.1",
+  "name": "Erythropoietin",
+  "ingredients": [
+   "Erythropoietin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 2000 IU/mL Injection 10000 IU/mL",
+   "Tablet equivalent to 60 mg of",
+   "Injection 50 mg/mL",
+   "Injection 50 mg/mL"
+  ]
+ },
+ {
+  "code": "8.1.3",
+  "name": "Ferrous Salt+ Folic acid",
+  "ingredients": [
+   "Ferrous Salt",
+   "Folic acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 45 mg elemental iron (A)",
+   "Tablet 100 mg elemental iron",
+   "Oral liquid 20 mg elemental iron"
+  ]
+ },
+ {
+  "code": "8.1.4",
+  "name": "Folic Acid",
+  "ingredients": [
+   "Folic Acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 1 mg Tablet 5 mg"
+  ]
+ },
+ {
+  "code": "8.1.5",
+  "name": "Hydroxocobalamin",
+  "ingredients": [
+   "Hydroxocobalamin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 1 mg/mL"
+  ]
+ },
+ {
+  "code": "8.1.6",
+  "name": "Hydroxyurea",
+  "ingredients": [
+   "Hydroxyurea"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 500 mg"
+  ]
+ },
+ {
+  "code": "8.1.7",
+  "name": "Iron sucrose",
+  "ingredients": [
+   "Iron sucrose"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 20 mg/mL"
+  ]
+ },
+ {
+  "code": "8.2.1",
+  "name": "Enoxaparin",
+  "ingredients": [
+   "Enoxaparin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 40 mg/ 0.4 mL Injection 60 mg/ 0.6 mL"
+  ]
+ },
+ {
+  "code": "8.2.2",
+  "name": "Heparin",
+  "ingredients": [
+   "Heparin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 1000 IU/mL Injection 5000 IU/mL"
+  ]
+ },
+ {
+  "code": "8.2.3",
+  "name": "Phytomenadione (Vitamin K1)",
+  "ingredients": [
+   "Phytomenadione (Vitamin K1)"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg Injection 10 mg/mL"
+  ]
+ },
+ {
+  "code": "8.2.4",
+  "name": "Protamine Sulphate",
+  "ingredients": [
+   "Protamine Sulphate"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 10 mg/mL"
+  ]
+ },
+ {
+  "code": "8.2.5",
+  "name": "Tranexamic acid",
+  "ingredients": [
+   "Tranexamic acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg Injection 100 mg/mL"
+  ]
+ },
+ {
+  "code": "8.2.6",
+  "name": "Warfarin",
+  "ingredients": [
+   "Warfarin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 1 mg",
+   "Tablet 2 mg",
+   "Tablet 3 mg",
+   "Tablet 5 mg"
+  ]
+ },
+ {
+  "code": "9.1.1",
+  "name": "Fresh frozen plasma",
+  "ingredients": [
+   "Fresh frozen plasma"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "9.1.2",
+  "name": "Platelet rich plasma/ Platelet concentrates",
+  "ingredients": [
+   "Platelet rich plasma/ Platelet concentrates"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "9.1.3",
+  "name": "Red blood cells/ Packed RBCs",
+  "ingredients": [
+   "Red blood cells/ Packed RBCs"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "9.1.4",
+  "name": "Whole blood",
+  "ingredients": [
+   "Whole blood"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "9.2.1",
+  "name": "Dextran-40",
+  "ingredients": [
+   "Dextran-40"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 10 %"
+  ]
+ },
+ {
+  "code": "9.3.1",
+  "name": "Coagulation factor IX",
+  "ingredients": [
+   "Coagulation factor IX"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 600 IU"
+  ]
+ },
+ {
+  "code": "9.3.2",
+  "name": "Coagulation factor VIII",
+  "ingredients": [
+   "Coagulation factor VIII"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 250 IU Powder for Injection 500 IU"
+  ]
+ },
+ {
+  "code": "9.3.3",
+  "name": "Cryoprecipitate",
+  "ingredients": [
+   "Cryoprecipitate"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed",
+   "Tablet 30 mg",
+   "Tablet 60 mg",
+   "Modified Release Tablet 180 mg"
+  ]
+ },
+ {
+  "code": "10.1.3",
+  "name": "Isosorbide dinitrate",
+  "ingredients": [
+   "Isosorbide dinitrate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Tablet 25 mg",
+   "Tablet 50 mg",
+   "Tablet 100 mg",
+   "Modified Release Tablet 100 mg"
+  ]
+ },
+ {
+  "code": "10.2.1",
+  "name": "Adenosine",
+  "ingredients": [
+   "Adenosine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 3 mg/mL"
+  ]
+ },
+ {
+  "code": "10.2.2",
+  "name": "Amiodarone",
+  "ingredients": [
+   "Amiodarone"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg",
+   "Tablet 200 mg",
+   "Injection 50 mg/mL"
+  ]
+ },
+ {
+  "code": "10.2.3",
+  "name": "Digoxin",
+  "ingredients": [
+   "Digoxin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.25 mg",
+   "Oral liquid 0.05 mg/mL",
+   "Injection 0.25 mg/mL"
+  ]
+ },
+ {
+  "code": "10.2.4",
+  "name": "Esmolol",
+  "ingredients": [
+   "Esmolol"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 10 mg/mL"
+  ]
+ },
+ {
+  "code": "10.2.5",
+  "name": "Lignocaine",
+  "ingredients": [
+   "Lignocaine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 2%"
+  ]
+ },
+ {
+  "code": "10.2.6",
+  "name": "Verapamil",
+  "ingredients": [
+   "Verapamil"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 40 mg",
+   "Tablet 80 mg",
+   "Injection 2.5 mg/ mL"
+  ]
+ },
+ {
+  "code": "10.3.1",
+  "name": "Amlodipine",
+  "ingredients": [
+   "Amlodipine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2.5 mg",
+   "Tablet 5 mg",
+   "Tablet 10 mg"
+  ]
+ },
+ {
+  "code": "10.3.2",
+  "name": "Enalapril",
+  "ingredients": [
+   "Enalapril"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2.5 mg Tablet 5 mg"
+  ]
+ },
+ {
+  "code": "10.3.3",
+  "name": "Hydrochlorothiazide",
+  "ingredients": [
+   "Hydrochlorothiazide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 12.5 mg Tablet 25 mg"
+  ]
+ },
+ {
+  "code": "10.3.5",
+  "name": "Ramipril",
+  "ingredients": [
+   "Ramipril"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2.5 mg Tablet 5 mg"
+  ]
+ },
+ {
+  "code": "10.3.6",
+  "name": "Sodium nitroprusside",
+  "ingredients": [
+   "Sodium nitroprusside"
+  ],
+  "levels": [
+   "S"
+  ],
+  "forms": [
+   ", T Injection 10 mg/mL"
+  ]
+ },
+ {
+  "code": "10.3.7",
+  "name": "Telmisartan",
+  "ingredients": [
+   "Telmisartan"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 20 mg",
+   "Tablet 40 mg",
+   "Tablet 80 mg"
+  ]
+ },
+ {
+  "code": "10.4.1",
+  "name": "Digoxin",
+  "ingredients": [
+   "Digoxin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.25 mg",
+   "Oral liquid 0.05 mg/mL",
+   "Injection 0.25 mg/mL"
+  ]
+ },
+ {
+  "code": "10.4.2",
+  "name": "Dobutamine",
+  "ingredients": [
+   "Dobutamine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 50 mg/mL"
+  ]
+ },
+ {
+  "code": "10.4.3",
+  "name": "Dopamine",
+  "ingredients": [
+   "Dopamine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 40 mg/mL"
+  ]
+ },
+ {
+  "code": "10.4.4",
+  "name": "Noradrenaline",
+  "ingredients": [
+   "Noradrenaline"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 2 mg/mL"
+  ]
+ },
+ {
+  "code": "10.4.5",
+  "name": "Spironolactone",
+  "ingredients": [
+   "Spironolactone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 25 mg Tablet 50 mg"
+  ]
+ },
+ {
+  "code": "10.5.1",
+  "name": "Acetylsalicylic acid",
+  "ingredients": [
+   "Acetylsalicylic acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Dispersible/ Enteric coated",
+   "Tablets 150 mg",
+   "Dispersible/ Enteric coated",
+   "Tablets 325 mg"
+  ]
+ },
+ {
+  "code": "10.5.2",
+  "name": "Clopidogrel",
+  "ingredients": [
+   "Clopidogrel"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 75 mg Tablet 150 mg"
+  ]
+ },
+ {
+  "code": "10.5.3",
+  "name": "Dabigatran",
+  "ingredients": [
+   "Dabigatran"
+  ],
+  "levels": [
+   "S"
+  ],
+  "forms": [
+   ", T Tablet 110 mg Tablet 150 mg"
+  ]
+ },
+ {
+  "code": "10.5.4",
+  "name": "Enoxaparin",
+  "ingredients": [
+   "Enoxaparin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 40 mg/ 0.4 mL Injection 60 mg/ 0.6 mL"
+  ]
+ },
+ {
+  "code": "10.5.5",
+  "name": "Heparin",
+  "ingredients": [
+   "Heparin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 1000 IU/mL Injection 5000 IU/mL"
+  ]
+ },
+ {
+  "code": "10.5.6",
+  "name": "Streptokinase",
+  "ingredients": [
+   "Streptokinase"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 750,000 IU Injection 15,00,000 IU"
+  ]
+ },
+ {
+  "code": "10.5.7",
+  "name": "Tenecteplase",
+  "ingredients": [
+   "Tenecteplase"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 30 mg/vial Injection 40 mg/vial"
+  ]
+ },
+ {
+  "code": "10.6.1",
+  "name": "Atorvastatin",
+  "ingredients": [
+   "Atorvastatin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg",
+   "Tablet 20 mg",
+   "Tablet 40 mg",
+   "Tablet 80 mg"
+  ]
+ },
+ {
+  "code": "11.1.1",
+  "name": "Clotrimazole",
+  "ingredients": [
+   "Clotrimazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Cream 1 % Lotion 1 %"
+  ]
+ },
+ {
+  "code": "11.2.1",
+  "name": "Framycetin",
+  "ingredients": [
+   "Framycetin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Cream 1 %"
+  ]
+ },
+ {
+  "code": "11.2.2",
+  "name": "Fusidic acid",
+  "ingredients": [
+   "Fusidic acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Cream 2 %"
+  ]
+ },
+ {
+  "code": "11.2.3",
+  "name": "Silver sulphadiazine",
+  "ingredients": [
+   "Silver sulphadiazine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Cream 1 %"
+  ]
+ },
+ {
+  "code": "11.3.1",
+  "name": "Betamethasone valerate",
+  "ingredients": [
+   "Betamethasone valerate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Cream 0.05 % Cream 0.1 %"
+  ]
+ },
+ {
+  "code": "11.3.2",
+  "name": "Calamine",
+  "ingredients": [
+   "Calamine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Lotion (As per IP)"
+  ]
+ },
+ {
+  "code": "11.4.1",
+  "name": "Benzoyl peroxide",
+  "ingredients": [
+   "Benzoyl peroxide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Gel 2.5 % - 5 %"
+  ]
+ },
+ {
+  "code": "11.4.2",
+  "name": "Coal tar + Salicylic Acid",
+  "ingredients": [
+   "Coal tar",
+   "Salicylic Acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Solution 1 % (A) + 3 % (B)"
+  ]
+ },
+ {
+  "code": "11.4.3",
+  "name": "Podophyllin resin",
+  "ingredients": [
+   "Podophyllin resin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Solution 20 %"
+  ]
+ },
+ {
+  "code": "11.4.4",
+  "name": "Salicylic acid",
+  "ingredients": [
+   "Salicylic acid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Ointment 3-6 %"
+  ]
+ },
+ {
+  "code": "11.5.1",
+  "name": "Permethrin",
+  "ingredients": [
+   "Permethrin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Lotion 1 % Cream 5 %"
+  ]
+ },
+ {
+  "code": "11.6.1",
+  "name": "Glycerin/glycerol (as mentioned in IP)",
+  "ingredients": [
+   "Glycerin/glycerol (as mentioned in IP)"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Topical"
+  ]
+ },
+ {
+  "code": "12.1.1",
+  "name": "Fluorescein",
+  "ingredients": [
+   "Fluorescein"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Ophthalmic Strips"
+  ]
+ },
+ {
+  "code": "12.1.2",
+  "name": "Proparacaine",
+  "ingredients": [
+   "Proparacaine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Eye Drops 0.5%"
+  ]
+ },
+ {
+  "code": "12.1.3",
+  "name": "Tropicamide",
+  "ingredients": [
+   "Tropicamide"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Eye drop 1 %"
+  ]
+ },
+ {
+  "code": "12.2.1",
+  "name": "Barium sulphate",
+  "ingredients": [
+   "Barium sulphate"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Oral Liquid 95% w/v"
+  ]
+ },
+ {
+  "code": "12.2.2",
+  "name": "Gadobenate dimeglumine",
+  "ingredients": [
+   "Gadobenate dimeglumine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 529 mg/mL"
+  ]
+ },
+ {
+  "code": "12.2.3",
+  "name": "Iohexol",
+  "ingredients": [
+   "Iohexol"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 140 to 350 mg iodine/mL"
+  ]
+ },
+ {
+  "code": "12.2.4",
+  "name": "Meglumine diatrizoate",
+  "ingredients": [
+   "Meglumine diatrizoate"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 60 % w/v Injection 76 % w/v"
+  ]
+ },
+ {
+  "code": "13.1",
+  "name": "Haemodialysis fluid",
+  "ingredients": [
+   "Haemodialysis fluid"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "13.2",
+  "name": "Peritoneal dialysis solution",
+  "ingredients": [
+   "Peritoneal dialysis solution"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "14.1.1",
+  "name": "Chlorhexidine",
+  "ingredients": [
+   "Chlorhexidine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Solution 5% (Concentrate)"
+  ]
+ },
+ {
+  "code": "14.1.2",
+  "name": "Ethyl alcohol (Denatured)",
+  "ingredients": [
+   "Ethyl alcohol (Denatured)"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Solution 70%"
+  ]
+ },
+ {
+  "code": "14.1.3",
+  "name": "Hydrogen peroxide",
+  "ingredients": [
+   "Hydrogen peroxide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Solution 6 %"
+  ]
+ },
+ {
+  "code": "14.1.5",
+  "name": "Povidone iodine",
+  "ingredients": [
+   "Povidone iodine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Solution 4 % to 10 %"
+  ]
+ },
+ {
+  "code": "14.2.1",
+  "name": "Glutaraldehyde",
+  "ingredients": [
+   "Glutaraldehyde"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As Licensed"
+  ]
+ },
+ {
+  "code": "14.2.2",
+  "name": "Potassium permanganate",
+  "ingredients": [
+   "Potassium permanganate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Crystals for topical solution"
+  ]
+ },
+ {
+  "code": "15.1",
+  "name": "Furosemide",
+  "ingredients": [
+   "Furosemide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 40 mg",
+   "Oral liquid 10 mg/mL",
+   "Injection 10 mg/ mL"
+  ]
+ },
+ {
+  "code": "15.2",
+  "name": "Hydrochlorothiazide",
+  "ingredients": [
+   "Hydrochlorothiazide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 25 mg Tablet 50 mg"
+  ]
+ },
+ {
+  "code": "15.3",
+  "name": "Mannitol",
+  "ingredients": [
+   "Mannitol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 10 % Injection 20 %"
+  ]
+ },
+ {
+  "code": "15.4",
+  "name": "Spironolactone",
+  "ingredients": [
+   "Spironolactone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 25 mg Tablet 50 mg",
+   "Ear, Nose and Throat Medicines"
+  ]
+ },
+ {
+  "code": "16.1",
+  "name": "Budesonide",
+  "ingredients": [
+   "Budesonide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Nasal Spray 50 mcg/dose Nasal Spray 100 mcg/dose"
+  ]
+ },
+ {
+  "code": "16.2",
+  "name": "Ciprofloxacin",
+  "ingredients": [
+   "Ciprofloxacin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 0.3 %"
+  ]
+ },
+ {
+  "code": "16.3",
+  "name": "Clotrimazole",
+  "ingredients": [
+   "Clotrimazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 1 %"
+  ]
+ },
+ {
+  "code": "16.4",
+  "name": "Xylometazoline",
+  "ingredients": [
+   "Xylometazoline"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Nasal drops 0.05 % Nasal drops 0.1 %"
+  ]
+ },
+ {
+  "code": "17.1.1",
+  "name": "Omeprazole",
+  "ingredients": [
+   "Omeprazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 10 mg",
+   "Capsule 20 mg",
+   "Capsule 40 mg",
+   "Powder for oral liquid 20 mg"
+  ]
+ },
+ {
+  "code": "17.1.2",
+  "name": "Pantoprazole",
+  "ingredients": [
+   "Pantoprazole"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 40 mg"
+  ]
+ },
+ {
+  "code": "17.2.1",
+  "name": "Domperidone",
+  "ingredients": [
+   "Domperidone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg Oral Liquid 1 mg/mL"
+  ]
+ },
+ {
+  "code": "17.2.2",
+  "name": "Metoclopramide",
+  "ingredients": [
+   "Metoclopramide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg Injection 5 mg/mL"
+  ]
+ },
+ {
+  "code": "17.2.3",
+  "name": "Ondansetron",
+  "ingredients": [
+   "Ondansetron"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 4 mg",
+   "Oral Liquid 2 mg/5 mL (p)",
+   "Injection 2 mg/ mL",
+   "Tablet 400 mg",
+   "Suppository 500 mg"
+  ]
+ },
+ {
+  "code": "17.4.1",
+  "name": "Dicyclomine",
+  "ingredients": [
+   "Dicyclomine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg",
+   "Oral Solution 10 mg/5mL",
+   "Injection 10 mg/ mL"
+  ]
+ },
+ {
+  "code": "17.4.2",
+  "name": "Hyoscine butyl bromide",
+  "ingredients": [
+   "Hyoscine butyl bromide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg Injection 20 mg/ mL"
+  ]
+ },
+ {
+  "code": "17.5.1",
+  "name": "Bisacodyl",
+  "ingredients": [
+   "Bisacodyl"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg Suppository 5 mg"
+  ]
+ },
+ {
+  "code": "17.5.2",
+  "name": "Ispaghula",
+  "ingredients": [
+   "Ispaghula"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Granules/ Husk/ Powder"
+  ]
+ },
+ {
+  "code": "17.5.3",
+  "name": "Lactulose",
+  "ingredients": [
+   "Lactulose"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Oral Liquid 10 g/15 mL"
+  ]
+ },
+ {
+  "code": "17.6.1",
+  "name": "Oral rehydration salts",
+  "ingredients": [
+   "Oral rehydration salts"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "17.6.2",
+  "name": "Zinc Sulphate",
+  "ingredients": [
+   "Zinc Sulphate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Dispersible Tablet 20 mg"
+  ]
+ },
+ {
+  "code": "17.7.1",
+  "name": "Somatostatin",
+  "ingredients": [
+   "Somatostatin"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 3 mg"
+  ]
+ },
+ {
+  "code": "18.1.1",
+  "name": "Dexamethasone",
+  "ingredients": [
+   "Dexamethasone"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.5 mg Injection 4 mg/mL"
+  ]
+ },
+ {
+  "code": "18.1.2",
+  "name": "Fludrocortisone",
+  "ingredients": [
+   "Fludrocortisone"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.1 mg"
+  ]
+ },
+ {
+  "code": "18.1.3",
+  "name": "Hydrocortisone",
+  "ingredients": [
+   "Hydrocortisone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Tablet 20 mg",
+   "Powder for Injection 100 mg"
+  ]
+ },
+ {
+  "code": "18.1.4",
+  "name": "Methylprednisolone",
+  "ingredients": [
+   "Methylprednisolone"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 40mg/mL"
+  ]
+ },
+ {
+  "code": "18.1.5",
+  "name": "Prednisolone",
+  "ingredients": [
+   "Prednisolone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Tablet 20 mg",
+   "Oral liquid 5 mg/5 mL (p)",
+   "Oral liquid 15 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "18.2.1.1",
+  "name": "Ethinylestradiol+ Levonorgestrel",
+  "ingredients": [
+   "Ethinylestradiol",
+   "Levonorgestrel"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.03 mg (A) + Tablet 0.15 mg (B)"
+  ]
+ },
+ {
+  "code": "18.2.1.2",
+  "name": "Levonorgestrel",
+  "ingredients": [
+   "Levonorgestrel"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.75 mg Tablet 1.5 mg"
+  ]
+ },
+ {
+  "code": "18.2.1.3",
+  "name": "Ormeloxifene (Centchroman)",
+  "ingredients": [
+   "Ormeloxifene (Centchroman)"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 30 mg"
+  ]
+ },
+ {
+  "code": "18.2.2.1",
+  "name": "Hormone releasing IUD",
+  "ingredients": [
+   "Hormone releasing IUD"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Contains 52 mg of Levonorgestrel"
+  ]
+ },
+ {
+  "code": "18.2.2.2",
+  "name": "IUD containing Copper",
+  "ingredients": [
+   "IUD containing Copper"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "18.2.3.1",
+  "name": "Condom",
+  "ingredients": [
+   "Condom"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As Licensed as per the standards of Drugs Rules, 1945"
+  ]
+ },
+ {
+  "code": "18.3.1.1",
+  "name": "Glimepiride",
+  "ingredients": [
+   "Glimepiride"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 1 mg Tablet 2 mg"
+  ]
+ },
+ {
+  "code": "18.3.1.2",
+  "name": "Insulin (Soluble)",
+  "ingredients": [
+   "Insulin (Soluble)"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 40 IU/mL"
+  ]
+ },
+ {
+  "code": "18.3.1.4",
+  "name": "Insulin Glargine",
+  "ingredients": [
+   "Insulin Glargine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 100 IU/mL",
+   "Injection 30:70"
+  ]
+ },
+ {
+  "code": "18.3.1.6",
+  "name": "Metformin",
+  "ingredients": [
+   "Metformin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg",
+   "Tablet 1000 mg",
+   "Modified release Tablet 1000 mg"
+  ]
+ },
+ {
+  "code": "18.3.1.7",
+  "name": "Teneligliptin",
+  "ingredients": [
+   "Teneligliptin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 20 mg"
+  ]
+ },
+ {
+  "code": "18.3.2.1",
+  "name": "Glucose",
+  "ingredients": [
+   "Glucose"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 25 %"
+  ]
+ },
+ {
+  "code": "18.4.1",
+  "name": "Clomiphene citrate",
+  "ingredients": [
+   "Clomiphene citrate"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 50 mg Tablet 100 mg"
+  ]
+ },
+ {
+  "code": "18.4.2",
+  "name": "Human chorionic gonadotropin",
+  "ingredients": [
+   "Human chorionic gonadotropin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 2000 IU Injection 5000 IU Injection 10000 IU"
+  ]
+ },
+ {
+  "code": "18.5.1",
+  "name": "Medroxyprogesterone acetate",
+  "ingredients": [
+   "Medroxyprogesterone acetate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg Tablet 10 mg Injection 150 mg/ mL"
+  ]
+ },
+ {
+  "code": "18.5.2",
+  "name": "Norethisterone",
+  "ingredients": [
+   "Norethisterone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg"
+  ]
+ },
+ {
+  "code": "18.6.1",
+  "name": "Carbimazole",
+  "ingredients": [
+   "Carbimazole"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Tablet 20 mg"
+  ]
+ },
+ {
+  "code": "18.6.2",
+  "name": "Levothyroxine",
+  "ingredients": [
+   "Levothyroxine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 12.5 mcg to 150 mcg*"
+  ]
+ },
+ {
+  "code": "19.2.1",
+  "name": "Anti-rabies immunoglobulin",
+  "ingredients": [
+   "Anti-rabies immunoglobulin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As Licensed"
+  ]
+ },
+ {
+  "code": "19.2.3",
+  "name": "Anti-D immunoglobulin",
+  "ingredients": [
+   "Anti-D immunoglobulin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As Licensed"
+  ]
+ },
+ {
+  "code": "19.2.4",
+  "name": "Diphtheria antitoxin",
+  "ingredients": [
+   "Diphtheria antitoxin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As Licensed"
+  ]
+ },
+ {
+  "code": "19.2.6",
+  "name": "Human normal immunoglobulin",
+  "ingredients": [
+   "Human normal immunoglobulin"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "As Licensed"
+  ]
+ },
+ {
+  "code": "19.3.1",
+  "name": "BCG vaccine",
+  "ingredients": [
+   "BCG vaccine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "19.3.2",
+  "name": "DPT+ Hib+ Hep B vaccine",
+  "ingredients": [
+   "DPT",
+   "Hib",
+   "Hep B vaccine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "19.3.3",
+  "name": "DPT vaccine",
+  "ingredients": [
+   "DPT vaccine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "19.3.4",
+  "name": "Hepatitis B vaccine",
+  "ingredients": [
+   "Hepatitis B vaccine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "19.3.5",
+  "name": "Japanese encephalitis vaccine",
+  "ingredients": [
+   "Japanese encephalitis vaccine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "19.3.6",
+  "name": "Measles vaccine",
+  "ingredients": [
+   "Measles vaccine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "19.3.7",
+  "name": "Oral poliomyelitis vaccine",
+  "ingredients": [
+   "Oral poliomyelitis vaccine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "19.3.8",
+  "name": "Rotavirus vaccine",
+  "ingredients": [
+   "Rotavirus vaccine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "19.3.9",
+  "name": "Tetanus toxoid",
+  "ingredients": [
+   "Tetanus toxoid"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "19.4.1",
+  "name": "Rabies vaccine",
+  "ingredients": [
+   "Rabies vaccine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "20.1",
+  "name": "Alprostadil",
+  "ingredients": [
+   "Alprostadil"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 0.5 mg/mL"
+  ]
+ },
+ {
+  "code": "20.2",
+  "name": "Caffeine",
+  "ingredients": [
+   "Caffeine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Oral liquid 20 mg/mL Injection 20 mg/mL"
+  ]
+ },
+ {
+  "code": "20.3",
+  "name": "Surfactant",
+  "ingredients": [
+   "Surfactant"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Suspension for intratracheal instillation (As licensed)"
+  ]
+ },
+ {
+  "code": "21.1.1",
+  "name": "Acyclovir",
+  "ingredients": [
+   "Acyclovir"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Ointment 3%"
+  ]
+ },
+ {
+  "code": "21.1.2",
+  "name": "Ciprofloxacin",
+  "ingredients": [
+   "Ciprofloxacin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 0.3% Ointment 0.3%"
+  ]
+ },
+ {
+  "code": "21.1.3",
+  "name": "Natamycin",
+  "ingredients": [
+   "Natamycin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 5 %"
+  ]
+ },
+ {
+  "code": "21.1.4",
+  "name": "Povidone iodine",
+  "ingredients": [
+   "Povidone iodine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 5 %"
+  ]
+ },
+ {
+  "code": "21.2.1",
+  "name": "Prednisolone",
+  "ingredients": [
+   "Prednisolone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 1 %"
+  ]
+ },
+ {
+  "code": "21.3.1",
+  "name": "Proparacaine",
+  "ingredients": [
+   "Proparacaine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 0.5 %"
+  ]
+ },
+ {
+  "code": "21.4.1",
+  "name": "Acetazolamide",
+  "ingredients": [
+   "Acetazolamide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 250 mg"
+  ]
+ },
+ {
+  "code": "21.4.2",
+  "name": "Latanoprost",
+  "ingredients": [
+   "Latanoprost"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 0.005 %"
+  ]
+ },
+ {
+  "code": "21.4.3",
+  "name": "Pilocarpine",
+  "ingredients": [
+   "Pilocarpine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 2 % Drops 4 %"
+  ]
+ },
+ {
+  "code": "21.4.4",
+  "name": "Timolol",
+  "ingredients": [
+   "Timolol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 0.25 % Drops 0.5 %"
+  ]
+ },
+ {
+  "code": "21.5.1",
+  "name": "Atropine",
+  "ingredients": [
+   "Atropine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 1% Ointment 1%"
+  ]
+ },
+ {
+  "code": "21.5.2",
+  "name": "Homatropine",
+  "ingredients": [
+   "Homatropine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 2%"
+  ]
+ },
+ {
+  "code": "21.5.3",
+  "name": "Phenylephrine",
+  "ingredients": [
+   "Phenylephrine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 5 % Drops 10 %"
+  ]
+ },
+ {
+  "code": "21.5.4",
+  "name": "Tropicamide",
+  "ingredients": [
+   "Tropicamide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 1 %"
+  ]
+ },
+ {
+  "code": "21.6.1",
+  "name": "Carboxymethyl cellulose",
+  "ingredients": [
+   "Carboxymethyl cellulose"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Drops 0.5% Drops 1%"
+  ]
+ },
+ {
+  "code": "21.6.2",
+  "name": "Hydroxypropyl methylcellulose",
+  "ingredients": [
+   "Hydroxypropyl methylcellulose"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Injection 2%"
+  ]
+ },
+ {
+  "code": "22.1.1",
+  "name": "Dinoprostone",
+  "ingredients": [
+   "Dinoprostone"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.5 mg Gel 0.5 mg"
+  ]
+ },
+ {
+  "code": "22.1.2",
+  "name": "Methylergometrine",
+  "ingredients": [
+   "Methylergometrine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.125 mg Injection 0.2 mg/mL"
+  ]
+ },
+ {
+  "code": "22.1.3",
+  "name": "Mifepristone",
+  "ingredients": [
+   "Mifepristone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg"
+  ]
+ },
+ {
+  "code": "22.1.4",
+  "name": "Misoprostol",
+  "ingredients": [
+   "Misoprostol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mcg Tablet 200 mcg"
+  ]
+ },
+ {
+  "code": "22.1.5",
+  "name": "Oxytocin",
+  "ingredients": [
+   "Oxytocin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 5 IU/mL Injection 10 IU/mL"
+  ]
+ },
+ {
+  "code": "22.2.1",
+  "name": "Betamethasone",
+  "ingredients": [
+   "Betamethasone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 4 mg/mL"
+  ]
+ },
+ {
+  "code": "22.2.2",
+  "name": "Nifedipine",
+  "ingredients": [
+   "Nifedipine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg"
+  ]
+ },
+ {
+  "code": "23.1.1",
+  "name": "Clozapine",
+  "ingredients": [
+   "Clozapine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Tablet 25 mg",
+   "Tablet 50 mg",
+   "Tablet 100 mg"
+  ]
+ },
+ {
+  "code": "23.1.2",
+  "name": "Fluphenazine",
+  "ingredients": [
+   "Fluphenazine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 25 mg/mL"
+  ]
+ },
+ {
+  "code": "23.1.3",
+  "name": "Haloperidol",
+  "ingredients": [
+   "Haloperidol"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2 mg",
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Tablet 20 mg",
+   "Oral liquid 2 mg/5 mL",
+   "Injection 5 mg/mL"
+  ]
+ },
+ {
+  "code": "23.1.4",
+  "name": "Risperidone",
+  "ingredients": [
+   "Risperidone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 1 mg",
+   "Tablet 2 mg",
+   "Tablet 4 mg",
+   "Oral liquid 1 mg/mL",
+   "Injection (Long acting) 25 mg",
+   "Injection (Long acting) 37.5 mg"
+  ]
+ },
+ {
+  "code": "23.2.1.1",
+  "name": "Amitriptyline",
+  "ingredients": [
+   "Amitriptyline"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg",
+   "Tablet 25 mg",
+   "Tablet 50 mg",
+   "Tablet 75 mg"
+  ]
+ },
+ {
+  "code": "23.2.1.2",
+  "name": "Escitalopram",
+  "ingredients": [
+   "Escitalopram"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Tablet 20 mg"
+  ]
+ },
+ {
+  "code": "23.2.1.3",
+  "name": "Fluoxetine",
+  "ingredients": [
+   "Fluoxetine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 10 mg",
+   "Capsule 20 mg",
+   "Capsule 40 mg",
+   "Capsule 60 mg"
+  ]
+ },
+ {
+  "code": "23.2.2.1",
+  "name": "Lithium",
+  "ingredients": [
+   "Lithium"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 300 mg"
+  ]
+ },
+ {
+  "code": "23.2.2.2",
+  "name": "Sodium valproate",
+  "ingredients": [
+   "Sodium valproate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 200 mg",
+   "Tablet 300 mg",
+   "Tablet 500 mg",
+   "Modified Release -",
+   "Tablet 300 mg",
+   "Tablet 500 mg"
+  ]
+ },
+ {
+  "code": "23.2.2.3",
+  "name": "Carbamazepine",
+  "ingredients": [
+   "Carbamazepine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg",
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Modified Release -",
+   "Tablet 200 mg",
+   "Tablet 400 mg",
+   "Oral liquid 100 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "23.3.1",
+  "name": "Clonazepam",
+  "ingredients": [
+   "Clonazepam"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.25 mg",
+   "Tablet 0.5 mg",
+   "Tablet 1 mg"
+  ]
+ },
+ {
+  "code": "23.3.2",
+  "name": "Zolpidem",
+  "ingredients": [
+   "Zolpidem"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 5 mg Tablet 10 mg"
+  ]
+ },
+ {
+  "code": "23.4.1",
+  "name": "Clomipramine",
+  "ingredients": [
+   "Clomipramine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 10 mg",
+   "Capsule 25 mg",
+   "Capsule 75 mg"
+  ]
+ },
+ {
+  "code": "23.4.2",
+  "name": "Fluoxetine",
+  "ingredients": [
+   "Fluoxetine"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 10 mg",
+   "Capsule 20 mg",
+   "Capsule 40 mg",
+   "Capsule 60 mg"
+  ]
+ },
+ {
+  "code": "23.5.1",
+  "name": "Buprenorphine",
+  "ingredients": [
+   "Buprenorphine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet (Sub-lingual) 0.4 mg"
+  ]
+ },
+ {
+  "code": "23.5.2",
+  "name": "Buprenorphine + Naloxone",
+  "ingredients": [
+   "Buprenorphine",
+   "Naloxone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet (Sub-lingual) 0.4 mg (A)",
+   "Tablet (Sub-lingual) 2 mg (A) +"
+  ]
+ },
+ {
+  "code": "24.1.1",
+  "name": "Budesonide",
+  "ingredients": [
+   "Budesonide"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Inhalation (MDI/DPI) 100",
+   "Inhalation (MDI/DPI) 200"
+  ]
+ },
+ {
+  "code": "24.1.2",
+  "name": "Budesonide + Formoterol",
+  "ingredients": [
+   "Budesonide",
+   "Formoterol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Inhalation (MDI/DPI) 100 mcg",
+   "Inhalation (MDI/DPI) 200 mcg",
+   "Inhalation (MDI/DPI) 400 mcg"
+  ]
+ },
+ {
+  "code": "24.1.3",
+  "name": "Hydrocortisone",
+  "ingredients": [
+   "Hydrocortisone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Powder for Injection 100 mg Powder for Injection 200 mg"
+  ]
+ },
+ {
+  "code": "24.1.4",
+  "name": "Ipratropium",
+  "ingredients": [
+   "Ipratropium"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Inhalation (MDI/DPI) 20"
+  ]
+ },
+ {
+  "code": "24.1.5",
+  "name": "Montelukast",
+  "ingredients": [
+   "Montelukast"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 4 mg",
+   "Tablet 5 mg",
+   "Tablet 10 mg"
+  ]
+ },
+ {
+  "code": "24.1.6",
+  "name": "Salbutamol",
+  "ingredients": [
+   "Salbutamol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 2 mg",
+   "Tablet 4 mg",
+   "Oral liquid 2 mg/5 mL",
+   "Inhalation (MDI/DPI*) 100"
+  ]
+ },
+ {
+  "code": "24.1.7",
+  "name": "Tiotropium",
+  "ingredients": [
+   "Tiotropium"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Inhalation (MDI) 9 mcg/dose Inhalation (DPI) 18 mcg/dose",
+   "Solutions correcting Water, Electrolyte disturbances"
+  ]
+ },
+ {
+  "code": "25.1.1",
+  "name": "Glucose",
+  "ingredients": [
+   "Glucose"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 5 %",
+   "Injection 10 %",
+   "Injection 25 %",
+   "Injection 50 %"
+  ]
+ },
+ {
+  "code": "25.1.2",
+  "name": "Glucose + Sodium chloride",
+  "ingredients": [
+   "Glucose",
+   "Sodium chloride"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 5% (A) + 0.9 % (B)"
+  ]
+ },
+ {
+  "code": "25.1.3",
+  "name": "Oral rehydration salts",
+  "ingredients": [
+   "Oral rehydration salts"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed"
+  ]
+ },
+ {
+  "code": "25.1.5",
+  "name": "Ringer lactate",
+  "ingredients": [
+   "Ringer lactate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection (as per IP)"
+  ]
+ },
+ {
+  "code": "25.1.6",
+  "name": "Sodium bicarbonate",
+  "ingredients": [
+   "Sodium bicarbonate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection (as per IP)"
+  ]
+ },
+ {
+  "code": "25.2.1",
+  "name": "Water for Injection",
+  "ingredients": [
+   "Water for Injection"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection"
+  ]
+ },
+ {
+  "code": "26.1",
+  "name": "Ascorbic acid (Vitamin C)",
+  "ingredients": [
+   "Ascorbic acid (Vitamin C)"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg Tablet 500 mg"
+  ]
+ },
+ {
+  "code": "26.2",
+  "name": "Calcium carbonate",
+  "ingredients": [
+   "Calcium carbonate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 625 mg (equivalent to",
+   "Tablet 1250 mg (equivalent to"
+  ]
+ },
+ {
+  "code": "26.3",
+  "name": "Calcium gluconate",
+  "ingredients": [
+   "Calcium gluconate"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 100 mg/mL"
+  ]
+ },
+ {
+  "code": "26.4",
+  "name": "Cholecalciferol",
+  "ingredients": [
+   "Cholecalciferol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Oral liquid 400 IU/mL"
+  ]
+ },
+ {
+  "code": "26.5",
+  "name": "Pyridoxine",
+  "ingredients": [
+   "Pyridoxine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg",
+   "Tablet 50 mg",
+   "Tablet 100 mg"
+  ]
+ },
+ {
+  "code": "26.6",
+  "name": "Riboflavin",
+  "ingredients": [
+   "Riboflavin"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 10 mg"
+  ]
+ },
+ {
+  "code": "26.7",
+  "name": "Thiamine",
+  "ingredients": [
+   "Thiamine"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 100 mg Injection 100 mg/mL"
+  ]
+ },
+ {
+  "code": "26.8",
+  "name": "Vitamin A",
+  "ingredients": [
+   "Vitamin A"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule/Tablet 50000 IU",
+   "Oral liquid 100000 IU/mL",
+   "Injection 50000 IU/mL"
+  ]
+ },
+ {
+  "code": "27.1",
+  "name": "Dexamethasone",
+  "ingredients": [
+   "Dexamethasone"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 0.5 mg",
+   "Tablet 2 mg",
+   "Tablet 4 mg",
+   "Oral liquid 0.5 mg/5 mL (p)",
+   "Injection 4 mg/mL"
+  ]
+ },
+ {
+  "code": "27.2",
+  "name": "Enoxaparin",
+  "ingredients": [
+   "Enoxaparin"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 40 mg/ 0.4 mL Injection 60 mg/ 0.6 mL"
+  ]
+ },
+ {
+  "code": "27.3",
+  "name": "Methylprednisolone",
+  "ingredients": [
+   "Methylprednisolone"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Injection 40 mg/mL"
+  ]
+ },
+ {
+  "code": "27.4",
+  "name": "Paracetamol",
+  "ingredients": [
+   "Paracetamol"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Tablet 500 mg",
+   "Tablet 650 mg",
+   "Oral liquid 120 mg/5 mL (p)",
+   "Oral Liquid 125 mg/5 mL (p)",
+   "Oral Liquid 250 mg/5 mL (p)"
+  ]
+ },
+ {
+  "code": "27.5",
+  "name": "Oxygen",
+  "ingredients": [
+   "Oxygen"
+  ],
+  "levels": [
+   "P",
+   "S",
+   "T"
+  ],
+  "forms": [
+   "As licensed for medical purpose",
+   "Powder for Injection 500 mg (as",
+   "Powder for Injection 1000 mg",
+   "Tablet 500 mg",
+   "Syrup 125 mg/ 5 mL (p)",
+   "Injection 1500 mg",
+   "Injection 100 mg/mL",
+   "Injection 250 mg/mL",
+   "Injection 500 mg/mL",
+   "Capsule 100 mg",
+   "Capsule 200 mg",
+   "Oral liquid 10 mg/mL",
+   "Tablet 450 mg",
+   "Powder for oral solution 50",
+   "Ear, Nose and Throatmedicines",
+   "Tablet (Sub-lingual) 0.4 mg (A) +",
+   "Tablet (Sub-lingual) 2 mg (A) +",
+   "Tablet 4 mg",
+   "Tablet 5 mg",
+   "Tablet 10 mg",
+   "Solutions correcting Water, Electrolyte disturbances",
+   "Tablet 4 mg",
+   "Oral liquid 2 mg/5 ml",
+   "Injection 50 mg/ml",
+   "Powder for Injection 500 mg",
+   "Powder for Injection 750 mg",
+   "Powder for Injection 1 g"
+  ]
+ },
+ {
+  "code": "6.4.2.1",
+  "name": "Ganciclovir",
+  "ingredients": [
+   "Ganciclovir"
+  ],
+  "levels": [
+   "S",
+   "T"
+  ],
+  "forms": [
+   "Capsule 250 mg",
+   "Powder for Injection 500",
+   "Dispersible Tablet 30mg",
+   "Tablet 150mg (A) + 200mg",
+   "Dispersible Tablet 6 mg (A)",
+   "Tablet 30 mg (A) + 150 mg",
+   "Injection 80 mcg",
+   "Injection 100 mcg",
+   "Injection 120 mcg",
+   "Tablet 500 mg"
+  ]
+ },
+ {
+  "code": "8.1.30",
+  "name": "Procarbazine",
+  "ingredients": [
+   "Procarbazine"
+  ],
+  "levels": [
+   "T"
+  ],
+  "forms": [
+   "Capsule 50 mg",
+   "Tablet 150 mg",
+   "Oral liquid 75 mg/5 mL",
+   "Injection 25 mg/mL",
+   "Tablet 0.01 mg",
+   "Tablet 0.05 mg",
+   "Oral poliomyelitis vaccine, 70",
+   "Oral rehydration salts, 62, 80"
+  ]
+ }
+]
