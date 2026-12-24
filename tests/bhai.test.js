@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { intent, readName } from '../web/bhai.js';
+
+test('Bhai routes mixed-language questions and prioritizes clinical boundaries', () => {
+  for (const q of ['डोस किती?', 'how many tablets', 'is it safe?', 'खुराक', 'price and dose']) assert.equal(intent(q), 'advice');
+  for (const q of ['किंमत', 'daam', 'MRP', 'कीमत']) assert.equal(intent(q), 'price');
+  assert.equal(intent('batch B95Y032'), 'batch');
+  assert.equal(intent('source?'), 'source');
+  assert.equal(intent('Mefenamic Acid + Paracetamol'), 'check');
+});
+test('spelling lookup accepts names but rejects brands and provider failures', async () => {
+  const send = data => async (path, options) => {
+    assert.equal(path, '/api/read-label');
+    assert.deepEqual(JSON.parse(options.body), {text:'nimesulid'});
+    return Response.json(data);
+  };
+  assert.deepEqual(await readName('nimesulid',send({ok:true,names:['Nimesulide']})),['Nimesulide']);
+  for (const data of [{ok:false},{ok:true,names:['x'],brand:'x'},{ok:true,names:[null]}])
+    assert.deepEqual(await readName('nimesulid',send(data)),[]);
+  assert.deepEqual(await readName('nimesulid',async()=>{throw Error('offline')}),[]);
+  assert.deepEqual(await readName('nimesulid',async()=>new Response(null,{status:429})),[]);
+});
+test('numbers and email addresses stay out of spelling lookup', async () => {
+  let calls = 0;
+  for (const text of ['1234567890','someone@example.com']) await readName(text,()=>{calls++});
+  assert.equal(calls,0);
+});
