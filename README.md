@@ -217,12 +217,30 @@ The app runs with **no keys at all**: every verdict comes from the bundled data,
 
 **Neon.** `npm i -g neon`, then `neon deploy --env .env.local`, which provisions `neon.ts` and writes the Neon variables, then `npm run db:seed`.
 
-**SMS line** (about 10 minutes):
-1. Install SMS Gateway for Android on a spare phone, switch on **Cloud Server**, and tap **Start Service**.
-2. Add `SMS_GATEWAY_USER`, `SMS_GATEWAY_PASS` and `SMS_WEBHOOK_KEY` (Settings → Webhooks → Signing Key) in Vercel.
-3. Register the webhook once:
-   `curl -X POST -u USER:PASS -H "Content-Type: application/json" -d '{"url":"https://<your-deployment>/api/sms","event":"sms:received"}' https://api.sms-gate.app/3rdparty/v1/webhooks`
-4. Text `hi` to that phone from another phone.
+**SMS line** (about 15 minutes; this is how the live line was set up):
+1. On a spare Android phone with a SIM, install [SMS Gateway for Android](https://github.com/capcom6/android-sms-gateway). Allow its SMS permission (phone Settings → Apps → SMS Gateway → Permissions → SMS → Allow; on some phones first ⋮ → *Allow restricted settings*), and set its battery use to *Unrestricted*.
+2. In the app, switch on **Cloud server** and tap **Start service**. The Home screen now shows a **Username** and **Password**: use exactly these, not ones you make up. The **Signing Key** is under Settings → Webhooks.
+3. In Vercel → Settings → Environment Variables (Production), add `SMS_GATEWAY_USER`, `SMS_GATEWAY_PASS` and `SMS_WEBHOOK_KEY` with those three values. Then redeploy the **latest** commit (a redeploy of an older deployment rebuilds old code).
+4. Register the webhook once. In PowerShell (the login box keeps the password out of your history):
+   ```powershell
+   $c = Get-Credential -Message "SMS Gateway username and password"
+   $h = @{Authorization = 'Basic ' + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes($c.UserName + ':' + $c.GetNetworkCredential().Password))}
+   Invoke-RestMethod -Method Post -Uri https://api.sms-gate.app/3rdparty/v1/webhooks -Headers $h -ContentType 'application/json' -Body '{"url":"https://<your-deployment>/api/sms","event":"sms:received"}'
+   ```
+   It prints an `id`. To list what is registered: `ConvertTo-Json -InputObject (Invoke-RestMethod -Uri https://api.sms-gate.app/3rdparty/v1/webhooks -Headers $h)` (`[]` means nothing).
+5. In the app, tap **Stop service**, then **Start service**, so it picks up the webhook.
+6. From another phone, text `Dolo 650` to the gateway's number. The reply starts `Dolo 650 = paracetamol (NPPA)`, in Marathi by default (add `hindi` or `english` to switch).
+
+**If no reply comes,** the function logs (Vercel → Logs, filter `/api/sms`) say where it stops. They hold counts only, never a phone number or message text:
+
+| Log line | Meaning |
+|---|---|
+| nothing for `/api/sms` | The text never left the gateway phone: webhook not registered, service not restarted, or SMS permission off |
+| `sms: bad signature …` | `SMS_WEBHOOK_KEY` doesn't match the app's Signing Key |
+| `sms: received 1` then `sms send failed 401` | `SMS_GATEWAY_USER` / `SMS_GATEWAY_PASS` are wrong |
+| `sms: received 1` then `sms: reply sent` | Working |
+
+`/api/sms` answers `503 not configured` until all three variables are set, and `403` to anything not signed by the gateway. Keep the gateway phone charged and online with the service running; each reply uses one SMS from its SIM, and each number gets at most 10 replies an hour.
 
 **Rebuild the data** (only after downloading new notices into `data/raw/`):
 ```powershell
@@ -319,7 +337,7 @@ All official, all Indian. Each file is an unchanged copy, with its source URL an
 | Voice in and voice out | ✅ Real (Chrome on Android; voice input needs a connection) |
 | Offline mode | ✅ Real |
 | Neon database, data API, live counter, public PDFs | ✅ Real |
-| SMS line | ✅ Code real and tested; needs a spare Android phone set up as above to go live |
+| SMS line | ✅ Live: tested end to end on 25 Dec 2026 (text in, verdict SMS back). Replies only while the gateway phone is on and online |
 | My medicines | ✅ Real, stored only on the phone; re-checked when the app opens (no push notifications) |
 | WhatsApp | ❌ Not included: Meta locked the business portfolio (error 131031), so there is no live WhatsApp number. The SMS line covers every phone instead, and the paused webhook stays in git history |
 
