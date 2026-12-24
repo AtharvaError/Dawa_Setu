@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { transformHtml, faq, llms } from '../scripts/seo.mjs';
+import { transformHtml, faq, llms, dataDates } from '../scripts/seo.mjs';
 
 test('index.html carries its text, FAQ and valid structured data before any script runs', () => {
   const html = transformHtml(fs.readFileSync(new URL('../web/index.html', import.meta.url), 'utf8'));
@@ -16,4 +16,11 @@ test('index.html carries its text, FAQ and valid structured data before any scri
 test('FAQ verdicts are the matcher\'s own, and llms.txt repeats them', () => {
   assert.deepEqual(faq().map(f => f.level), ['banned', 'banned', 'restricted', 'restricted', 'clear', 'how']);
   assert.ok(faq().every(f => llms().includes(f.a)));
+});
+
+test('every verdict can say how fresh the lists are', () => {
+  const { lists, alerts } = dataDates();
+  assert.match(lists, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(alerts, /^\d{4}-(0[1-9]|1[0-2])$/);
+  assert.ok(alerts <= lists.slice(0, 7), 'an alert month after the download date');
 });

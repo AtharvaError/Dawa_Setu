@@ -83,6 +83,10 @@ function altCard(ingredients) {
     </div>`).join('')}</div>`;
 }
 
+// How fresh the answer is, on every verdict: when the lists were downloaded and the newest batch-alert month (set at build).
+const DATES = __DATA_DATES__;
+const asOf = () => `<p class="small">🗓 ${fmt(t('listsAsOf'), { d: ddmmyyyy(DATES.lists) })} · ${fmt(t('alertsUpTo'), { m: new Date(DATES.alerts + '-15').toLocaleDateString(VOICE_LANG[lang] + '-u-nu-latn', { month: 'long', year: 'numeric' }) })}</p>`;
+
 let current = null; // the medicine on screen, for "save"
 function renderCombo(ingredients, form, brand) {
   const r = m.checkCombo(ingredients, form);
@@ -113,7 +117,7 @@ function renderCombo(ingredients, form, brand) {
     </div>`).join('');
   const qr = brand && m.h2Check(brand);
   return ask + `<div class="result ${r.level}">${speakBtn(r.level)}<h3>${t(r.level)}</h3><p>${t('say_' + r.level)}</p>
-      <p class="small">${t('youTyped')}: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}${r.unknown?.length ? ` · ${t('notKnown')}: ${esc(r.unknown.join(', '))}` : ''}</p>
+      <p class="small">${t('youTyped')}: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}${r.unknown?.length ? ` · ${t('notKnown')}: ${esc(r.unknown.join(', '))}` : ''}</p>${asOf()}
       ${hits}${r.level === 'banned' ? nextSteps() : ''}${pharma}${back}${save}</div>
     ${qr ? `<div class="result info"><h3>${t('h2Title')}: ${esc(qr.brand)}</h3><p>${t('h2Say')}</p>
       <p class="small">${esc(qr.notice)} · ${ddmmyyyy(qr.date)}</p></div>` : ''}
@@ -126,7 +130,7 @@ function renderBatch(batch, maker) {
   // Show the strongest alert first; the heading names it (fake / failed test) only when the maker matches.
   const hits = [...r.hits].sort((a, b) => (b.makerMatch === true) - (a.makerMatch === true) || (b.alert.type === 'spurious') - (a.alert.type === 'spurious'));
   const kind = r.level === 'alert' ? hits[0].alert.type : r.level;
-  return `<div class="result ${r.level === 'alert' ? 'banned' : r.level}">${speakBtn(kind)}<h3>${t(kind)}</h3><p>${t('say_' + kind)}</p>
+  return `<div class="result ${r.level === 'alert' ? 'banned' : r.level}">${speakBtn(kind)}<h3>${t(kind)}</h3><p>${t('say_' + kind)}</p>${asOf()}
     ${hits.slice(0, 5).map(({ alert: a }) => `<div class="hit"><b>${esc(a.product)}</b>
       Batch ${esc(a.batch)} · ${t(a.type)}<br>
       ${t('maker')}: ${esc(a.maker)}<br>
@@ -137,7 +141,7 @@ function renderBatch(batch, maker) {
 
 // The blister strip: four pockets, one open tool at a time.
 function openPanel(id) {
-  document.querySelectorAll('.pocket').forEach(p => p.setAttribute('aria-selected', p.dataset.panel === id));
+  document.querySelectorAll('.pocket').forEach(p => p.setAttribute('aria-pressed', p.dataset.panel === id));
   document.querySelectorAll('.panel').forEach(f => { f.hidden = f.id !== id; });
 }
 document.querySelectorAll('.pocket').forEach(p => p.addEventListener('click', () => {
@@ -208,6 +212,7 @@ async function addShots(e) {
   renderShots();
   readShots();
 }
+document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => $('#' + b.dataset.pick).click()));
 $('#pic').addEventListener('change', addShots);
 $('#gal').addEventListener('change', addShots);
 $('#shots').addEventListener('click', e => {
@@ -336,7 +341,7 @@ function renderClaim({ names = [], claim, summary }) {
     else [cls, head, body] = ['clear', t('claimNoBan'), fmt(t('say_claimNoBan'), { n })];
     count('msg', cls, a.known ? [n] : []);
     const share = `${head}: ${n}\n${body}\n${list.map(r => `• ${r.text} (${r.notice}, ${ddmmyyyy(r.date)})`).join('\n')}\n${t('fixSource')}`;
-    return `<div class="result ${cls}">${sayBtn(head + '. ' + body)}<h3>${esc(head)}: ${esc(n)}</h3><p>${esc(body)}</p>
+    return `<div class="result ${cls}">${sayBtn(head + '. ' + body)}<h3>${esc(head)}: ${esc(n)}</h3><p>${esc(body)}</p>${asOf()}
       ${list.length ? `<b>${cls === 'close' ? t('combosEg') : ''}</b>` : ''}
       ${list.map(r => `<div class="hit"><b>${esc(r.text)}</b>${esc(r.notice)} · ${ddmmyyyy(r.date)} · <a href="${RAW + r.source}" target="_blank" rel="noopener">${t('readNotice')}</a>
         ${r.condition ? `<div><b>${t('condition')}:</b> ${esc(r.condition)}</div>` : ''}</div>`).join('')}

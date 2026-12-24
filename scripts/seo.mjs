@@ -10,6 +10,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const short = s => s.length > 170 ? s.slice(0, 170).replace(/\s+\S*$/, '') + '…' : s;
 const dmy = d => d.split('-').reverse().join('.');
 
+// How fresh the data is: the download date in data/SOURCES.md and the newest month in the batch alerts.
+export function dataDates() {
+  const M = 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC', mm = s => String(M.indexOf(s.toUpperCase()) / 3 + 1).padStart(2, '0');
+  const [, d, mon, y] = fs.readFileSync(new URL('../data/SOURCES.md', import.meta.url), 'utf8').match(/downloaded (\d{1,2}) (\w{3}) (\d{4})/);
+  const alerts = j('alerts.json').map(a => /^([A-Za-z]{3})-(\d{4})$/.exec(a.month)).filter(Boolean).map(([, m, yy]) => `${yy}-${mm(m)}`).sort().at(-1);
+  return { lists: `${y}-${mm(mon)}-${d.padStart(2, '0')}`, alerts };
+}
+
 // Questions people actually ask; the answers come from the lists.
 const ASK = [
   { names: ['nimesulide', 'paracetamol'], form: 'dispersible tablets', q: 'Is Nimesulide + Paracetamol banned in India?' },
@@ -60,6 +68,7 @@ export const llms = () => `# Dawa Setu (दवा सेतू)
 - Sources: CDSCO banned-drug list and Section 26A gazettes (1983-2026), CDSCO monthly not-of-standard-quality and spurious-drug alerts, Schedule H2, NLEM 2022, PMBI Jan Aushadhi price list.
 - How a verdict is made: an AI only reads the text on the pack or fixes spelling; the verdict comes from matching ingredients against the lists, and every answer cites the government order. Unknown names get "not sure", never "safe".
 - It does not give dose or treatment advice.
+- Data freshness: lists downloaded ${dataDates().lists}; newest batch alert month ${dataDates().alerts}.
 
 ## Common questions (answers generated from the lists at build time)
 

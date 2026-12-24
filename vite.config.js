@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { loadEnv } from 'vite';
-import { transformHtml, llms } from './scripts/seo.mjs';
+import { transformHtml, llms, dataDates } from './scripts/seo.mjs';
 
 // Dev only: serve api/*.js (Vercel web handlers) from the Vite server, reading keys from .env.local (never committed).
 const api = {
@@ -33,5 +33,5 @@ const seo = {
 
 export default ({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
-  return { root: 'web', build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: { main: 'web/index.html', impact: 'web/impact.html' } } }, plugins: [api, seo] };
+  return { root: 'web', build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: { main: 'web/index.html', impact: 'web/impact.html' } } }, plugins: [api, seo], define: { __DATA_DATES__: JSON.stringify(dataDates()) } };
 };
