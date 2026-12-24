@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b5d3b">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
   <title>Dawa Setu</title>
   <style>
     :root { --ink: #1b1b1b; --muted: #5a5a5a; --line: #d9d9d9; --brand: #0b5d3b;
@@ -38,6 +40,11 @@
     a { color: var(--brand); }
     .photo-btn { display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .note { background: #fff; border: 1px dashed #888; border-radius: 8px; padding: 10px; margin: 0 0 14px; font-size: 16px; }
+    .row { display: flex; gap: 8px; }
+    .mic { flex: 0 0 52px; font-size: 24px; border: 1px solid #b9b9b9; border-radius: 8px; background: #fff; }
+    .mic.on { background: var(--red-bg); border-color: var(--red); }
+    .speak { float: right; font: inherit; font-size: 15px; padding: 4px 10px; border: 1px solid rgba(0,0,0,.25); border-radius: 6px; background: #fff; }
+    .offline { background: #333; color: #fff; text-align: center; font-size: 15px; padding: 6px; border-radius: 6px; margin-bottom: 10px; }
     footer { font-size: 14px; color: var(--muted); text-align: center; }
   </style>
 </head>
@@ -50,6 +57,7 @@
       </div>
     </header>
     <p class="tag" data-t="tagline"></p>
+    <p class="offline" id="offline" hidden data-t="offline"></p>
 
     <form id="photo">
       <h2 data-t="photoTitle"></h2>
@@ -61,7 +69,11 @@
     <form id="combo">
       <h2 data-t="comboTitle"></h2>
       <label for="ing" data-t="ingLabel"></label>
-      <input id="ing" name="ing" autocomplete="off" placeholder="Nimesulide + Paracetamol" required>
+      <div class="row">
+        <input id="ing" name="ing" autocomplete="off" placeholder="Nimesulide + Paracetamol" required>
+        <button type="button" id="mic" class="mic" hidden aria-label="Speak">🎤</button>
+      </div>
+      <p class="small" id="micHint" hidden data-t="micHint"></p>
       <label for="form" data-t="formLabel"></label>
       <input id="form" name="form" autocomplete="off" placeholder="Tablet / Syrup">
       <label for="brand" data-t="brandLabel"></label>

@@ -40,6 +40,8 @@ const T = {
     aiRead: 'AI ने पाकिटावरचे शब्द वाचले. ते तुमच्या पाकिटाशी जुळतात का ते पाहा; चूक असल्यास वर दुरुस्त करून पुन्हा तपासा. निर्णय सरकारी यादीवरून आहे, AI चा नाही.',
     ocrRead: 'इंटरनेट/AI उपलब्ध नसल्याने फोनवरच शब्द वाचले. हे कमी अचूक असू शकते; घटक नीट तपासा.',
     blurry: 'फोटो स्पष्ट नाही. उजेडात, जवळून पुन्हा फोटो घ्या किंवा घटक हाताने लिहा.', photoFail: 'फोटो वाचता आला नाही. घटक हाताने लिहा.',
+    micHint: 'औषधांची नावे इंग्रजीत बोला, उदा. “Nimesulide Paracetamol”.', listening: 'ऐकत आहे… बोला', speak: '🔊 ऐका',
+    offline: 'ऑफलाइन — सरकारी यादी फोनमध्येच आहे, तपासणी चालू राहील.',
     empty: 'घटकांची नावे लिहा.', loading: 'तपासत आहे…',
     privacy: 'आम्ही तुमचे नाव, फोटो किंवा माहिती साठवत नाही.', dataNote: 'माहिती: CDSCO, आरोग्य मंत्रालय राजपत्र, NLEM 2022, जन औषधी (२४ डिसेंबर २०२६ पर्यंत).',
   },
@@ -74,6 +76,8 @@ const T = {
     aiRead: 'AI ने पैक पर लिखा पढ़ा है। देखें कि यह आपके पैक से मिलता है; गलती हो तो ऊपर ठीक करके फिर जाँचें। फ़ैसला सरकारी सूची से है, AI से नहीं।',
     ocrRead: 'इंटरनेट/AI नहीं मिला, इसलिए फ़ोन पर ही पढ़ा गया। यह कम सही हो सकता है; घटक ध्यान से जाँचें।',
     blurry: 'फ़ोटो साफ़ नहीं है। रोशनी में, पास से फिर फ़ोटो लें या घटक हाथ से लिखें।', photoFail: 'फ़ोटो पढ़ी नहीं जा सकी। घटक हाथ से लिखें।',
+    micHint: 'दवाओं के नाम अंग्रेज़ी में बोलें, जैसे “Nimesulide Paracetamol”.', listening: 'सुन रहे हैं… बोलिए', speak: '🔊 सुनें',
+    offline: 'ऑफ़लाइन — सरकारी सूची फ़ोन में ही है, जाँच चलती रहेगी।',
     empty: 'घटकों के नाम लिखें।', loading: 'जाँच रहे हैं…',
     privacy: 'हम आपका नाम, फ़ोटो या जानकारी सेव नहीं करते।', dataNote: 'स्रोत: CDSCO, स्वास्थ्य मंत्रालय राजपत्र, NLEM 2022, जन औषधि (24 दिसंबर 2026 तक)।',
   },
@@ -108,6 +112,8 @@ const T = {
     aiRead: 'AI read the text on the pack. Check it matches your pack; if anything is wrong, fix it above and check again. The verdict comes from the government lists, not from the AI.',
     ocrRead: 'No internet/AI, so the phone read the text itself. This can be less accurate; check the ingredients carefully.',
     blurry: 'The photo is not clear. Take it again closer, in good light, or type the ingredients.', photoFail: 'Could not read the photo. Please type the ingredients.',
+    micHint: 'Say the medicine names in English, e.g. “Nimesulide Paracetamol”.', listening: 'Listening… speak now', speak: '🔊 Listen',
+    offline: 'Offline — the government lists are on your phone, checks still work.',
     empty: 'Type the ingredient names.', loading: 'Checking…',
     privacy: 'We do not store your name, photos or details.', dataNote: 'Data: CDSCO, Health Ministry gazettes, NLEM 2022, Jan Aushadhi (up to 24 Dec 2026).',
   },
@@ -130,6 +136,17 @@ function setLang(l) {
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   if (last) last();
+}
+
+// Read the verdict aloud for people who find reading hard. Marathi falls back to a Hindi voice (same script) if the phone has none.
+const VOICE_LANG = { mr: 'mr-IN', hi: 'hi-IN', en: 'en-IN' };
+const speakBtn = key => 'speechSynthesis' in window ? `<button type="button" class="speak" data-speak="${key}">${t('speak')}</button>` : '';
+function say(key) {
+  const u = new SpeechSynthesisUtterance(`${t(key)}. ${t('say_' + key)}`);
+  const voices = speechSynthesis.getVoices();
+  const v = voices.find(v => v.lang.replace('_', '-').startsWith(VOICE_LANG[lang])) || (lang === 'mr' && voices.find(v => v.lang.startsWith('hi')));
+  u.lang = v?.lang || VOICE_LANG[lang]; if (v) u.voice = v;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
 
 const nextSteps = () => `
@@ -161,7 +178,7 @@ function renderCombo(ingredients, form, brand) {
       ${h.row.condition ? `<div><b>${t('condition')}:</b> ${esc(h.row.condition)}</div>` : ''}
     </div>`).join('');
   const qr = brand && m.h2Check(brand);
-  return `<div class="result ${r.level}"><h3>${t(r.level)}</h3><p>${t('say_' + r.level)}</p>
+  return `<div class="result ${r.level}">${speakBtn(r.level)}<h3>${t(r.level)}</h3><p>${t('say_' + r.level)}</p>
       <p class="small">${t('youTyped')}: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}</p>
       ${hits}${r.level === 'banned' ? nextSteps() : ''}</div>
     ${qr ? `<div class="result info"><h3>${t('h2Title')}: ${esc(qr.brand)}</h3><p>${t('h2Say')}</p>
@@ -174,7 +191,7 @@ function renderBatch(batch, maker) {
   // Show the strongest alert first; the heading names it (fake / failed test) only when the maker matches.
   const hits = [...r.hits].sort((a, b) => (b.makerMatch === true) - (a.makerMatch === true) || (b.alert.type === 'spurious') - (a.alert.type === 'spurious'));
   const kind = r.level === 'alert' ? hits[0].alert.type : r.level;
-  return `<div class="result ${r.level === 'alert' ? 'banned' : r.level}"><h3>${t(kind)}</h3><p>${t('say_' + kind)}</p>
+  return `<div class="result ${r.level === 'alert' ? 'banned' : r.level}">${speakBtn(kind)}<h3>${t(kind)}</h3><p>${t('say_' + kind)}</p>
     ${hits.slice(0, 5).map(({ alert: a }) => `<div class="hit"><b>${esc(a.product)}</b>
       Batch ${esc(a.batch)} · ${t(a.type)}<br>
       ${t('maker')}: ${esc(a.maker)}<br>
@@ -251,4 +268,30 @@ $('#batch').addEventListener('submit', async e => {
 });
 
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+$('#out').addEventListener('click', e => { const b = e.target.closest('[data-speak]'); if (b) say(b.dataset.speak); });
+
+// Voice input: drug names are printed in English, so listen in Indian English and pick known names out of what was said.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  $('#mic').hidden = false; $('#micHint').hidden = false;
+  $('#mic').addEventListener('click', () => {
+    const rec = new SR();
+    rec.lang = 'en-IN'; rec.interimResults = false; rec.maxAlternatives = 1;
+    const before = $('#ing').placeholder;
+    $('#mic').classList.add('on'); $('#ing').placeholder = t('listening');
+    rec.onresult = e => {
+      const said = e.results[0][0].transcript;
+      const found = m.readLabelText(said).ingredients;
+      $('#ing').value = found.length ? found.join(' + ') : said;
+    };
+    rec.onend = () => { $('#mic').classList.remove('on'); $('#ing').placeholder = before; };
+    rec.start();
+  });
+}
+
+// Offline: the service worker keeps the app and the government lists on the phone after the first visit.
+if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js');
+const netState = () => { $('#offline').hidden = navigator.onLine; };
+addEventListener('online', netState); addEventListener('offline', netState); netState();
+
 setLang(lang);

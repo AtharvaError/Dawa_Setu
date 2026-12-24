@@ -99,3 +99,6 @@ test('OCR fallback pulls ingredients, batch and maker from raw label text', () =
   assert.match(r.manufacturer, /^Acme Labs/);
   assert.equal(m.checkCombo(r.ingredients, r.form).level, 'banned'); // dispersible tablets: S.O. 2394(E)
 });
+test('voice transcript (no punctuation) still yields the ingredient list', () => {
+  assert.deepEqual(m.readLabelText('aceclofenac paracetamol and rabeprazole tablet').ingredients.sort(), ['aceclofenac', 'paracetamol', 'rabeprazole']);
+});
