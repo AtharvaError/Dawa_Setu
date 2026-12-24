@@ -165,5 +165,21 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
   return { norm, checkCombo, checkBatch, h2Check, alternatives, readLabelText, aboutIngredient };
 }
 
+// A forwarded message about one medicine: the lists decide, whatever the message claims. The claim only picks the heading,
+// so a forward calling a banned medicine "safe now" or "ban lifted" still shows the ban and its order.
+// a: aboutIngredient(name); level: checkCombo([name]).level, the name box's own verdict (banned / restricted / stayed).
+// Returns string keys for shared/strings.js and the list rows to cite.
+export function judgeClaim(a, claim, level) {
+  if (!a.known) return { cls: 'unsure', head: 'unsure', body: 'say_unsure', list: [] };
+  if (a.alone && level !== 'banned') return { cls: level, head: level, body: 'say_' + level, list: [a.alone] };
+  if (a.alone) return claim === 'banned' ? { cls: 'banned', head: 'claimTrue', body: 'say_claimTrue', list: [a.alone] }
+    : claim === 'safe' ? { cls: 'banned', head: 'claimStillBanned', body: 'say_claimStillBanned', list: [a.alone] }
+    : { cls: 'banned', head: 'banned', body: 'say_banned', list: [a.alone] };
+  if (a.combos.length) return { cls: 'close', head: ['banned', 'safe'].includes(claim) ? 'claimMisleading' : 'claimCombos', body: 'say_claimMisleading', list: a.combos.slice(0, 3) };
+  if (claim === 'banned') return { cls: 'clear', head: 'claimNoBan', body: 'say_claimNoBan', list: [] };
+  if (claim === 'safe') return { cls: 'clear', head: 'claimNoBan', body: 'say_clear', list: [] };
+  return { cls: 'info', head: 'claimOther', body: 'say_claimOther', list: [] };
+}
+
 // "Nimesulide + Paracetamol", "nimesulide, paracetamol", "Nimesulide and Paracetamol" -> ["Nimesulide", "Paracetamol"]
 export const parseIngredients = text => String(text).split(/\s*[+,&\n]\s*|\s+and\s+/i).map(s => s.trim()).filter(Boolean);

@@ -12,7 +12,8 @@ const words = {
     'No linked notice for this check. Absence from a list does not establish safety or authenticity.',
     'Optional AI sends only the medicine name to the label service. Never enter personal details.',
     'Which form is on the label?', 'New check', 'Listen', 'Check the complete listing and pack size with your pharmacist. Never switch based on price.',
-    'Enter one ingredient exactly as printed for a catalogue search.', 'Type the code alone, without spaces.', 'Read only the matches below. Other checks may still be needed.', 'Speak'
+    'Enter one ingredient exactly as printed for a catalogue search.', 'Type the code alone, without spaces.', 'Read only the matches below. Other checks may still be needed.', 'Speak',
+    'I only know the government ban and batch-alert lists and Jan Aushadhi prices. I can’t answer scheme rules: ask at a government hospital or a Jan Aushadhi Kendra.'
   ],
   mr: [
     'Bhai ला विचारा', 'एकाच पॅकवरील सर्व घटक लिहा, उदा. Mefenamic Acid + Paracetamol. मी सरकारी सूचना, बॅच आणि जन औषधी किंमत तपासू शकतो. वैयक्तिक माहिती लिहू नका.',
@@ -25,7 +26,8 @@ const words = {
     'या तपासणीसाठी सूचनेची लिंक नाही. यादीत नाव नसल्याने औषध सुरक्षित किंवा अस्सल ठरत नाही.',
     'AI वापरल्यास औषधाचे नाव बाहेरच्या सेवेला पाठवले जाते. वैयक्तिक माहिती देऊ नका.',
     'पॅकवर औषधाचा कोणता प्रकार लिहिला आहे?', 'नवीन तपासणी', 'ऐका', 'नाव व पॅकचा आकार फार्मासिस्टशी तपासा. किंमत पाहून औषध बदलू नका.',
-    'किंमतीसाठी पॅकवरील एक घटक लिहा.', 'फक्त बॅच क्रमांक सलग लिहा.', 'खालील जुळणाऱ्या नोंदी पाहा. आणखी तपासणी लागू शकते.', 'बोला'
+    'किंमतीसाठी पॅकवरील एक घटक लिहा.', 'फक्त बॅच क्रमांक सलग लिहा.', 'खालील जुळणाऱ्या नोंदी पाहा. आणखी तपासणी लागू शकते.', 'बोला',
+    'मला फक्त सरकारी बंदी व बॅच-इशारा याद्या आणि जन औषधी किमती माहीत आहेत. योजनेचे नियम मी सांगू शकत नाही: सरकारी रुग्णालयात किंवा जन औषधी केंद्रात विचारा.'
   ],
   hi: [
     'Bhai से पूछें', 'एक ही पैक की पूरी सामग्री लिखें, जैसे Mefenamic Acid + Paracetamol। मैं सरकारी सूचना, बैच और जन औषधि का दाम जाँच सकता हूँ। निजी जानकारी न लिखें।',
@@ -38,14 +40,17 @@ const words = {
     'इस जाँच की सूचना का लिंक नहीं मिला। सूची में नाम न होना सुरक्षा या असली होने का प्रमाण नहीं है।',
     'AI इस्तेमाल करने पर दवा का नाम बाहरी सेवा को भेजा जाता है। निजी जानकारी न दें।',
     'पैक पर दवा का कौन सा रूप लिखा है?', 'नई जाँच', 'सुनें', 'पूरी जानकारी और पैक का आकार फार्मासिस्ट से जाँचें। दाम देखकर दवा न बदलें।',
-    'दाम के लिए पैक पर लिखा एक घटक भेजें।', 'सिर्फ़ बैच नंबर बिना स्पेस के लिखें।', 'नीचे मिली जानकारी देखें। और जाँच ज़रूरी हो सकती है।', 'बोलें'
+    'दाम के लिए पैक पर लिखा एक घटक भेजें।', 'सिर्फ़ बैच नंबर बिना स्पेस के लिखें।', 'नीचे मिली जानकारी देखें। और जाँच ज़रूरी हो सकती है।', 'बोलें',
+    'मुझे सिर्फ़ सरकारी प्रतिबंध व बैच-अलर्ट सूचियाँ और जन औषधि दाम पता हैं। योजना के नियम मैं नहीं बता सकता: सरकारी अस्पताल या जन औषधि केंद्र में पूछें।'
   ]
 };
 
 // hasNames: the text names a medicine. "Is paracetamol + nimesulide safe?" is then a ban check, not a request for advice.
 export function intent(text, hasNames = false) {
-  if (/\b(dos(e|age)|how (many|much to take)|take|pregnan\w*|treat\w*|cure|symptoms?|side effects?|lena|khau|kitni|interaction\w*)\b|डोस|खुराक|उपचार|लेना|घ्याव|दुष्परिणाम|इलाज/i.test(text)) return 'advice';
+  if (/\b(dos(e|age)|how (many|much to take)|take|pregnan\w*|treat\w*|cure|symptoms?|side effects?|lena|khau|kitni|interaction\w*|le sakte|de sakte|bacc?h?e ko|bachon ko)\b|डोस|खुराक|उपचार|लेना|घ्याव|दुष्परिणाम|इलाज|कितना (सिरप|दवा|दूं|दें|लें)|कितनी (गोली|गोलियां|बार|खुराक)|किती (गोळ्या|वेळा|सिरप|द्याव)|गरोदर|गर्भ|प्रेग्नेंसी|बच्चे को|बच्चों को|मुलाला|मुलांना|घेऊ शकत|ले सकत|दे सकत/i.test(text)) return 'advice';
   if (!hasNames && /\bsafe\b|सुरक्षित/i.test(text)) return 'advice';
+  // Scheme rules (PM-JAY, free medicine) are not in our lists: say so instead of guessing.
+  if (/\b(pm-?jay|ayushman|yojana|scheme|muft|free (dawa|dava|medicines?))\b|योजना|आयुष्मान|मोफत|मुफ्त|मुफ़्त/i.test(text)) return 'scheme';
   if (/^(source|why|proof|notice|स्रोत|पुरावा|क्यों|का)\??$/i.test(text)) return 'source';
   if (/^(batch|lot|बैच|बॅच)(?=$|[\s:#-])/i.test(text)) return 'batch';
   if (/\b(price|cost|mrp|daam|kimat)\b|किंमत|कीमत|दाम|भाव/i.test(text)) return 'price';
@@ -175,6 +180,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     line(text, true);
     const kind = intent(text, matcher().readLabelText(text).ingredients.length > 0 || /[\u0900-\u097F]/.test(text));
     if (kind === 'advice') { pending = pack = evidence = null; return answer(w[15]); }
+    if (kind === 'scheme') { pending = null; return answer(w[28]); }
     if (kind === 'source' && !pending) return sources();
     if (pending === 'form' && /^(dispersible tablets?|tablets?|capsules?|injection|syrup|suspension|drops|cream|gel|ointment|oral liquid)$/i.test(text)) return check(pack, text);
     if (pending?.code) {

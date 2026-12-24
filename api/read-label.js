@@ -36,9 +36,9 @@ skip words that are not medicine names (goli, wali, tablet, dawa); never say whe
 Text: `;
 
 const CLAIM_PROMPT = `This is a message forwarded on WhatsApp in India (text and/or a screenshot), in Marathi, Hindi, English or a mix.
-Reply with JSON only: {"names": [string], "claim": "banned"|"fake"|"recalled"|"other", "summary": string}.
+Reply with JSON only: {"names": [string], "claim": "banned"|"fake"|"recalled"|"safe"|"other", "summary": string}.
 "names": the English generic names of the medicines the message talks about (e.g. "पॅरासिटामॉल" -> "Paracetamol"); a brand only if no generic is named.
-"claim": what the message says happened to them. "summary": the claim in one short English sentence, as the message states it.
+"claim": what the message says happened to them; "safe" when it says a medicine is safe, approved, or that its ban was lifted. "summary": the claim in one short English sentence, as the message states it.
 Rules: only report what the message says; never judge whether it is true; never add medicines it does not name;
 if it names a brand (e.g. "Dolo 650"), return the brand as written, never the ingredients you think it contains.
 Message: `;
@@ -106,7 +106,7 @@ export async function readClaim(text, image = null, timeoutMs = 25_000) {
   const out = await ask(content, timeoutMs);
   if (out.error) return out;
   const names = (Array.isArray(out.json.names) ? out.json.names : []).map(n => str(n, 60)).filter(Boolean).slice(0, 5);
-  const claim = ['banned', 'fake', 'recalled'].includes(out.json.claim) ? out.json.claim : 'other';
+  const claim = ['banned', 'fake', 'recalled', 'safe'].includes(out.json.claim) ? out.json.claim : 'other';
   return { names, claim, summary: str(out.json.summary, 200), model: out.model };
 }
 
