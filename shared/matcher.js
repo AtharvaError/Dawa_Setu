@@ -47,8 +47,10 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
     const unknown = [], names = [];
     for (const raw of ingredients) {
       if (known.has(norm(raw))) { names.push(raw); continue; }
-      const found = readLabelText(raw).ingredients; // "paracetamol wali goli" -> paracetamol
-      if (found.length) names.push(...found); else unknown.push(String(raw).trim());
+      const { ingredients: found, rest } = readLabelText(raw); // "paracetamol wali goli" -> paracetamol
+      names.push(...found);
+      // Anything left that could be a medicine name ("aur निमेसुलाइड", "aur nimesulid") must not be silently dropped.
+      if (!found.length || /[\u0900-\u097F]/.test(raw) || rest.some(w => w.length >= 4 && !FILLER.has(w) && !/^\d/.test(w))) unknown.push(String(raw).trim());
     }
     const U = set(names);
     const hits = [];
@@ -132,6 +134,13 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
   // Offline fallback: raw OCR text (tesseract) -> known ingredient names, batch number, maker. No AI involved.
   const vocab = [...new Set([...rows.flatMap(r => [...r.keys]), ...nlem.flatMap(n => n.ingredients.map(norm)), ...syn.keys()])]
     .filter(v => v.length >= 4).sort((a, b) => b.length - a.length);
+  // Everyday words and salt names around a medicine name (Hinglish, Marathi in Latin letters, English).
+  // ponytail: hand list; a word missing here only makes the answer "not sure", never a false green.
+  const FILLER = new Set(('mujhe mujhko mere meri mera maza mazi majhe aur ani aani with plus and wali wala vali vala goli goliya goliyan golya dawa dava dawai davai ' +
+    'aushadh aushadha tablet tablets capsule capsules syrup suspension injection drops cream ointment lotion dispersible oral liquid liye lie chahiye pahije ' +
+    'hai ahe kya kaay safe this that medicine drug please bhai saheb bukhar fever cold khansi sardi dard pain headache naam name the for from ' +
+    'hydrochloride maleate sodium potassium citrate sulphate sulfate phosphate acetate hydrobromide besylate mesylate succinate tartrate bromide chloride ' +
+    'monohydrate trihydrate dihydrate anhydrous') .split(' '));
   function readLabelText(text) {
     let hay = ' ' + String(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
     const found = [];
@@ -141,7 +150,7 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
     const batch = String(text).match(/\b(?:B\.?\s*No|Batch(?:\s*No)?|Lot(?:\s*No)?)\.?\s*[:.]?\s*([A-Z0-9][A-Z0-9\-\/]{2,15})/i)?.[1] ?? null;
     const manufacturer = String(text).match(/(?:Mfd|Mfg|Manufactured)\.?\s*by\s*[:.]?\s*([^\n]{3,80})/i)?.[1].trim() ?? null;
     const form = String(text).match(/\b(dispersible tablets?|tablets?|capsules?|syrup|suspension|injection|drops|cream|ointment|gel|lotion|oral liquid)\b/i)?.[1] ?? null;
-    return { ingredients: [...new Set(found)], batch, manufacturer, form };
+    return { ingredients: [...new Set(found)], batch, manufacturer, form, rest: hay.split(/[\s|]+/).filter(Boolean) };
   }
 
   // For rumours ("X is banned"): is X banned by itself, and which banned combinations contain it?

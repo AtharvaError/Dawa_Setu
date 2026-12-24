@@ -122,3 +122,11 @@ test('rumour check, the four-ingredient trap and the asOf date', () => {
   assert.equal(m.checkCombo(['Mefenamic Acid', 'Paracetamol'], 'Injection').level, 'banned');
   assert.ok(m.checkCombo(['Mefenamic Acid', 'Paracetamol']).hits.some(h => h.match === 'other_form'));
 });
+
+test('mixed Hindi-English input never drops a name it cannot read (no false green)', () => {
+  assert.equal(m.checkCombo(['mujhe paracetamol aur निमेसुलाइड wali goli']).level, 'unsure');
+  assert.equal(m.checkCombo(['paracetamol aur nimesulid']).level, 'unsure');
+  assert.equal(m.checkCombo(['paracetamol wali goli']).level, 'clear');
+  assert.equal(m.checkCombo(['Paracetamol 500mg tablet']).level, 'clear');
+  assert.equal(m.checkCombo(['cetirizine hydrochloride']).level, 'clear');
+});
