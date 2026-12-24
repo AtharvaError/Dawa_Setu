@@ -45,6 +45,10 @@
     .mic.on { background: var(--red-bg); border-color: var(--red); }
     .speak { float: right; font: inherit; font-size: 15px; padding: 4px 10px; border: 1px solid rgba(0,0,0,.25); border-radius: 6px; background: #fff; }
     .offline { background: #333; color: #fff; text-align: center; font-size: 15px; padding: 6px; border-radius: 6px; margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chips button, .btn2 { font: inherit; font-size: 16px; padding: 10px 14px; border-radius: 8px; border: 2px solid var(--brand); background: #fff; color: var(--brand); font-weight: 600; }
+    .pharma { background: #fff; border: 2px solid #333; border-radius: 8px; padding: 10px; margin-top: 10px; font-size: 16px; }
+    textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #b9b9b9; border-radius: 8px; min-height: 90px; }
     footer { font-size: 14px; color: var(--muted); text-align: center; }
   </style>
 </head>
@@ -58,12 +62,23 @@
     </header>
     <p class="tag" data-t="tagline"></p>
     <p class="offline" id="offline" hidden data-t="offline"></p>
+    <section id="meds" hidden></section>
 
     <form id="photo">
       <h2 data-t="photoTitle"></h2>
       <p class="small" data-t="photoHint"></p>
       <label class="submit photo-btn" for="pic"><span data-t="takePhoto"></span></label>
       <input id="pic" type="file" accept="image/*" capture="environment" hidden>
+    </form>
+
+    <form id="msg">
+      <h2 data-t="msgTitle"></h2>
+      <p class="small" data-t="msgHint"></p>
+      <label for="claim" data-t="msgLabel"></label>
+      <textarea id="claim" name="claim" placeholder="🚨 सरकारने पॅरासिटामॉलवर बंदी घातली आहे. हा मेसेज सर्वांना पाठवा!"></textarea>
+      <div class="chips"><label class="btn2" for="shot" style="margin:0"><span data-t="msgShot"></span></label><span class="small" id="shotName"></span></div>
+      <input id="shot" type="file" accept="image/*" hidden>
+      <button class="submit" data-t="checkMsg"></button>
     </form>
 
     <form id="combo">

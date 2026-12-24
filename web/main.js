@@ -22,14 +22,18 @@ function setLang(l) {
   lang = l; localStorage.setItem('lang', l); document.documentElement.lang = l;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  if (typeof renderMeds === 'function') renderMeds();
   if (last) last();
 }
 
 // Read the verdict aloud for people who find reading hard. Marathi falls back to a Hindi voice (same script) if the phone has none.
 const VOICE_LANG = { mr: 'mr-IN', hi: 'hi-IN', en: 'en-IN' };
 const speakBtn = key => 'speechSynthesis' in window ? `<button type="button" class="speak" data-speak="${key}">${t('speak')}</button>` : '';
-function say(key) {
-  const u = new SpeechSynthesisUtterance(`${t(key)}. ${t('say_' + key)}`);
+const sayBtn = text => 'speechSynthesis' in window ? `<button type="button" class="speak" data-say="${esc(text)}">${t('speak')}</button>` : '';
+const say = key => sayText(`${t(key)}. ${t('say_' + key)}`);
+const fmt = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
+function sayText(text) {
+  const u = new SpeechSynthesisUtterance(text);
   const voices = speechSynthesis.getVoices();
   const v = voices.find(v => v.lang.replace('_', '-').startsWith(VOICE_LANG[lang])) || (lang === 'mr' && voices.find(v => v.lang.startsWith('hi')));
   u.lang = v?.lang || VOICE_LANG[lang]; if (v) u.voice = v;
@@ -54,20 +58,34 @@ function altCard(ingredients) {
     </div>`).join('')}</div>`;
 }
 
+let current = null; // the medicine on screen, for "save"
 function renderCombo(ingredients, form, brand) {
   const r = m.checkCombo(ingredients, form);
+  current = { ingredients: r.input, form, brand };
+  // Missing word: a ban that names one form only ("injection") decides the answer, so ask for that one detail.
+  const forms = form ? [] : [...new Set(r.hits.filter(h => h.match === 'other_form').map(h => h.row.form))];
+  const ask = forms.length ? `<div class="result info">${speakBtn('askForm')}<h3>❓ ${t('askForm')}</h3><p>${t('say_askForm')}</p>
+      <div class="chips">${forms.map(f => `<button type="button" data-form="${esc(f)}">${esc(f)}</button>`).join('')}
+      <button type="button" data-form="other">${t('otherForm')}</button></div></div>` : '';
+  const worry = ['banned', 'restricted', 'stayed', 'close'].includes(r.level);
+  const pharma = worry ? `<div class="chips"><button type="button" data-pharma>${t('askPharmacist')}</button></div>
+      <div class="pharma" hidden><b>${t('pharmaTitle')}</b><br>Ingredients: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}
+      ${r.hits.slice(0, 3).map(h => `<br>• ${esc(h.row.notice)} (${ddmmyyyy(h.row.date)}): ${esc(h.row.text)}${h.row.condition ? ' — ' + esc(h.row.condition) : ''}`).join('')}
+      <br><span class="small">Source: CDSCO / Gazette of India. Please check the pack against this order.</span></div>` : '';
+  const save = r.input.length && r.level !== 'unsure' ? `<div class="chips"><button type="button" data-save>${t('save')}</button></div>` : '';
   const shown = r.level === 'banned' ? r.hits.filter(h => h.level === 'banned') : r.hits; // an exact ban hides the near-misses
   const hits = shown.slice(0, 5).map(h => `<div class="hit">
       <b>${esc(h.row.text)}</b>
       <span class="small">${t(h.match)} · ${t(h.level)}</span><br>
+      ${['contains', 'single'].includes(h.match) ? `<span class="small">${t('triggeredBy')}: ${esc([...h.row.keys].filter(k => r.input.includes(k)).join(' + '))}</span><br>` : ''}
       ${esc(h.row.notice)} · ${ddmmyyyy(h.row.date)} · <a href="${RAW + h.row.source}" target="_blank" rel="noopener">${t('readNotice')}</a>
       ${h.row.form ? `<div class="small">${esc(h.row.form)}</div>` : ''}
       ${h.row.condition ? `<div><b>${t('condition')}:</b> ${esc(h.row.condition)}</div>` : ''}
     </div>`).join('');
   const qr = brand && m.h2Check(brand);
-  return `<div class="result ${r.level}">${speakBtn(r.level)}<h3>${t(r.level)}</h3><p>${t('say_' + r.level)}</p>
+  return ask + `<div class="result ${r.level}">${speakBtn(r.level)}<h3>${t(r.level)}</h3><p>${t('say_' + r.level)}</p>
       <p class="small">${t('youTyped')}: ${esc(r.input.join(' + '))}${form ? ' · ' + esc(form) : ''}${r.unknown?.length ? ` · ${t('notKnown')}: ${esc(r.unknown.join(', '))}` : ''}</p>
-      ${hits}${r.level === 'banned' ? nextSteps() : ''}</div>
+      ${hits}${r.level === 'banned' ? nextSteps() : ''}${pharma}${save}</div>
     ${qr ? `<div class="result info"><h3>${t('h2Title')}: ${esc(qr.brand)}</h3><p>${t('h2Say')}</p>
       <p class="small">${esc(qr.notice)} · ${ddmmyyyy(qr.date)}</p></div>` : ''}
     ${['banned', 'close', 'stayed'].includes(r.level) ? altCard(r.input) : ''}`;
@@ -162,7 +180,89 @@ $('#batch').addEventListener('submit', async e => {
 });
 
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-$('#out').addEventListener('click', e => { const b = e.target.closest('[data-speak]'); if (b) say(b.dataset.speak); });
+$('#out').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.speak) say(d.speak);
+  if (d.say) sayText(d.say);
+  if (d.form) { $('#form').value = d.form === 'other' ? t('otherForm') : d.form; $('#combo').requestSubmit(); }
+  if ('pharma' in d) { b.closest('.result').querySelector('.pharma').hidden = false; sayText(t('pharmaLine')); }
+  if ('save' in d && current) { saveMed(current); b.replaceWith(Object.assign(document.createElement('p'), { className: 'small', textContent: t('savedOk') })); }
+  if ('share' in d) navigator.share ? navigator.share({ text: d.share }).catch(() => {}) : open('https://wa.me/?text=' + encodeURIComponent(d.share));
+  if ('go' in d) $('#photo').scrollIntoView({ behavior: 'smooth' });
+});
+
+// My medicines: saved on this phone only. Each visit re-checks them against the current lists and shows any new order.
+// ?asof=2025-01-01 saves as if checked on that date (demo: a later real notice then shows up as new).
+const ASOF = new URLSearchParams(location.search).get('asof') || '';
+const meds = () => JSON.parse(localStorage.getItem('meds') || '[]');
+function saveMed({ ingredients, form, brand }) {
+  const r = m.checkCombo(ingredients, form, ASOF);
+  const list = meds().filter(x => x.ingredients.join('+') !== ingredients.join('+') || x.form !== form);
+  list.unshift({ ingredients, form, brand, level: r.level, notices: r.hits.map(h => h.row.notice), savedOn: ASOF || new Date().toISOString().slice(0, 10) });
+  localStorage.setItem('meds', JSON.stringify(list.slice(0, 20)));
+  renderMeds();
+}
+function renderMeds() {
+  const list = meds();
+  $('#meds').hidden = !list.length;
+  $('#meds').innerHTML = list.length ? `<div class="result info"><h3>${t('myMeds')}</h3>${list.map((x, i) => {
+    const r = m.checkCombo(x.ingredients, x.form);
+    const fresh = r.hits.filter(h => !x.notices.includes(h.row.notice));
+    const name = esc(x.brand || x.ingredients.join(' + '));
+    return `<div class="hit"><b>${name}</b><span class="small">${t('savedOn')}: ${ddmmyyyy(x.savedOn)}</span>
+      ${fresh.length ? `<div class="result ${r.level}" style="margin:6px 0">${sayBtn(t('newNotice') + '. ' + name + '. ' + t(r.level))}<b>${t('newNotice')}</b>
+        <div>${t('was')}: ${t(x.level)} → ${t('now')}: <b>${t(r.level)}</b></div>
+        ${fresh.slice(0, 3).map(h => `<div class="small">• ${esc(h.row.notice)} · ${ddmmyyyy(h.row.date)} · ${esc(h.row.text)} · <a href="${RAW + h.row.source}" target="_blank" rel="noopener">${t('readNotice')}</a></div>`).join('')}</div>`
+      : `<div class="small">✔ ${t('noChange')}</div>`}
+      <div class="chips"><button type="button" data-remove="${i}">${t('remove')}</button></div></div>`;
+  }).join('')}</div>` : '';
+}
+$('#meds').addEventListener('click', e => {
+  const b = e.target.closest('[data-remove],[data-say]'); if (!b) return;
+  if (b.dataset.say) return sayText(b.dataset.say);
+  localStorage.setItem('meds', JSON.stringify(meds().filter((_, i) => i !== +b.dataset.remove)));
+  renderMeds();
+});
+
+// Check a forwarded message: the AI says what the rumour claims; the government lists say what is true.
+let shotFile = null;
+$('#shot').addEventListener('change', e => { shotFile = e.target.files[0] || null; $('#shotName').textContent = shotFile?.name || ''; });
+$('#msg').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('#claim').value.trim();
+  if (!text && !shotFile) return;
+  show(`<p>${t('msgReading')}</p>`);
+  let r = null;
+  if (navigator.onLine) {
+    const image = shotFile ? await shrink(shotFile).catch(() => null) : null;
+    r = await fetch('/api/read-label', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ claim: text, image }) })
+      .then(x => x.json()).catch(() => null);
+  }
+  if (!r?.ok) r = { names: m.readLabelText(text).ingredients, claim: /बंदी|प्रतिबंध|ban/i.test(text) ? 'banned' : 'other', summary: '' }; // offline: word match
+  last = () => show(renderClaim(r));
+  last();
+});
+
+function renderClaim({ names = [], claim, summary }) {
+  const said = summary ? `<p class="note">${t('msgSays')}: ${esc(summary)}</p>` : '';
+  if (!names.length) return said + `<p class="note">${t('empty')}</p>`;
+  return said + names.slice(0, 3).map(name => {
+    const a = m.aboutIngredient(name), n = a.known ? a.name : name;
+    let cls, head, body, list = [];
+    if (claim !== 'banned') [cls, head, body] = ['info', t('claimOther'), t('say_claimOther')];
+    else if (!a.known) [cls, head, body] = ['unsure', t('unsure'), t('say_unsure')];
+    else if (a.alone) [cls, head, body, list] = [a.alone.condition ? 'restricted' : 'banned', t('claimTrue'), t('say_claimTrue'), [a.alone]];
+    else if (a.combos.length) [cls, head, body, list] = ['close', t('claimMisleading'), fmt(t('say_claimMisleading'), { n, c: a.combos.length }), a.combos.slice(0, 3)];
+    else [cls, head, body] = ['clear', t('claimNoBan'), fmt(t('say_claimNoBan'), { n })];
+    const share = `${head}: ${n}\n${body}\n${list.map(r => `• ${r.text} (${r.notice}, ${ddmmyyyy(r.date)})`).join('\n')}\n${t('fixSource')}`;
+    return `<div class="result ${cls}">${sayBtn(head + '. ' + body)}<h3>${esc(head)}: ${esc(n)}</h3><p>${esc(body)}</p>
+      ${list.length ? `<b>${cls === 'close' ? t('combosEg') : ''}</b>` : ''}
+      ${list.map(r => `<div class="hit"><b>${esc(r.text)}</b>${esc(r.notice)} · ${ddmmyyyy(r.date)} · <a href="${RAW + r.source}" target="_blank" rel="noopener">${t('readNotice')}</a>
+        ${r.condition ? `<div><b>${t('condition')}:</b> ${esc(r.condition)}</div>` : ''}</div>`).join('')}
+      <div class="chips"><button type="button" data-share="${esc(share)}">${t('shareFix')}</button><button type="button" data-go>${t('checkYours')}</button></div></div>`;
+  }).join('');
+}
 
 // Voice input in the chosen language; Hindi/Marathi words are spelt out by the AI when the form is checked.
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;

@@ -39,3 +39,15 @@ test('typed Hindi-script names come back as English ingredient names', async () 
     assert.deepEqual((await res.json()).names, ['Paracetamol', 'Nimesulide']);
   } finally { globalThis.fetch = realFetch; delete process.env.EXPLABS_API_KEY; }
 });
+
+test('a forwarded rumour comes back as names + claim, with unknown claims as "other"', async () => {
+  process.env.EXPLABS_API_KEY = 'k';
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ choices: [{ message: { content: '{"names":["Paracetamol"],"claim":"poison","summary":"x"}' } }] });
+  try {
+    const { POST } = await import('../api/read-label.js');
+    const res = await POST(new Request('http://x/api/read-label', { method: 'POST', body: JSON.stringify({ claim: 'सरकारने पॅरासिटामॉलवर बंदी घातली' }) }));
+    const j = await res.json();
+    assert.deepEqual([j.names, j.claim], [['Paracetamol'], 'other']);
+  } finally { globalThis.fetch = realFetch; delete process.env.EXPLABS_API_KEY; }
+});

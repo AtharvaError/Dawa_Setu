@@ -42,7 +42,8 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
 
   // ingredients: ["Nimesulide", "Paracetamol"], form: "dispersible tablet" -> { level, hits:[{level, match, row}], input, unknown }
   // A name we do not recognise (misspelt, Hindi script, a brand) is never treated as safe: the level becomes "unsure".
-  function checkCombo(ingredients, form = '') {
+  // asOf "YYYY-MM-DD": only notices published by then (shows what changed for a medicine saved earlier).
+  function checkCombo(ingredients, form = '', asOf = '') {
     const unknown = [], names = [];
     for (const raw of ingredients) {
       if (known.has(norm(raw))) { names.push(raw); continue; }
@@ -52,6 +53,7 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
     const U = set(names);
     const hits = [];
     for (const row of rows) {
+      if (asOf && row.date > asOf) continue;
       const R = row.keys;
       if (row.classDrugs) {
         // "X with any other drug": any combination that contains X. Corticosteroid rule covers internal use only, so it is a "close" match.
@@ -142,7 +144,16 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })
     return { ingredients: [...new Set(found)], batch, manufacturer, form };
   }
 
-  return { norm, checkCombo, checkBatch, h2Check, alternatives, readLabelText };
+  // For rumours ("X is banned"): is X banned by itself, and which banned combinations contain it?
+  function aboutIngredient(name) {
+    const n = norm(name);
+    if (!known.has(n)) return { name: n, known: false, alone: null, combos: [] };
+    const alone = rows.find(r => r.rule === 'single' && r.keys.has(n)) ?? null;
+    const combos = rows.filter(r => r.rule !== 'single' && r.status === 'banned' && r.keys.has(n));
+    return { name: n, known: true, alone, combos };
+  }
+
+  return { norm, checkCombo, checkBatch, h2Check, alternatives, readLabelText, aboutIngredient };
 }
 
 // "Nimesulide + Paracetamol", "nimesulide, paracetamol", "Nimesulide and Paracetamol" -> ["Nimesulide", "Paracetamol"]

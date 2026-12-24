@@ -1,5 +1,6 @@
 // POST { image: "data:image/jpeg;base64,..." } -> { ok, label }
 // POST { text: "पैरासिटामोल + nimesulid" } -> { ok, names, brand }: spelling / script fixes for typed or spoken names.
+// POST { claim: "forwarded message", image?: screenshot } -> { ok, names, claim }: what a rumour says, never whether it is true.
 // The AI only copies what is printed on the pack. The verdict always comes from shared/matcher.js and the government data.
 // The photo is passed through and never stored or logged.
 
@@ -29,6 +30,13 @@ Rules: only fix spelling and script; never add an ingredient they did not write;
 skip words that are not medicine names (goli, wali, tablet, dawa); never say whether it is safe, banned or what dose to take.
 Text: `;
 
+const CLAIM_PROMPT = `This is a message forwarded on WhatsApp in India (text and/or a screenshot), in Marathi, Hindi, English or a mix.
+Reply with JSON only: {"names": [string], "claim": "banned"|"fake"|"recalled"|"other", "summary": string}.
+"names": the English generic names of the medicines the message talks about (e.g. "पॅरासिटामॉल" -> "Paracetamol"); a brand only if no generic is named.
+"claim": what the message says happened to them. "summary": the claim in one short English sentence, as the message states it.
+Rules: only report what the message says; never judge whether it is true; never add medicines it does not name.
+Message: `;
+
 const str = (v, n = 120) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null);
 
 export function clean(x) {
@@ -49,6 +57,12 @@ export async function POST(request) {
 
   if (!providers().length) return Response.json({ ok: false, error: 'no_key' }, { status: 503 });
   const body = await request.json().catch(() => ({}));
+  if (typeof body.claim === 'string') {
+    const img = typeof body.image === 'string' && body.image.length < MAX_CHARS && /^data:image\/(jpeg|png|webp);base64,/.test(body.image) ? body.image : null;
+    if ((!body.claim.trim() && !img) || body.claim.length > 2000) return Response.json({ ok: false, error: 'bad_claim' }, { status: 400 });
+    const out = await readClaim(body.claim, img);
+    return out.error ? Response.json({ ok: false, ...out }, { status: 502 }) : Response.json({ ok: true, ...out });
+  }
   if (typeof body.text === 'string') {
     if (!body.text.trim() || body.text.length > 300) return Response.json({ ok: false, error: 'bad_text' }, { status: 400 });
     const out = await readText(body.text);
@@ -75,6 +89,16 @@ export async function readText(text, timeoutMs = 15_000) {
   if (out.error) return out;
   const names = (Array.isArray(out.json.names) ? out.json.names : []).map(n => str(n, 60)).filter(Boolean).slice(0, 10);
   return { names, brand: str(out.json.brand, 60), model: out.model };
+}
+
+export async function readClaim(text, image = null, timeoutMs = 25_000) {
+  const content = [{ type: 'text', text: CLAIM_PROMPT + JSON.stringify(text || '(see screenshot)') }];
+  if (image) content.push({ type: 'image_url', image_url: { url: image } });
+  const out = await ask(content, timeoutMs);
+  if (out.error) return out;
+  const names = (Array.isArray(out.json.names) ? out.json.names : []).map(n => str(n, 60)).filter(Boolean).slice(0, 5);
+  const claim = ['banned', 'fake', 'recalled'].includes(out.json.claim) ? out.json.claim : 'other';
+  return { names, claim, summary: str(out.json.summary, 200), model: out.model };
 }
 
 async function ask(content, timeoutMs) {

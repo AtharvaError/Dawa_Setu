@@ -109,3 +109,16 @@ test('a name we do not know is "unsure", never "clear"', () => {
   assert.equal(m.checkCombo(['paracetamol']).level, 'clear');
   assert.equal(m.checkCombo(['Nimesulide', 'paracetamol wali goli']).input.includes('paracetamol'), true);
 });
+
+test('rumour check, the four-ingredient trap and the asOf date', () => {
+  const p = m.aboutIngredient('Paracetamol');
+  assert.equal(p.alone, null);
+  assert.ok(p.combos.length > 50);
+  assert.ok(m.aboutIngredient('Nimesulide').alone); // restricted by itself (children below 12)
+  const cold = m.checkCombo(['Caffeine', 'Paracetamol', 'Phenylephrine', 'Chlorpheniramine']);
+  assert.ok(cold.hits.some(h => h.match === 'contains' && h.row.notice === 'S.O. 1717(E)'));
+  const before = m.checkCombo(['Caffeine', 'Paracetamol', 'Phenylephrine', 'Chlorpheniramine'], '', '2025-01-01');
+  assert.ok(!before.hits.some(h => h.row.notice === 'S.O. 1717(E)'));
+  assert.equal(m.checkCombo(['Mefenamic Acid', 'Paracetamol'], 'Injection').level, 'banned');
+  assert.ok(m.checkCombo(['Mefenamic Acid', 'Paracetamol']).hits.some(h => h.match === 'other_form'));
+});
