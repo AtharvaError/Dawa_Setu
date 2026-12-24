@@ -20,10 +20,11 @@ const PROMPT = `You read the text printed on an Indian medicine pack (strip, box
 Copy only what is printed. Reply with JSON only, no other text:
 {"brand": string|null, "ingredients": [{"name": string, "strength": string|null}], "form": string|null,
  "batch": string|null, "manufacturer": string|null, "mfg_date": string|null, "exp_date": string|null,
- "has_qr": boolean, "legible": boolean}
+ "has_qr": boolean, "legible": boolean, "complete": boolean}
 Rules: use null for anything you cannot read clearly; never guess or fill in from memory;
 ingredient names in English as printed, without IP/BP/USP; "manufacturer" is the company after "Mfd. by" or "Manufactured by";
 set legible to false if the photo is too blurred to read the ingredients;
+set complete to false if the ingredient list may go on past the edge of the photo, or any part of it is hidden by glare, a finger, a fold or a tear;
 never say whether the medicine is genuine, safe, banned or what dose to take.`;
 
 const TEXT_PROMPT = `An Indian user typed or spoke the name of a medicine or its ingredients. It may be in Devanagari (Hindi/Marathi),
@@ -47,7 +48,7 @@ const str = (v, n = 120) => (typeof v === 'string' && v.trim() ? v.trim().slice(
 export function clean(x) {
   return {
     brand: str(x.brand), form: str(x.form, 60), batch: str(x.batch, 40), manufacturer: str(x.manufacturer, 200),
-    mfg_date: str(x.mfg_date, 20), exp_date: str(x.exp_date, 20), has_qr: x.has_qr === true, legible: x.legible !== false,
+    mfg_date: str(x.mfg_date, 20), exp_date: str(x.exp_date, 20), has_qr: x.has_qr === true, legible: x.legible !== false, complete: x.complete !== false,
     ingredients: (Array.isArray(x.ingredients) ? x.ingredients : []).slice(0, 20)
       .map(i => ({ name: str(i?.name ?? i), strength: str(i?.strength, 40) })).filter(i => i.name),
   };

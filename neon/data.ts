@@ -3,6 +3,7 @@
 //   GET  /batch?no=X   CDSCO alerts for a batch number, straight from Postgres
 //   POST /check        record one anonymous check {kind, level, names}; no user data is accepted
 //   POST /live         a sealed Realtime query: today's checks by verdict, live
+//   POST /week         a sealed Realtime query: the last 7 days' checks grouped by official names and verdict (impact screen)
 // Public and read-mostly; the browser calls it directly, so CORS is limited to the site's origins.
 import { attachDatabasePool } from "@neon/functions";
 import { createRealtime, rawSql } from "@neon/realtime/server";
@@ -18,6 +19,12 @@ const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kol
 
 const liveQuery = (day: string) =>
   rawSql<{ level: string; n: number }>(`SELECT level, count(*)::int AS n FROM checks WHERE day = $1::date GROUP BY level`, [day]);
+
+// ponytail: grouped rows capped at 200; the impact screen sums them, a dedicated rollup table if traffic ever grows.
+const weekQuery = (from: string) =>
+  rawSql<{ names: string[]; level: string; n: number }>(
+    `SELECT names, level, count(*)::int AS n FROM checks WHERE day >= $1::date GROUP BY names, level ORDER BY n DESC, level LIMIT 200`, [from]);
+const weekStart = () => new Date(Date.now() - 6 * 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 
 export default async function handler(req: Request): Promise<Response> {
   const origin = req.headers.get("origin") ?? "";
@@ -55,6 +62,7 @@ export default async function handler(req: Request): Promise<Response> {
       return json({ ok: true });
     }
     if (req.method === "POST" && url.pathname === "/live") return json(await realtime.seal({ query: liveQuery(today()) }));
+    if (req.method === "POST" && url.pathname === "/week") return json(await realtime.seal({ query: weekQuery(weekStart()) }));
     return json({ ok: false, error: "not_found" }, 404);
   } catch (e) {
     console.error(e);

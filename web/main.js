@@ -4,7 +4,6 @@ import { RAW, FDA, NEON, T, ddmmyyyy } from '../shared/strings.js';
 import banned from '../data/build/banned_fdc.json';
 import h2 from '../data/build/schedule_h2.json';
 import nlem from '../data/build/nlem.json';
-import janAushadhi from '../data/build/jan_aushadhi.json';
 import synonyms from '../data/build/synonyms.json';
 
 
@@ -13,17 +12,21 @@ const t = k => T[lang][k] ?? T.en[k] ?? k;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = s => document.querySelector(s);
 
-let m = makeMatcher({ banned, alerts: [], h2, nlem, janAushadhi, synonyms });
+let m, janAushadhi = [], alerts = [];
+const build = (a = alerts) => (m = makeMatcher({ banned, alerts: (alerts = a), h2, nlem, janAushadhi, synonyms }));
+build();
+// The Jan Aushadhi price list (55 KB of a 121 KB first load) arrives right after the page; until then a name found
+// only in that list reads "not sure", never green.
+import('../data/build/jan_aushadhi.json').then(({ default: ja }) => { janAushadhi = ja; build(); });
 let withAlerts = null; // the 2.8 MB alert list loads only when it is needed
-const loadAll = () => withAlerts ??= import('../data/build/alerts.json').then(({ default: alerts }) =>
-  (m = makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms })));
+const loadAll = () => withAlerts ??= import('../data/build/alerts.json').then(({ default: a }) => build(a));
 // Online, Neon Postgres returns just this batch's alerts (a few KB on 3G); offline or on any error, the bundled full list.
 async function loadAlerts(batch) {
   if (withAlerts || !batch || !navigator.onLine) return loadAll();
   const r = await fetch(`${NEON.api}/batch?no=${encodeURIComponent(batch)}`, { signal: AbortSignal.timeout(6000) })
     .then(r => r.json()).catch(() => null);
   if (!r?.ok) return loadAll();
-  m = makeMatcher({ banned, alerts: r.alerts, h2, nlem, janAushadhi, synonyms });
+  build(r.alerts);
 }
 
 // Anonymous count of each verdict shown (tool, verdict, official names only), once per page load. Never blocks the answer.
@@ -154,7 +157,10 @@ $('#combo').addEventListener('submit', async e => {
   const r = await fetch('/api/read-label', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: typed }) })
     .then(r => r.json()).catch(() => ({}));
   if (!r.ok || !r.names?.length || typed !== $('#ing').value) return;
-  last = () => show(`<p class="note">${t('aiUnderstood')}: <b>${esc(r.names.join(' + '))}</b></p>` + renderCombo(r.names, form, brand || r.brand || ''));
+  // A typed brand ("Dolo 650 aur cetirizine") stays in as a name we can't verify: we never guess what a brand contains,
+  // so the verdict can't turn green on the other names alone.
+  const names = r.brand ? [...r.names, r.brand] : r.names;
+  last = () => show(`<p class="note">${t('aiUnderstood')}: <b>${esc(names.join(' + '))}</b></p>` + renderCombo(names, form, brand || r.brand || ''));
   last();
 });
 
@@ -220,6 +226,10 @@ async function readShots() {
   if (label.legible === false) { last = () => show(`<p class="note">${t('blurry')}</p>`); return last(); }
 
   const names = (label.ingredients || []).map(i => i.name ?? i);
+  // Part of the list out of the photo (cut off, glare): keep a placeholder the matcher can't verify, so a pack whose
+  // hidden ingredient is the banned one never shows green. Real ban matches on what was read still show.
+  const cut = label.complete === false && names.length;
+  const judged = cut ? [...names, t('restOfList')] : names;
   $('#ing').value = names.join(' + ');
   $('#form').value = label.form || '';
   $('#brand').value = label.brand || '';
@@ -227,8 +237,8 @@ async function readShots() {
   $('#maker').value = label.manufacturer || '';
   if (label.batch) await loadAlerts(label.batch);
   const many = shots.length > 1 ? ' ' + fmt(t('photosRead'), { n: shots.length }) : '';
-  last = () => show(`<p class="note">${t(note)}${many}</p>` +
-    (names.length ? renderCombo(names, label.form || '', label.brand || '') : `<p class="note">${t('empty')}</p>`) +
+  last = () => show(`<p class="note">${t(note)}${many}</p>` + (cut ? `<p class="note">${t('cutPhoto')}</p>` : '') +
+    (names.length ? renderCombo(judged, label.form || '', label.brand || '') : `<p class="note">${t('empty')}</p>`) +
     (label.batch ? renderBatch(label.batch, label.manufacturer || '') : ''));
   last();
 }
@@ -331,22 +341,24 @@ function renderClaim({ names = [], claim, summary }) {
 
 // Voice input in the chosen language; Hindi/Marathi words are spelt out by the AI when the form is checked.
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+// One listening helper for the name box and the Bhai chat.
+function listen(btn, input, done) {
+  const rec = new SR();
+  rec.lang = VOICE_LANG[lang]; rec.interimResults = false; rec.maxAlternatives = 1;
+  const before = input.placeholder;
+  btn.classList.add('on'); input.placeholder = t('listening');
+  rec.onresult = e => done(e.results[0][0].transcript);
+  rec.onend = () => { btn.classList.remove('on'); input.placeholder = before; };
+  rec.start();
+}
 if (SR) {
   $('#mic').hidden = false; $('#micHint').hidden = false;
-  $('#mic').addEventListener('click', () => {
-    const rec = new SR();
-    rec.lang = VOICE_LANG[lang]; rec.interimResults = false; rec.maxAlternatives = 1;
-    const before = $('#ing').placeholder;
-    $('#mic').classList.add('on'); $('#ing').placeholder = t('listening');
-    rec.onresult = e => {
-      const said = e.results[0][0].transcript;
-      const found = m.readLabelText(said).ingredients;
-      $('#ing').value = found.length ? found.join(' + ') : said;
-      $('#combo').requestSubmit();
-    };
-    rec.onend = () => { $('#mic').classList.remove('on'); $('#ing').placeholder = before; };
-    rec.start();
-  });
+  $('#mic').addEventListener('click', () => listen($('#mic'), $('#ing'), said => {
+    // Use the tidy names only for a complete read: "paracetamol aur nimesulid" keeps the full words, so nothing is dropped.
+    const found = m.readLabelText(said).ingredients;
+    $('#ing').value = found.length && !m.checkCombo([said]).unknown.length ? found.join(' + ') : said;
+    $('#combo').requestSubmit();
+  }));
 }
 
 // Offline: the service worker keeps the app and the government lists on the phone after the first visit.
@@ -360,7 +372,7 @@ setLang(lang);
 document.documentElement.classList.add('js');
 const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: .25 });
 document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
-mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy, count });
+mountBhai({ matcher: () => m, loadAlerts, say: sayText, raw: RAW, translate: t, formatDate: ddmmyyyy, count, listen: SR ? listen : null });
 
 // Live line: today's checks across all users, pushed by Neon Realtime (no polling). Online only; the SDK loads on demand.
 // ponytail: the sealed query is for the day the page opened; it rolls over on the next page load.
@@ -369,9 +381,10 @@ function renderLive() {
   $('#live').hidden = !n;
   $('#liveText').textContent = fmt(t('liveLine'), { n, b });
 }
-if (navigator.onLine) import('@neon/realtime/client').then(({ createRealtimeClient }) => {
+// The live line waits 3 s so its 38 KB client doesn't compete with the checker on 3G.
+if (navigator.onLine) setTimeout(() => import('@neon/realtime/client').then(({ createRealtimeClient }) => {
   const seal = () => fetch(`${NEON.api}/live`, { method: 'POST' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const sub = createRealtimeClient({ url: NEON.realtime }).subscribe({ sealer: { seal } });
   sub.onChange(s => { liveRows = s.data ?? []; renderLive(); });
   sub.autoRenew();
-}).catch(() => {});
+}).catch(() => {}), 3000);

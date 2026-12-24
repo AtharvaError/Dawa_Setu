@@ -24,5 +24,5 @@ const api = {
 
 export default ({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
-  return { root: 'web', build: { outDir: '../dist', emptyOutDir: true }, plugins: [api] };
+  return { root: 'web', build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: { main: 'web/index.html', impact: 'web/impact.html' } } }, plugins: [api] };
 };

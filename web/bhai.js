@@ -12,7 +12,7 @@ const words = {
     'No linked notice for this check. Absence from a list does not establish safety or authenticity.',
     'Optional AI sends only the medicine name to the label service. Never enter personal details.',
     'Which form is on the label?', 'New check', 'Listen', 'Check the complete listing and pack size with your pharmacist. Never switch based on price.',
-    'Enter one ingredient exactly as printed for a catalogue search.', 'Type the code alone, without spaces.', 'Read only the matches below. Other checks may still be needed.'
+    'Enter one ingredient exactly as printed for a catalogue search.', 'Type the code alone, without spaces.', 'Read only the matches below. Other checks may still be needed.', 'Speak'
   ],
   mr: [
     'Bhai ला विचारा', 'एकाच पॅकवरील सर्व घटक लिहा, उदा. Mefenamic Acid + Paracetamol. मी सरकारी सूचना, बॅच आणि जन औषधी किंमत तपासू शकतो. वैयक्तिक माहिती लिहू नका.',
@@ -25,7 +25,7 @@ const words = {
     'या तपासणीसाठी सूचनेची लिंक नाही. यादीत नाव नसल्याने औषध सुरक्षित किंवा अस्सल ठरत नाही.',
     'AI वापरल्यास औषधाचे नाव बाहेरच्या सेवेला पाठवले जाते. वैयक्तिक माहिती देऊ नका.',
     'पॅकवर औषधाचा कोणता प्रकार लिहिला आहे?', 'नवीन तपासणी', 'ऐका', 'नाव व पॅकचा आकार फार्मासिस्टशी तपासा. किंमत पाहून औषध बदलू नका.',
-    'किंमतीसाठी पॅकवरील एक घटक लिहा.', 'फक्त बॅच क्रमांक सलग लिहा.', 'खालील जुळणाऱ्या नोंदी पाहा. आणखी तपासणी लागू शकते.'
+    'किंमतीसाठी पॅकवरील एक घटक लिहा.', 'फक्त बॅच क्रमांक सलग लिहा.', 'खालील जुळणाऱ्या नोंदी पाहा. आणखी तपासणी लागू शकते.', 'बोला'
   ],
   hi: [
     'Bhai से पूछें', 'एक ही पैक की पूरी सामग्री लिखें, जैसे Mefenamic Acid + Paracetamol। मैं सरकारी सूचना, बैच और जन औषधि का दाम जाँच सकता हूँ। निजी जानकारी न लिखें।',
@@ -38,7 +38,7 @@ const words = {
     'इस जाँच की सूचना का लिंक नहीं मिला। सूची में नाम न होना सुरक्षा या असली होने का प्रमाण नहीं है।',
     'AI इस्तेमाल करने पर दवा का नाम बाहरी सेवा को भेजा जाता है। निजी जानकारी न दें।',
     'पैक पर दवा का कौन सा रूप लिखा है?', 'नई जाँच', 'सुनें', 'पूरी जानकारी और पैक का आकार फार्मासिस्ट से जाँचें। दाम देखकर दवा न बदलें।',
-    'दाम के लिए पैक पर लिखा एक घटक भेजें।', 'सिर्फ़ बैच नंबर बिना स्पेस के लिखें।', 'नीचे मिली जानकारी देखें। और जाँच ज़रूरी हो सकती है।'
+    'दाम के लिए पैक पर लिखा एक घटक भेजें।', 'सिर्फ़ बैच नंबर बिना स्पेस के लिखें।', 'नीचे मिली जानकारी देखें। और जाँच ज़रूरी हो सकती है।', 'बोलें'
   ]
 };
 
@@ -52,8 +52,26 @@ export function intent(text, hasNames = false) {
   return 'check';
 }
 
+// The chat's routing for one medicine check, kept pure so tests/mixed-language.test.js runs the same code without a page.
+// confirm: a complete local read · ai: offer the AI reader · cannot: an unreadable part blocks any verdict · retype: ask again.
+// Text the AI spelling reader may receive: at least one letter, at most 6 digits in all (a strength like "650", never a
+// phone number), spaces and list joiners, at most 80 characters.
+const SENDABLE = /^(?=.*\p{L})(?!(?:\D*\d){7})[\p{L}\p{M}\p{N} +,&.-]{2,80}$/u;
+export function routeCheck(m, text, online = true) {
+  const parts = text.split(/\s*[+,&]\s*|\s+and\s+/i);
+  const found = m.readLabelText(text);
+  // Confirm only a complete read: "paracetamol aur निमेसुलाइड" must not be offered as just paracetamol.
+  if (found.ingredients.length && !m.checkCombo(parts).unknown.length) return { action: 'confirm', names: found.ingredients, form: found.form };
+  // Misspelt or Hindi-script names go to the AI reader; aiNamesOk() then refuses any read that dropped a part.
+  if (online && SENDABLE.test(text)) return { action: 'ai', parts, form: found.form };
+  // Offline: an unreadable part of an explicitly joined list blocks any verdict, it is never silently dropped.
+  return { action: parts.length > 1 ? 'cannot' : 'retype' };
+}
+// AI names are used only if none of the typed parts was dropped and every name is in the official data.
+export const aiNamesOk = (m, names, parts) => names.length >= parts.length && names.every(n => m.aboutIngredient(n).known);
+
 export async function readName(name, send = fetch) {
-  if (!/^[\p{L}\p{M} +.-]{2,80}$/u.test(name)) return [];
+  if (!SENDABLE.test(name)) return [];
   try {
     const res = await send('/api/read-label', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -66,7 +84,7 @@ export async function readName(name, send = fetch) {
   } catch { return []; }
 }
 
-export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate, count = () => {} }) {
+export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate, count = () => {}, listen = null }) {
   const panel = document.createElement('section'); // a .panel: opened from its own pocket like the other tools
   panel.className = 'panel'; panel.hidden = true;
   panel.id = 'bhai';
@@ -85,6 +103,9 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
   document.querySelector('#photo').before(panel);
   const form = panel.querySelector('form'), input = form.querySelector('input');
   const log = form.querySelector('[role=log]'), nav = form.querySelector('nav');
+  // Speak instead of typing: what was heard goes through the same routing as typed text (mixed Hindi-English included).
+  const mic = listen && Object.assign(document.createElement('button'), { type: 'button', className: 'mic', textContent: '🎤' });
+  if (mic) { form.querySelector('.compose').insertBefore(mic, form.querySelector('button[type=submit]')); mic.onclick = () => listen(mic, input, ask); }
   let w, pending, pack, evidence, turn = 0;
   function line(text, mine = false) {
     const p = document.createElement('p');
@@ -117,6 +138,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     panel.querySelector('h2').textContent = w[0];
     input.placeholder = w[2]; input.setAttribute('aria-label', w[2]); input.value = '';
     form.querySelector('button[type=submit]').textContent = w[3];
+    mic?.setAttribute('aria-label', w[27]);
     log.replaceChildren(); answer(w[1]);
   }
   function sources() {
@@ -188,20 +210,16 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
       return answer(items.length ? [w[23], ...items.slice(0, 4).map(p => 'PMBI · ' + p.name + ' · ' + p.unit + ' · ₹' + p.mrp)].join('\n') : w[17]);
     }
     pack = evidence = null;
-    // Never silently drop an unknown component of an explicitly joined list.
-    const parts = text.split(/\s*[+,&]\s*|\s+and\s+/i);
-    // A part in Hindi script goes to the AI reader below; any other unreadable part blocks a verdict.
-    if (parts.length > 1 && parts.some(s => !m.readLabelText(s).ingredients.length && !/[\u0900-\u097F]/.test(s))) return answer(w[16]);
-    const found = m.readLabelText(text);
-    // Confirm only a complete read: "paracetamol aur निमेसुलाइड" must not be offered as just paracetamol.
-    if (found.ingredients.length && !m.checkCombo(parts).unknown.length) return confirm(found.ingredients, found.form);
-    if (!/^[\p{L}\p{M} +.-]{2,80}$/u.test(text) || !navigator.onLine) return answer(w[9]);
+    const route = routeCheck(m, text, navigator.onLine);
+    if (route.action === 'cannot') return answer(w[16]);
+    if (route.action === 'confirm') return confirm(route.names, route.form);
+    if (route.action === 'retype') return answer(w[9]);
     answer(w[9] + '\n' + w[19], [[w[14], async () => {
       if (id !== turn) return;
       nav.replaceChildren(); button(w[4], reset);
       const names = await readName(text);
       if (id !== turn) return;
-      if (names.length >= parts.length && names.every(n => m.aboutIngredient(n).known)) confirm(names, found.form);
+      if (aiNamesOk(m, names, route.parts)) confirm(names, route.form);
       else answer(w[16]);
     }]]);
   }

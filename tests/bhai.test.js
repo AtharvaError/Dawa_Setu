@@ -23,8 +23,10 @@ test('spelling lookup accepts names but rejects brands and provider failures', a
 });
 test('numbers and email addresses stay out of spelling lookup', async () => {
   let calls = 0;
-  for (const text of ['1234567890','someone@example.com']) await readName(text,()=>{calls++});
+  for (const text of ['1234567890','someone@example.com','98765 43210','call 9876 543 210']) await readName(text,()=>{calls++});
   assert.equal(calls,0);
+  await readName('Dolo 650 aur cetirizine', () => { calls++; return { ok: false }; });
+  assert.equal(calls, 1);
 });
 
 test('naming a medicine turns "is it safe?" into a ban check; dose questions stay refused', () => {

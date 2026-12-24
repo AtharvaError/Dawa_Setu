@@ -2,6 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clean, POST } from '../api/read-label.js';
 
+test('a photo with part of the ingredient list cut off is marked incomplete; a full one is not', () => {
+  assert.equal(clean({ ingredients: ['Aceclofenac'], complete: false }).complete, false);
+  assert.equal(clean({ ingredients: ['Aceclofenac'] }).complete, true);
+});
+
 test('clean keeps only expected fields and drops empty ingredients', () => {
   const c = clean({ brand: ' Dolo 650 ', ingredients: [{ name: 'Paracetamol', strength: '650 mg' }, { name: '' }, 'Caffeine'], extra: 'x', has_qr: 'yes' });
   assert.deepEqual(c.ingredients, [{ name: 'Paracetamol', strength: '650 mg' }, { name: 'Caffeine', strength: null }]);

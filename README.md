@@ -100,7 +100,7 @@ Sample data: none needed. The demo inputs are below.
 ## Built for Bharat
 - **Language:** Marathi first, plus Hindi and English. One tap switches; the choice is remembered.
 - **Voice:** a mic for input, and 🔊 on every verdict reads it aloud (Marathi, falling back to a Hindi voice if the phone has none).
-- **Slow internet:** the first load is about **160 KB** with the hero photo (3–4 s on slow 3G); the two other photos load only when scrolled to. Photos are shrunk to ~1200 px JPEG on the phone before upload. The 500 KB alert list loads only when someone checks a batch.
+- **Slow internet:** the page and its code are about **77 KB** gzipped before the hero photo (131 KB before 24 Dec evening); the Jan Aushadhi price list (55 KB) and the live-counter client (38 KB) load after the checker is ready; the two other photos load only when scrolled to. Photos are shrunk to ~1200 px JPEG on the phone before upload. The 500 KB alert list loads only when someone checks a batch.
 - **Offline:** after one visit, name checks, batch checks and on-phone OCR all work in airplane mode.
 - **Low-end phones:** plain HTML and JavaScript; no framework, no login.
 
@@ -114,11 +114,11 @@ Sample data: none needed. The demo inputs are below.
   - **Postgres:** all six official datasets as tables ([`neon/schema.sql`](neon/schema.sql)): 705 banned combinations, 7,521 CDSCO alerts, 299 H2 brands, 427 NLEM medicines, 2,453 Jan Aushadhi products. Plus an anonymous `checks` table (tool, verdict, official ingredient names; nothing else). Loaded by `scripts/neon-seed.mjs`.
   - **Functions:** [`neon/data.ts`](neon/data.ts), the data API next to the database: `/batch` (alert lookup with the same O→0, I→1, B→8 misread rules as the matcher), `/stats`, `/check`, `/live`. Online, a batch check asks it for a few KB instead of downloading the 2.8 MB alert list.
   - **Object Storage:** the 21 government PDFs every verdict cites, in a public bucket, so "Read the order" opens without a GitHub login.
-  - **Realtime:** the "Live: N checks today" line on the checker updates over a sealed live SQL query, with no polling.
+  - **Realtime:** the "Live: N checks today" line on the checker updates over a sealed live SQL query, with no polling. [`/impact.html`](https://dawa-setu-two.vercel.app/impact.html) is a one-screen view for the pitch: the last 7 days' checks and the most-checked banned combinations, live.
   - Offline, the app still answers from the bundled JSON; Neon is never required to get a verdict.
 - **Matching:** `shared/matcher.js` is pure functions, shared by the web app and the bot.
 - **Data pipeline:** `scripts/build_*.py` turn the official PDFs/HTML in `data/raw/` into the JSON in `data/build/` (see [`data/SOURCES.md`](data/SOURCES.md)).
-- **Tests:** `node --test tests/` covers the matcher rules, label parsing, the AI fallback and the bot.
+- **Tests:** `node --test tests/` covers the matcher rules, label parsing, the AI fallback, the chat, and 52 mixed-language inputs (offline). `node scripts/eval-mixed.mjs` runs the same 52 through the live AI reader; `scripts/eval-photos.browser.js` + `node scripts/eval-photos.mjs` do the same for spoiled photos.
 
 ## How to run it locally
 ```powershell

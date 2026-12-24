@@ -1,6 +1,6 @@
 // Offline: keep the app shell and the government lists on the phone after the first visit.
 // Pages: network first (so a new deploy shows up), cached copy when offline. Hashed assets: cache first.
-const CACHE = 'dawa-setu-v5';
+const CACHE = 'dawa-setu-v6';
 const EXTRA = ['https://cdn.jsdelivr.net', 'https://tessdata.projectnaptha.com']; // tesseract files, cached after first use
 
 self.addEventListener('install', e => {
@@ -9,10 +9,10 @@ self.addEventListener('install', e => {
     const page = await fetch('/', { cache: 'no-store' });
     const html = await page.clone().text();
     const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(m => m[1]);
-    // The CDSCO alerts list is a lazy chunk; fetch it now so batch checks also work offline. Tesseract stays lazy (online first use).
+    // The CDSCO alerts and Jan Aushadhi lists are lazy chunks; fetch it now so batch checks also work offline. Tesseract stays lazy (online first use).
     for (const a of [...assets]) {
       const js = await (await fetch(a)).text();
-      for (const m of js.matchAll(/\.\/(alerts-[\w-]+\.js)/g)) assets.push('/assets/' + m[1]);
+      for (const m of js.matchAll(/\.\/((?:alerts|jan_aushadhi)-[\w-]+\.js)/g)) assets.push('/assets/' + m[1]);
     }
     await c.put('/', page);
     await c.addAll([...assets, '/manifest.webmanifest', '/icon-192.png', '/img/strip.webp', '/img/worry.webp', '/img/village.webp', '/fonts/mukta-800-dev.woff2', '/fonts/mukta-800-lat.woff2']);

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dawa Setu · this week</title>
+  <meta name="robots" content="noindex">
+  <style>
+    /* One screen for the pitch: what people checked in the last 7 days, live from Neon. Same palette as the site. */
+    @font-face { font-family: Mukta; font-weight: 800; font-display: swap; src: url(/fonts/mukta-800-lat.woff2) format("woff2"); }
+    @font-face { font-family: Mukta; font-weight: 800; font-display: swap; src: url(/fonts/mukta-800-dev.woff2) format("woff2"); unicode-range: U+0900-097F; }
+    :root { --night: #0c1530; --ink: #f2f5f3; --dim: #9aa6bd; --mint: #4fd1b5; --red: #ff8a80; --line: #24305a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--night); color: var(--ink); font: 20px/1.5 system-ui, sans-serif;
+      display: grid; align-content: center; padding: 6vh 7vw; }
+    h1, .n, li b { font-family: Mukta, system-ui, sans-serif; font-weight: 800; }
+    h1 { font-size: clamp(32px, 4.4vw, 64px); line-height: 1.1; margin: 0 0 .2em; }
+    .sub { color: var(--dim); margin: 0 0 6vh; }
+    .sub i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--mint); margin-right: 8px; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 50% { opacity: .3; } }
+    @media (prefers-reduced-motion: reduce) { .sub i { animation: none; } }
+    .totals { display: flex; gap: 8vw; flex-wrap: wrap; margin-bottom: 6vh; }
+    .n { display: block; font-size: clamp(56px, 9vw, 140px); line-height: 1; font-variant-numeric: tabular-nums; }
+    .bad .n { color: var(--red); }
+    .totals span:last-child { color: var(--dim); }
+    h2 { font-size: 20px; font-weight: 600; color: var(--dim); margin: 0 0 1em; }
+    ol { list-style: none; margin: 0; padding: 0; max-width: 900px; }
+    li { display: flex; justify-content: space-between; gap: 2em; padding: .55em 0; border-top: 1px solid var(--line); font-size: clamp(20px, 2vw, 30px); }
+    li b { color: var(--red); font-variant-numeric: tabular-nums; }
+    .empty { color: var(--dim); }
+  </style>
+</head>
+<body>
+  <h1>दवा सेतू · Dawa Setu, last 7 days</h1>
+  <p class="sub"><i></i>Live from the database. Only the tool, the verdict and official ingredient names are counted, never a person.</p>
+  <div class="totals">
+    <div><span class="n" id="total">0</span><span>medicines checked</span></div>
+    <div class="bad"><span class="n" id="bad">0</span><span>were banned or on a fake-batch alert</span></div>
+  </div>
+  <h2>Most-checked banned combinations</h2>
+  <ol id="top"><li class="empty">No banned combination checked yet this week.</li></ol>
+  <script type="module">
+    import { createRealtimeClient } from '@neon/realtime/client';
+    import { NEON } from '../shared/strings.js';
+    const BAD = ['banned', 'alert'];
+    const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+    const title = s => s.replace(/\b[a-z]/g, c => c.toUpperCase());
+    function render(rows) {
+      document.getElementById('total').textContent = rows.reduce((s, r) => s + r.n, 0);
+      document.getElementById('bad').textContent = rows.filter(r => BAD.includes(r.level)).reduce((s, r) => s + r.n, 0);
+      const top = rows.filter(r => r.level === 'banned' && r.names?.length).slice(0, 6);
+      if (top.length) document.getElementById('top').innerHTML =
+        top.map(r => `<li><span>${esc(title(r.names.join(' + ')))}</span><b>${r.n}</b></li>`).join('');
+    }
+    const seal = () => fetch(`${NEON.api}/week`, { method: 'POST' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const sub = createRealtimeClient({ url: NEON.realtime }).subscribe({ sealer: { seal } });
+    sub.onChange(s => render(s.data ?? []));
+    sub.autoRenew();
+  </script>
+</body>
+</html>
