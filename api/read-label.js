@@ -42,6 +42,13 @@ export async function POST(request) {
     return Response.json({ ok: false, error: 'bad_image' }, { status: 400 });
   }
 
+  const out = await readLabel(image);
+  if (out.error) return Response.json({ ok: false, ...out }, { status: 502 });
+  return Response.json({ ok: true, ...out });
+}
+
+// Shared with the WhatsApp bot. Returns { label, model } or { error, upstream? }.
+export async function readLabel(image, timeoutMs = 25_000) {
   const r = await fetch(GATEWAY, {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.EXPLABS_API_KEY}`, 'Content-Type': 'application/json' },
@@ -49,15 +56,15 @@ export async function POST(request) {
       model: MODEL,
       messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, { type: 'image_url', image_url: { url: image } }] }],
     }),
-    signal: AbortSignal.timeout(25_000),
+    signal: AbortSignal.timeout(timeoutMs),
   }).catch(() => null);
   // 402 usually means the gateway account still needs its card verification.
-  if (!r || !r.ok) return Response.json({ ok: false, error: 'ai_unavailable', upstream: r?.status ?? 0 }, { status: 502 });
+  if (!r || !r.ok) return { error: 'ai_unavailable', upstream: r?.status ?? 0 };
 
   const data = await r.json().catch(() => ({}));
   const text = data.choices?.[0]?.message?.content ?? '';
   let label = null;
   try { label = JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] ?? ''); } catch { /* fall through */ }
-  if (!label) return Response.json({ ok: false, error: 'unreadable' }, { status: 502 });
-  return Response.json({ ok: true, label: clean(label), model: data.model ?? MODEL });
+  if (!label) return { error: 'unreadable' };
+  return { label: clean(label), model: data.model ?? MODEL };
 }
