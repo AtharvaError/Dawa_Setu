@@ -8,7 +8,7 @@ import { makeMatcher } from '../shared/matcher.js';
 import { smsLang, smsVerdict } from '../shared/sms.js';
 import { T } from '../shared/strings.js';
 import { readText } from './read-label.js';
-import { routeCheck, aiNamesOk } from '../shared/routing.js';
+import { routeCheck, aiRead } from '../shared/routing.js';
 import banned from '../data/build/banned_fdc.json' with { type: 'json' };
 import h2 from '../data/build/schedule_h2.json' with { type: 'json' };
 import nlem from '../data/build/nlem.json' with { type: 'json' };
@@ -34,7 +34,8 @@ export async function smsReply(text) {
   if (route.action === 'confirm') return smsVerdict(m, lang, { names: route.names, form: route.form || '', brands: route.brands });
   if (route.action === 'ai') {
     const r = await readText(text).catch(() => null);
-    if (r?.names?.length && aiNamesOk(m, r.names, route.parts)) return smsVerdict(m, lang, { names: r.names, form: route.form || '' });
+    const ok = aiRead(m, r, route.parts);
+    if (ok) return smsVerdict(m, lang, { names: ok.names, form: route.form || '', brands: ok.brands });
     if (r?.names?.length || r?.brand) return smsVerdict(m, lang, { names: [...(r.names || []), r.brand].filter(Boolean) });
   }
   return smsVerdict(m, lang, { names: route.parts || [text] }); // unknown words: "not sure", with how to send the composition

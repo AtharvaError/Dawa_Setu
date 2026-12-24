@@ -41,5 +41,7 @@ test('a rumour never hides a ban: the lists decide, the claim only picks the hea
   assert.equal(judgeClaim(fake, 'safe').body, 'say_clear', '"safe" message: no ban found, but that is not proof it is safe');
   assert.equal(judgeClaim(fake, 'other').head, 'claimOther');
   assert.equal(judge('Dolo 650', 'banned').cls, 'unsure', 'a brand is never judged');
-  for (const lang of ['mr', 'hi', 'en']) for (const k of ['claimStillBanned', 'say_claimStillBanned', 'claimCombos']) assert.ok(T[lang][k], `${lang}.${k}`);
+  assert.equal(judge('Dolo 650', 'fake').head, 'claimFake', '"brand X is fake": fake medicines are listed by batch, so point to the batch check');
+  assert.equal(judge('paracetamol', 'fake').head, 'claimFake');
+  for (const lang of ['mr', 'hi', 'en']) for (const k of ['claimStillBanned', 'say_claimStillBanned', 'claimCombos', 'claimFake', 'say_claimFake']) assert.ok(T[lang][k], `${lang}.${k}`);
 });

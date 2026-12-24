@@ -200,6 +200,9 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms, b
 // a: aboutIngredient(name); level: checkCombo([name]).level, the name box's own verdict (banned / restricted / stayed).
 // Returns string keys for shared/strings.js and the list rows to cite.
 export function judgeClaim(a, claim, level) {
+  // "X is fake": CDSCO lists fake and failed batches by batch number, never a whole brand, so point to the batch check.
+  const fake = ['fake', 'recalled'].includes(claim) && !(a.known && a.alone);
+  if (fake) return { cls: 'info', head: 'claimFake', body: 'say_claimFake', list: [] };
   if (!a.known) return { cls: 'unsure', head: 'unsure', body: 'say_unsure', list: [] };
   if (a.alone && level !== 'banned') return { cls: level, head: level, body: 'say_' + level, list: [a.alone] };
   if (a.alone) return claim === 'banned' ? { cls: 'banned', head: 'claimTrue', body: 'say_claimTrue', list: [a.alone] }

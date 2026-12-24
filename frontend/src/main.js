@@ -196,10 +196,10 @@ $('#combo').addEventListener('submit', async e => {
   if (!ingredients.length || !m.checkCombo(ingredients, form).unknown.length || !navigator.onLine) return;
   const r = await fetch('/api/read-label', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: typed }) })
     .then(r => r.json()).catch(() => ({}));
-  if (!r.ok || !r.names?.length || typed !== $('#ing').value) return;
+  if (!r.ok || !(r.names?.length || r.brand) || typed !== $('#ing').value) return;
   // A typed brand ("Dolo 650 aur cetirizine") stays in as a name we can't verify: we never guess what a brand contains,
   // so the verdict can't turn green on the other names alone.
-  const names = r.brand ? [...r.names, r.brand] : r.names;
+  const names = [...(r.names || []), r.brand].filter(Boolean);
   last = () => show(`<p class="note">${t('aiUnderstood')}: <b>${esc(names.join(' + '))}</b></p>` + renderCombo(names, form, brand || r.brand || ''));
   last();
 });
@@ -391,8 +391,15 @@ $('#msg').addEventListener('submit', async e => {
 });
 
 function renderClaim({ names = [], claim, summary }) {
-  const said = summary ? `<p class="note">${t('msgSays')}: ${esc(summary)}</p>` : '';
+  let said = summary ? `<p class="note">${t('msgSays')}: ${esc(summary)}</p>` : '';
   if (!names.length) return said + `<p class="note">${t('empty')}</p>`;
+  const read = [];
+  if (claim !== 'fake' && claim !== 'recalled') names = names.flatMap(n => {
+    const b = !m.aboutIngredient(n).known && m.checkCombo([n]).brands[0];
+    if (b) read.push(`<p class="note">${fmt(t('brandNote'), { b: `<b>${esc(b.brand)}</b>`, i: `<b>${esc(b.ingredients.join(' + '))}</b>` })}</p>`);
+    return b ? b.ingredients : [n];
+  });
+  said += read.join('');
   // "Codeine and chlorpheniramine syrup": a ban is usually on the combination, so check the names together first;
   // one by one, each would read "not banned outright".
   const known = names.length > 1 && names.every(n => m.aboutIngredient(n).known);

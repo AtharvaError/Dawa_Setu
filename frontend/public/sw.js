@@ -1,6 +1,6 @@
 // Offline: keep the app shell and the government lists on the phone after the first visit.
 // Pages: network first (so a new deploy shows up), cached copy when offline. Hashed assets: cache first.
-const CACHE = 'dawa-setu-v7';
+const CACHE = 'dawa-setu-v8';
 const EXTRA = ['https://cdn.jsdelivr.net', 'https://tessdata.projectnaptha.com']; // tesseract files, cached after first use
 
 self.addEventListener('install', e => {

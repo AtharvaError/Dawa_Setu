@@ -29,5 +29,10 @@ export function routeCheck(m, text, online = true) {
 }
 // A typed "yes" to "is this the complete composition?" (Hinglish, Marathi, Hindi), same as pressing the Yes button.
 export const YES = /^(yes|y|ok|okay|ha+n?|haa?n|ho|hoy|ji|ji haan|theek|thik|sahi|हाँ|हां|हा|होय|हो|जी|जी हाँ|ठीक|बरोबर)[\s!.।]*$/i;
-// AI names are used only if none of the typed parts was dropped and every name is in the official data.
-export const aiNamesOk = (m, names, parts) => names.length >= parts.length && names.every(n => m.aboutIngredient(n).known);
+// The AI's spelling fix { names, brand }, judged again by the matcher: used only if no typed part was dropped and every name is
+// in the official data or is an exact NPPA brand ("क्रोसिन" -> brand "Crocin" -> paracetamol). Else null, which means "not sure".
+export function aiRead(m, r, parts) {
+  const names = [...(r?.names || []), r?.brand].filter(Boolean);
+  const c = names.length >= parts.length && m.checkCombo(names);
+  return c && c.input.length && !c.unknown.length ? { names: c.input, brands: c.brands } : null;
+}

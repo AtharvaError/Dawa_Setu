@@ -1,4 +1,4 @@
-import { intent, routeCheck, aiNamesOk, SENDABLE, YES } from '../../shared/routing.js';
+import { intent, routeCheck, aiRead, SENDABLE, YES } from '../../shared/routing.js';
 // A conversation holds only the last confirmed pack and an optional pending question.
 // Only an explicit name or photo read uses the label API; chat history is not sent.
 const words = {
@@ -55,8 +55,8 @@ export async function readName(name, send = fetch) {
     });
     if (!res.ok) return [];
     const data = await res.json();
-    return data.ok && !data.brand && Array.isArray(data.names) && data.names.length <= 12 &&
-      data.names.every(n => typeof n === 'string' && n.trim() && n.length <= 100) ? data.names : [];
+    const names = data.ok && Array.isArray(data.names) ? [...data.names, ...(data.brand ? [data.brand] : [])] : [];
+    return names.length <= 12 && names.every(n => typeof n === 'string' && n.trim() && n.length <= 100) ? names : [];
   } catch { return []; }
 }
 
@@ -270,7 +270,9 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     if (price) {
       const query = text.replace(/\b(price|cost|mrp|daam|kimat|of)\b|किंमत|कीमत|दाम|भाव/gi, '').trim();
       if (query) pack = evidence = null;
-      const names = query ? [query] : pack;
+      // "paracetamol ka daam", "Dolo 650 price": the matcher finds the name (or the NPPA brand) inside the words
+      const c = query && m.checkCombo([query]);
+      const names = query ? (c.input.length && !c.unknown.length ? c.input : [query]) : pack;
       if (!names || names.length !== 1 || !m.aboutIngredient(names[0]).known) {
         pending = 'price'; return answer(w[24]);
       }
@@ -288,7 +290,8 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
       nav.replaceChildren(); button(w[4], reset);
       const names = await readName(text);
       if (id !== turn) return;
-      if (aiNamesOk(m, names, route.parts)) confirm(names, route.form);
+      const ok = aiRead(m, { names }, route.parts);
+      if (ok) confirm(ok.names, route.form, ok.brands);
       else answer(w[16], backPhoto); // a brand or unreadable name: read the back of the strip instead
     }]]);
   }

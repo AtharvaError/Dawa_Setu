@@ -34,8 +34,8 @@
   <h1>दवा सेतू · Dawa Setu, last 7 days</h1>
   <p class="sub"><i></i>Live from the database. Only the tool, the verdict and official ingredient names are counted, never a person.</p>
   <div class="totals">
-    <div><span class="n" id="total">0</span><span>medicines checked</span></div>
-    <div class="bad"><span class="n" id="bad">0</span><span>were banned or on a fake-batch alert</span></div>
+    <div><span class="n" id="total">…</span><span>medicines checked</span></div>
+    <div class="bad"><span class="n" id="bad">…</span><span>were banned or on a fake-batch alert</span></div>
   </div>
   <h2>Most-checked banned combinations</h2>
   <ol id="top"><li class="empty">No banned combination checked yet this week.</li></ol>
@@ -48,9 +48,12 @@
     function render(rows) {
       document.getElementById('total').textContent = rows.reduce((s, r) => s + r.n, 0);
       document.getElementById('bad').textContent = rows.filter(r => BAD.includes(r.level)).reduce((s, r) => s + r.n, 0);
-      const top = rows.filter(r => r.level === 'banned' && r.names?.length).slice(0, 6);
+      // One combination however it was typed (order, case) and wherever it was checked (page, Bhai, SMS)
+      const by = new Map();
+      for (const r of rows) if (r.level === 'banned' && r.names?.length) { const k = r.names.map(n => n.toLowerCase()).sort().join(' + '); by.set(k, (by.get(k) || 0) + r.n); }
+      const top = [...by].sort((a, b) => b[1] - a[1]).slice(0, 6);
       if (top.length) document.getElementById('top').innerHTML =
-        top.map(r => `<li><span>${esc(title(r.names.join(' + ')))}</span><b>${r.n}</b></li>`).join('');
+        top.map(([k, n]) => `<li><span>${esc(title(k))}</span><b>${n}</b></li>`).join('');
     }
     const seal = () => fetch(`${NEON.api}/week`, { method: 'POST' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const sub = createRealtimeClient({ url: NEON.realtime }).subscribe({ sealer: { seal } });

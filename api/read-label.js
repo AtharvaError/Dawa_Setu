@@ -30,7 +30,7 @@ never say whether the medicine is genuine, safe, banned or what dose to take.`;
 const TEXT_PROMPT = `An Indian user typed or spoke the name of a medicine or its ingredients. It may be in Devanagari (Hindi/Marathi),
 Hinglish, or misspelt. Reply with JSON only: {"names": [string], "brand": string|null}.
 "names": the English generic ingredient names they wrote, spelling fixed (e.g. "पैरासिटामोल" -> "Paracetamol", "nimesulid" -> "Nimesulide").
-"brand": a brand name they wrote, as written in English letters, else null.
+"brand": a brand name they wrote, spelt in English letters the way it is printed on Indian packs (e.g. "क्रोसिन" -> "Crocin", "दोलो 650" -> "Dolo 650"), else null.
 Rules: only fix spelling and script; never add an ingredient they did not write; never fill in what a brand contains from memory;
 skip words that are not medicine names (goli, wali, tablet, dawa); never say whether it is safe, banned or what dose to take.
 Text: `;
@@ -133,7 +133,10 @@ async function askOne(p, content, timeoutMs, retry = true) {
   // 404 = model not available to this key; 402 = gateway card check pending; 429 = no quota or a burst (several checks at
   // once): wait a second and ask the same provider once more before falling through.
   if (r?.status === 429 && retry) { await new Promise(s => setTimeout(s, 1000)); return askOne(p, content, timeoutMs, false); }
-  if (!r || !r.ok) return { error: 'ai_unavailable', upstream: r?.status ?? 0 };
+  if (!r || !r.ok) {
+    console.warn('read-label:', new URL(url).host, 'answered', r?.status ?? 'nothing'); // which provider failed, never the key
+    return { error: 'ai_unavailable', upstream: r?.status ?? 0 };
+  }
 
   const data = await r.json().catch(() => ({}));
   const text = data.choices?.[0]?.message?.content ?? '';

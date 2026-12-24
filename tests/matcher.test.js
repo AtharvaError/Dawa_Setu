@@ -177,3 +177,12 @@ test('the two once-missing gazette notices are in the ban list with their right 
   const m = makeMatcher({ banned: rows, alerts: [], h2: j('schedule_h2.json'), nlem: j('nlem.json'), janAushadhi: j('jan_aushadhi.json'), synonyms: j('synonyms.json') });
   assert.equal(m.checkCombo(['Glucosamine', 'Vitamin C', 'Calcium', 'Methyl Sulfonyl Methane', 'Chondroitin', 'Manganese']).level, 'banned');
 });
+
+test('an AI-transliterated brand counts only through NPPA, and a dropped part still means not sure', async () => {
+  const { aiRead } = await import('../shared/routing.js');
+  const m = makeMatcher({ banned: j('banned_fdc.json'), alerts: [], h2: j('schedule_h2.json'), nlem: j('nlem.json'), janAushadhi: j('jan_aushadhi.json'), synonyms: j('synonyms.json'), brands: j('brands.json') });
+  assert.deepEqual(aiRead(m, { names: [], brand: 'Crocin' }, ['क्रोसिन']).names, ['paracetamol']);
+  assert.equal(aiRead(m, { names: ['Nimesulide'] }, ['निमेसुलाइड', 'पेरासिटामोल']), null);
+  assert.equal(aiRead(m, { names: [], brand: 'Combiflam' }, ['कॉम्बिफ्लेम']), null);
+  assert.deepEqual(aiRead(m, { names: ['Nimesulide', 'Paracetamol'] }, ['a', 'b']).names, ['nimesulide', 'paracetamol']);
+});

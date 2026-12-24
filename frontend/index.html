@@ -279,6 +279,7 @@
     .faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
     .faq summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
     .faq p { margin: 8px 0 0; color: var(--ink-2); }
+    html[lang=mr] .faq details:not([lang=mr]), html[lang=hi] .faq details:not([lang=hi]), html[lang=en] .faq details:not([lang=en]) { display: none; }
     .never { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
     .never li { padding-left: 34px; position: relative; max-width: 60ch; }
     .never li::before { content: "✕"; position: absolute; left: 0; top: 0; width: 24px; height: 24px; display: grid; place-items: center;
@@ -301,7 +302,8 @@
     .contact-dock a:hover { border-color: var(--seal); background: var(--seal-bg); }
     .contact-dock svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
     body:has(#bhai:not([hidden])) .contact-dock { display: none; }
-    @media (max-width: 600px) { .contact-dock { left: 10px; gap: 14px; } .contact-dock a { padding-inline: 11px; } footer { padding-bottom: 130px; } }
+    /* Phones: two round icon buttons in one row, so the dock never sits on top of a result's buttons; the words stay for screen readers. */
+    @media (max-width: 600px) { .contact-dock { left: 10px; flex-direction: row; gap: 10px; } .contact-dock a { width: 52px; height: 52px; padding: 0; justify-content: center; } .contact-dock span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } footer { padding-bottom: 90px; } }
 
     /* Reveal photos as they scroll in (only when JS runs and motion is allowed) */
     .js [data-reveal] { transition: clip-path .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
@@ -571,7 +573,7 @@
   </footer>
   <div class="contact-dock">
     <a class="wa-contact" href="https://wa.me/?text=https%3A%2F%2Fdawa-setu-two.vercel.app%2F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.7 7.4L4 20l1-3.6A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="m11 9 4 3-4 3M9 12h6"/></svg><span data-t="waShare">WhatsApp शेअर</span></a>
-    <a href="#sms-access"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>SMS</a>
+    <a href="#sms-access"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>SMS</span></a>
   </div>
   <script type="module" src="./src/main.js"></script>
 </body>

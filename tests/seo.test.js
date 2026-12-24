@@ -16,6 +16,7 @@ test('index.html carries its text, FAQ and valid structured data before any scri
 test('FAQ verdicts are the matcher\'s own, and llms.txt repeats them', () => {
   assert.deepEqual(faq().map(f => f.level), ['banned', 'banned', 'restricted', 'restricted', 'clear', 'how']);
   assert.ok(faq().every(f => llms().includes(f.a)));
+  for (const l of ['mr', 'hi']) assert.deepEqual(faq(l).map(f => f.level), faq().map(f => f.level), `${l} FAQ gives the same verdicts`);
 });
 
 test('every verdict can say how fresh the lists are', () => {

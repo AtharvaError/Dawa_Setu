@@ -165,7 +165,7 @@ dawa-setu/
 │   ├── build/seo.mjs          Build step: Marathi text, FAQ and schema.org data written into the HTML
 │   └── eval/                  Live evaluations: mixed-language inputs, messy photos
 │
-├── tests/                     node:test suites (60 tests) + fixtures/
+├── tests/                     node:test suites (61 tests) + fixtures/
 ├── docs/
 │   ├── evaluation/            Results of the live evaluations
 │   ├── testing/               Manual QA checklist
@@ -198,7 +198,7 @@ dawa-setu/
 git clone https://github.com/AtharvaError/Dawa_Setu.git
 cd Dawa_Setu
 npm install
-npm test             # 60 tests, offline
+npm test             # 61 tests, offline
 npm run dev          # http://localhost:5173, with /api served by the dev server
 ```
 
@@ -296,7 +296,7 @@ Every feature run at least twice on the live site, in Marathi, Hindi and English
 - **Language:** Marathi first, plus Hindi and English, all hand-written (no machine translation at run time). The choice is remembered.
 - **Voice in and out:** speak the question, hear the answer. Marathi falls back to a Hindi voice if the phone has none.
 - **SMS:** works from a keypad phone with no internet.
-- **Slow connection:** about 77 KB gzipped before the hero photo. Prices, the live counter and the 2.8 MB alert list load only when needed. Photos are shrunk on the phone before upload.
+- **Slow connection:** about 90 KB of HTML and JavaScript (compressed), about 250 KB with the hero photo and the heading fonts. Prices, the live counter and the 2.8 MB alert list load only when needed. Photos are shrunk on the phone before upload.
 - **Offline:** after one visit, name checks, batch checks and photo reading all work in airplane mode.
 - **Low-end phones:** no framework; one self-hosted headline font (`font-display: swap`); animations are CSS only and stop under "reduce motion".
 

@@ -10,14 +10,15 @@ test('Bhai routes mixed-language questions and prioritizes clinical boundaries',
   assert.equal(intent('source?'), 'source');
   assert.equal(intent('Mefenamic Acid + Paracetamol'), 'check');
 });
-test('spelling lookup accepts names but rejects brands and provider failures', async () => {
+test('spelling lookup returns names and a brand in English letters, and rejects bad replies and provider failures', async () => {
   const send = data => async (path, options) => {
     assert.equal(path, '/api/read-label');
     assert.deepEqual(JSON.parse(options.body), {text:'nimesulid'});
     return Response.json(data);
   };
   assert.deepEqual(await readName('nimesulid',send({ok:true,names:['Nimesulide']})),['Nimesulide']);
-  for (const data of [{ok:false},{ok:true,names:['x'],brand:'x'},{ok:true,names:[null]}])
+  assert.deepEqual(await readName('nimesulid',send({ok:true,names:[],brand:'Crocin'})),['Crocin']);
+  for (const data of [{ok:false},{ok:true,names:[null]},{ok:true,names:['x'],brand:7}])
     assert.deepEqual(await readName('nimesulid',send(data)),[]);
   assert.deepEqual(await readName('nimesulid',async()=>{throw Error('offline')}),[]);
   assert.deepEqual(await readName('nimesulid',async()=>new Response(null,{status:429})),[]);
