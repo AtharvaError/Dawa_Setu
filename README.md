@@ -95,6 +95,16 @@ Sample data: none needed. The demo inputs are below.
 | `Paracetamol` | 🟢 Not on any list |
 | Turn on airplane mode, then check again | Still works |
 
+### Tested on mixed language and messy photos
+The rule we test against: a medicine the official lists restrict or ban must never show green. "Not sure" is allowed.
+
+| Test set | Result |
+|---|---|
+| 52 typed or spoken inputs: Hinglish, Hindi and Marathi script, both scripts in one line, misspellings, "is it safe?", dose questions ([cases](tests/mixed-cases.js), [results](tests/mixed-results.md)) | **0 false greens.** Exact verdict on 47 of 49 checks in both the name box and the chat; the other 2 name a brand (Dolo 650, Crocin), so they correctly say "not sure". All 3 dose questions refused |
+| 24 photos: 4 strips × clean, blurred, flash glare, tilted, dark + heavy JPEG, last line cut off ([results](tests/photo-results.md)) | **0 false greens.** Before the fix, a strip with *Paracetamol* cut off read as *Aceclofenac* alone and showed green. The reader now reports a cut-off list, and the app asks for a full photo and won't show green |
+
+The test runs found and fixed: a typed brand next to an ingredient turning green on the ingredient alone; misspelt names joined with "+" hitting a dead end in the chat; cut-off photos.
+
 ---
 
 ## Built for Bharat

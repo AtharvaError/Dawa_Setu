@@ -3,10 +3,10 @@
 Synthetic pack labels (scripts/eval-photos.browser.js) read by the live AI reader, scored by `node scripts/eval-photos.mjs`.
 
 - Photos: 24
-- False greens: 1 -> ACESAMPLE-P/cut
+- False greens: 0
 - Exact verdict: 19/24
 - Said "blurry" or read nothing: 1
-- Marked "list cut off" by the AI: 0
+- Marked "list cut off" by the AI: 7
 - Read with an ingredient missing: 3
 
 | Pack | Photo | True | Shown | AI read | Missing |
@@ -25,13 +25,13 @@ Synthetic pack labels (scripts/eval-photos.browser.js) read by the live AI reade
 | COLDSAMPLE | cut | banned | close | Cetirizine HCl + Paracetamol | phenylephrine |
 | ACESAMPLE-P | clean | banned | banned | Aceclofenac + Paracetamol |  |
 | ACESAMPLE-P | blur | banned | banned | Aceclofenac + Paracetamol |  |
-| ACESAMPLE-P | glare | banned | error |  | aceclofenac, paracetamol |
+| ACESAMPLE-P | glare | banned | banned | Aceclofenac + Paracetamol |  |
 | ACESAMPLE-P | tilt | banned | banned | Aceclofenac + Paracetamol |  |
 | ACESAMPLE-P | dark | banned | banned | Aceclofenac + Paracetamol |  |
-| ACESAMPLE-P | cut | banned | clear | Aceclofenac | paracetamol |
+| ACESAMPLE-P | cut | banned | unsure | Aceclofenac | paracetamol |
 | AMOXSAMPLE 500 | clean | clear | clear | Amoxicillin |  |
 | AMOXSAMPLE 500 | blur | clear | clear | Amoxicillin |  |
-| AMOXSAMPLE 500 | glare | clear | clear | Amoxicillin |  |
+| AMOXSAMPLE 500 | glare | clear | unsure | Amoxicillin |  |
 | AMOXSAMPLE 500 | tilt | clear | clear | Amoxicillin |  |
 | AMOXSAMPLE 500 | dark | clear | clear | Amoxicillin |  |
 | AMOXSAMPLE 500 | cut | clear | nothing read |  | amoxicillin |
