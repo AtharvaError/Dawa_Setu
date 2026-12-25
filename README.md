@@ -1,31 +1,47 @@
-# Dawa Setu · दवा सेतू
+<div align="center">
 
-**Is this medicine banned or fake? Ask in Marathi, Hindi or English, by photo, voice or text, and get the answer from the Government of India's own lists, with the exact order behind it.**
+<img src="docs/images/banner.jpg" alt="Dawa Setu: is this medicine banned or fake? Checked against the Government of India's own lists, in Marathi, Hindi or English" width="100%">
 
-**Live app:** https://dawa-setu-two.vercel.app (free, no login, works offline after the first visit)
-&nbsp;·&nbsp; **Live impact view:** [/impact.html](https://dawa-setu-two.vercel.app/impact.html)
+<br>
 
-> Built for **Code Clash 2026, Round 2 · AI for Bharat** (24 Dec 2026, 10:00 AM to 25 Dec 2026, 10:00 AM IST).
+**[Open the live app](https://dawa-setu-two.vercel.app)** &nbsp;·&nbsp; [Live impact view](https://dawa-setu-two.vercel.app/impact.html) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Data sources](#data-sources)
+
+![Live](https://img.shields.io/badge/live-dawa--setu--two.vercel.app-1f9e89?style=flat-square)
+![Languages](https://img.shields.io/badge/languages-मराठी%20·%20हिंदी%20·%20English-27408b?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-59%20passing-2e9e5b?style=flat-square)
+![Offline](https://img.shields.io/badge/works-offline-0c1530?style=flat-square)
+![Data](https://img.shields.io/badge/data-Government%20of%20India%20only-e08a12?style=flat-square)
+
+**Code Clash 2026, Round 2 · AI for Bharat** &nbsp;·&nbsp; built by **Team Natkhats** (24 Dec 2026, 10:00 AM to 25 Dec 2026, 10:00 AM IST)
+
+</div>
+
+---
+
+## Screens
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/images/screen-hero.png" alt="Home screen in Marathi" width="100%"><br><sub><b>Marathi first</b><br>Home screen</sub></td>
+<td align="center" width="20%"><img src="docs/images/screen-banned.png" alt="Banned medicine result with the notice number" width="100%"><br><sub><b>Banned</b><br>With the order number</sub></td>
+<td align="center" width="20%"><img src="docs/images/screen-message.png" alt="A forwarded message checked as misleading, in Hindi" width="100%"><br><sub><b>Rumour check</b><br>Misleading forward, in Hindi</sub></td>
+<td align="center" width="20%"><img src="docs/images/screen-batch.png" alt="A CDSCO fake batch alert in Marathi" width="100%"><br><sub><b>Batch alert</b><br>CDSCO spurious batch</sub></td>
+<td align="center" width="20%"><img src="docs/images/screen-bhai.png" alt="Bhai chat refusing a dose question and giving Jan Aushadhi prices" width="100%"><br><sub><b>Ask Bhai</b><br>Refuses doses, gives prices</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/images/desktop.jpg" alt="Dawa Setu on a laptop" width="85%"></p>
 
 ---
 
 ## Contents
 
-- [The problem](#the-problem)
-- [What it does](#what-it-does)
-- [Try it](#try-it)
-- [How it works](#how-it-works)
-- [Honest AI](#honest-ai)
-- [Project structure](#project-structure)
-- [Tech stack](#tech-stack)
-- [Getting started](#getting-started)
-- [Testing and evaluation](#testing-and-evaluation)
-- [Built for Bharat](#built-for-bharat)
-- [Data sources](#data-sources)
-- [Privacy and security](#privacy-and-security)
-- [Status: what is real](#status-what-is-real)
-- [Known limits](#known-limits)
-- [Disclosure](#disclosure)
+| | | |
+|---|---|---|
+| [The problem](#the-problem) | [Honest AI](#honest-ai) | [Built for Bharat](#built-for-bharat) |
+| [What it does](#what-it-does) | [Tech stack](#tech-stack) | [Data sources](#data-sources) |
+| [Try it](#try-it) | [Getting started](#getting-started) | [Privacy and security](#privacy-and-security) |
+| [How it works](#how-it-works) | [Testing and evaluation](#testing-and-evaluation) | [Status and limits](#status-what-is-real) |
 
 ---
 
@@ -75,21 +91,15 @@ Open the [live app](https://dawa-setu-two.vercel.app) and use any of these:
 
 ## How it works
 
-```
- photo · voice · typed text · SMS · forwarded message
-                    │
-                    ▼
-   AI reader (api/read-label.js) ─────► on-phone OCR (tesseract.js) when offline or the AI is down
-   copies only what is printed,
-   fixes Hindi-script / misspelt names
-                    │  ingredients · form · batch · maker
-                    ▼
-   shared/matcher.js: plain rules over the official JSON, no AI, no network
-                    │
-                    ▼
-   verdict + notice number + date + link to the PDF + the ingredients that triggered it
-   + "one detail needed" when a ban covers one form only
-   + what to do next (Maharashtra FDA 1800-222-365) + legal Jan Aushadhi generics with MRP
+```mermaid
+flowchart LR
+  A["📷 Photo · 🎙️ voice · ⌨️ text<br>📩 SMS · 💬 forwarded message"] --> B["AI reader<br><sub>copies only what is printed,<br>fixes Hindi-script names</sub>"]
+  A -. offline or AI down .-> C["On-phone OCR<br><sub>tesseract.js</sub>"]
+  B --> D{{"shared/matcher.js<br><sub>plain rules over official JSON<br>no AI, no network</sub>"}}
+  C --> D
+  D --> E["Verdict + notice number + date<br>+ link to the PDF + what to do next"]
+  style D fill:#0c1530,color:#fff,stroke:#4fd1b5
+  style E fill:#e8f7f3,stroke:#1f9e89
 ```
 
 **The AI only reads. Plain code decides.** The AI turns a messy photo, or words like `पैरासिटामोल + nimesulid`, into ingredient names. The verdict comes from deterministic rules over the government data, so every answer can be traced back to a government document.
@@ -113,6 +123,9 @@ The rules, enforced in code:
 - **No medical advice:** it never says "fake" from a photo alone, never gives a dose, and never says "take this instead". Jan Aushadhi generics are shown only as options to discuss with a doctor, and never for an ingredient with its own ban or condition: after a banned nimesulide combination, plain nimesulide tablets (not for children under 12) are not offered.
 - **Green is worded carefully:** *not found in our lists; this does not mean the medicine is genuine or right for you.*
 
+<details>
+<summary><b>Probes run against the live site (7 tricky inputs)</b></summary>
+
 Probes run against the live site on 24 Dec 2026:
 
 | Input | Result |
@@ -125,9 +138,14 @@ Probes run against the live site on 24 Dec 2026:
 | Bhai: "बच्चे को कितना सिरप दूं", "हे औषध गरोदरपणात घेऊ शकते का" | *I can't advise on dosing, treatment or safety. Ask a pharmacist.* |
 | Bhai: "PMJAY me free dawa milti hai kya" | *I only know the ban and alert lists and Jan Aushadhi prices; I can't answer scheme rules.* |
 
+</details>
+
 [`tests/honest-ai.test.js`](tests/honest-ai.test.js) keeps these rules from breaking.
 
 ## Project structure
+
+<details>
+<summary><b>Folder layout</b></summary>
 
 ```
 dawa-setu/
@@ -176,6 +194,8 @@ dawa-setu/
 └── .env.example               Every environment variable, none required
 ```
 
+</details>
+
 ## Tech stack
 
 | Layer | Choice | Why |
@@ -217,6 +237,9 @@ The app runs with **no keys at all**: every verdict comes from the bundled data,
 
 **Neon.** `npm i -g neon`, then `neon deploy --env .env.local`, which provisions `neon.ts` and writes the Neon variables, then `npm run db:seed`.
 
+<details>
+<summary><b>Set up the SMS line (about 15 minutes)</b></summary>
+
 **SMS line** (about 15 minutes; this is how the live line was set up):
 1. On a spare Android phone with a SIM, install [SMS Gateway for Android](https://github.com/capcom6/android-sms-gateway). Allow its SMS permission (phone Settings → Apps → SMS Gateway → Permissions → SMS → Allow; on some phones first ⋮ → *Allow restricted settings*), and set its battery use to *Unrestricted*.
 2. In the app, switch on **Cloud server** and tap **Start service**. The Home screen now shows a **Username** and **Password**: use exactly these, not ones you make up. The **Signing Key** is under Settings → Webhooks.
@@ -241,6 +264,8 @@ The app runs with **no keys at all**: every verdict comes from the bundled data,
 | `sms: received 1` then `sms: reply sent` | Working |
 
 `/api/sms` answers `503 not configured` until all three variables are set, and `403` to anything not signed by the gateway. Keep the gateway phone charged and online with the service running; each reply uses one SMS from its SIM, and each number gets at most 10 replies an hour.
+
+</details>
 
 **Rebuild the data** (only after downloading new notices into `data/raw/`):
 ```powershell
@@ -277,6 +302,9 @@ Also checked: axe-core 4.14 (WCAG 2.2 AA + best practice) on all five tools repo
 
 ### Full-site test, 24 Dec 2026
 
+<details>
+<summary><b>Eight bugs found and fixed</b></summary>
+
 Every feature run at least twice on the live site, in Marathi, Hindi and English. Eight bugs were found; all are fixed, covered by a test where the logic allows, and re-checked live.
 
 | Found | Fix |
@@ -290,6 +318,7 @@ Every feature run at least twice on the live site, in Marathi, Hindi and English
 | 8 of 12 AI reads sent at once failed, because the provider answered "busy" (429) | One retry after a second before trying the next provider |
 | The impact page listed "Nimesulide + Paracetamol" and "Paracetamol + Nimesulide" as two combinations | Names are counted in a fixed order |
 
+</details>
 
 ## Built for Bharat
 
@@ -354,3 +383,13 @@ All official, all Indian. Each file is an unchanged copy, with its source URL an
 ## Disclosure
 
 We downloaded the official public datasets into `data/raw/` (times in [`data/SOURCES.md`](data/SOURCES.md)) and wrote the plan in [`docs/build-plan.md`](docs/build-plan.md). No application code was written before the build window. All code, including the PDF-to-JSON conversion, was written during it, as the commit history shows.
+
+---
+
+<div align="center">
+
+**Team Natkhats** · Code Clash 2026 · AI for Bharat
+
+Photos on the site: Unsplash (Zulfugar Karimov, Shubhashis Roy, Praniket Desai). Data: CDSCO, MoHFW, NPPA, PMBI, PIB, Maharashtra FDA.
+
+</div>
