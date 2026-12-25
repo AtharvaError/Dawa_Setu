@@ -33,7 +33,7 @@
 
 A first-time smartphone user in rural Maharashtra can't easily tell whether the cough syrup or painkiller the chemist sold them is banned or fake. That costs them their health and their money.
 
-The facts exist, but they're scattered across hundreds of English gazette PDFs and monthly CDSCO alert tables, which this user will never read. Meanwhile WhatsApp forwards about "banned medicines" spread faster than any correction.
+The facts exist, but they're scattered across hundreds of English gazette PDFs and monthly CDSCO alert tables, which this user will never read. Meanwhile forwarded messages about "banned medicines" spread faster than any correction.
 
 ## What it does
 
@@ -165,7 +165,7 @@ dawa-setu/
 │   ├── build/seo.mjs          Build step: Marathi text, FAQ and schema.org data written into the HTML
 │   └── eval/                  Live evaluations: mixed-language inputs, messy photos
 │
-├── tests/                     node:test suites (62 tests) + fixtures/
+├── tests/                     node:test suites (59 tests) + fixtures/
 ├── docs/
 │   ├── evaluation/            Results of the live evaluations
 │   ├── testing/               Manual QA checklist
@@ -198,7 +198,7 @@ dawa-setu/
 git clone https://github.com/AtharvaError/Dawa_Setu.git
 cd Dawa_Setu
 npm install
-npm test             # 62 tests, offline
+npm test             # 59 tests, offline
 npm run dev          # http://localhost:5173, with /api served by the dev server
 ```
 
@@ -339,7 +339,7 @@ All official, all Indian. Each file is an unchanged copy, with its source URL an
 | Neon database, data API, live counter, public PDFs | ✅ Real |
 | SMS line | ✅ Live: tested end to end on 25 Dec 2026 (text in, verdict SMS back). Replies only while the gateway phone is on and online |
 | My medicines | ✅ Real, stored only on the phone; re-checked when the app opens (no push notifications) |
-| WhatsApp | ❌ Not included: Meta locked the business portfolio (error 131031), so there is no live WhatsApp number. The SMS line covers every phone instead, and the paused webhook stays in git history |
+| WhatsApp | ❌ Not included: there is no WhatsApp integration. The SMS line covers every phone, even a keypad phone |
 
 ## Known limits
 

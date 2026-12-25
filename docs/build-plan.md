@@ -16,7 +16,7 @@
 | Reading labels | **Google Gemini API** (`gemini-3.8-flash`, free tier from Google AI Studio), called only from `api/` so the key never reaches the phone | Free (rate-limited) | In-browser **tesseract.js** OCR + text rules (free, offline, less accurate) |
 | Voice | **Web Speech API** in Chrome (`mr-IN` in and out) | Free | **Sarvam** (Indian; reported ₹1,000 free credits on sign-up) |
 | Data | JSON files in the repo, no database | Free | — |
-| WhatsApp | **Meta WhatsApp Cloud API** test number → `api/whatsapp-meta` on Vercel. *Paused: the Meta business portfolio is locked (error 131031).* | Free | — |
+| WhatsApp | Dropped: no WhatsApp integration. The SMS line covers every phone | — | — |
 | Code + CI | GitHub (public repo) | Free | — |
 
 **Privacy note (goes in the README):** on Gemini's free tier, Google may use inputs to improve its products. So the app tells users to photograph only the medicine pack, never a prescription with a name on it, and photos are never stored.
@@ -55,7 +55,7 @@ bandidawa/
 ├─ scripts/           PDF/JSON → data/build converters (Python)
 ├─ shared/            matcher.js: the ONE verdict engine, used by web + api
 ├─ web/               React + Vite PWA (Marathi, Hindi, English)
-├─ api/               Vercel functions: read-label.js (Gemini), whatsapp.js
+├─ api/               Vercel functions: read-label.js, sms.js
 ├─ tests/             node --test files for the matcher
 └─ README.md          problem, demo link, real vs mocked, sources, disclosure
 ```
@@ -130,9 +130,7 @@ Convert the official files into clean JSON in `data/build/`:
 
 ---
 
-## Phase 8: WhatsApp bot · 02:00–04:30 *(stretch: cut first if behind)*
-- `api/whatsapp-meta.js`: the Meta WhatsApp Cloud API webhook on Vercel; answers come from `shared/bot.js`.
-  - Meta checks the webhook once with `META_VERIFY_TOKEN`; every delivery is checked with `X-Hub-Signature-256` and `META_APP_SECRET`.
+## Phase 8: WhatsApp bot *(dropped: no WhatsApp integration; the SMS line covers every phone)*
   - A photo is downloaded from the Graph API, read by the AI, then checked by the matcher. A typed name goes straight to the matcher.
   - The reply goes out through the Graph API, in Marathi by default, citing the notice number.
 - **Status: built and tested, paused.** Meta has locked the business portfolio (error 131031) and only delivers real messages to published apps. A review has been requested.
@@ -143,7 +141,7 @@ Convert the official files into clean JSON in `data/build/`:
 ## Phase 9: freeze + submit · 04:30–10:00
 - **04:30 feature freeze.** Only bug fixes after this.
 - Test on a cheap Android phone with Chrome throttled to slow 3G.
-- README: problem sentence, live link, how it works, **what's real vs mocked** (WhatsApp on Meta's test number; Gemini free tier), data sources, limits, privacy note, pre-window disclosure.
+- README: problem sentence, live link, how it works, **what's real vs mocked**, data sources, limits, privacy note, pre-window disclosure.
 - Record a 2-minute backup demo video.
 - 08:00 submission ready; 10:00 hard deadline.
 - **Tell Claude:** "Start Phase 9"

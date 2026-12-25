@@ -35,7 +35,7 @@ Rules: only fix spelling and script; never add an ingredient they did not write;
 skip words that are not medicine names (goli, wali, tablet, dawa); never say whether it is safe, banned or what dose to take.
 Text: `;
 
-const CLAIM_PROMPT = `This is a message forwarded on WhatsApp in India (text and/or a screenshot), in Marathi, Hindi, English or a mix.
+const CLAIM_PROMPT = `This is a forwarded message from India (text and/or a screenshot), in Marathi, Hindi, English or a mix.
 Reply with JSON only: {"names": [string], "claim": "banned"|"fake"|"recalled"|"safe"|"other", "summary": string}.
 "names": the English generic names of the medicines the message talks about (e.g. "पॅरासिटामॉल" -> "Paracetamol"); a brand only if no generic is named.
 "claim": what the message says happened to them; "safe" when it says a medicine is safe, approved, or that its ban was lifted. "summary": the claim in one short English sentence, as the message states it.

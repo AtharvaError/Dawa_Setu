@@ -44,17 +44,6 @@ export async function smsReply(text) {
   return smsVerdict(m, lang, { names: route.parts || [text] }); // unknown words: "not sure", with how to send the composition
 }
 
-// A pack photo, already read by the AI label reader: the AI only reads the words, the verdict still comes from the lists.
-export async function photoReply(label, caption = '') {
-  const m = await getMatcher(), lang = smsLang(caption);
-  const names = (label?.legible === false ? [] : label?.ingredients || []).map(i => i.name);
-  const out = [];
-  if (names.length) out.push(smsVerdict(m, lang, { names, form: label.form || '' }));
-  if (label?.batch) out.push(smsVerdict(m, lang, { batch: label.batch, maker: label.manufacturer || '' }));
-  if (!out.length) return `Dawa Setu\n${T[lang].unsure}\n${T[lang].smsUnsure}`; // unreadable photo: "not sure", type the composition
-  return out.join('\n').replace(/\nDawa Setu\n/g, '\n\n'); // one header for both answers
-}
-
 export function validSmsSignature(raw, timestamp, signature, key, now = Date.now()) {
   if (!/^\d{9,11}$/.test(timestamp || '') || Math.abs(now / 1000 - Number(timestamp)) > 300) return false; // 5-minute replay window
   const want = createHmac('sha256', key).update(raw + timestamp).digest();
