@@ -353,4 +353,4 @@ All official, all Indian. Each file is an unchanged copy, with its source URL an
 
 ## Disclosure
 
-Before 10:00 AM IST on 24 Dec 2026, we downloaded the official public datasets into `data/raw/` (times in [`data/SOURCES.md`](data/SOURCES.md)) and wrote the plan in [`docs/build-plan.md`](docs/build-plan.md). No application code was written before the build window. All code, including the PDF-to-JSON conversion, was written during it, as the commit history shows.
+We downloaded the official public datasets into `data/raw/` (times in [`data/SOURCES.md`](data/SOURCES.md)) and wrote the plan in [`docs/build-plan.md`](docs/build-plan.md). No application code was written before the build window. All code, including the PDF-to-JSON conversion, was written during it, as the commit history shows.
