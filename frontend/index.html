@@ -52,7 +52,10 @@
     .top { position: sticky; top: 0; z-index: 5; background: rgba(12,21,48,.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.08); }
     .top .wrap { display: flex; align-items: center; gap: 14px; min-height: 62px; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 20px; line-height: 1.1; }
-    .brand small { display: block; font-weight: 500; font-size: 13px; color: #b9c4e4; }
+    .brand .wordmark { font-size: 25px; letter-spacing: .01em; }
+    .brand .wordmark b { color: var(--mint); font-weight: 800; }
+    .brand small { display: block; margin-top: 2px; font-family: var(--font); font-weight: 600; font-size: 12px; letter-spacing: .14em; color: var(--peri); }
+    .brand .logo { flex: none; }
     .nav { display: none; gap: 22px; margin-left: auto; }
     .nav a { color: #c9d2ee; text-decoration: none; font-size: 15px; } .nav a:hover { color: #fff; }
     .langs { margin-left: auto; display: flex; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 3px; }
@@ -341,8 +344,8 @@
   <header class="top">
     <div class="wrap">
       <a class="brand" href="#">
-        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="9" width="30" height="16" rx="8" fill="#4fd1b5"/><path d="M17 9h7a8 8 0 0 1 0 16h-7z" fill="#e7ebf6"/><path d="M4 30c5-6 21-6 26 0" stroke="#9db0ff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-        <span>दवा सेतू<small>Dawa Setu</small></span>
+        <svg class="logo" width="50" height="34" viewBox="0 11 56 37" aria-hidden="true"><path d="M5 46Q28 22 51 46" fill="none" stroke="#9db0ff" stroke-width="3.2" stroke-linecap="round"/><path d="M16 30v7.5M28 30v4M40 30v7.5" stroke="#9db0ff" stroke-width="2.4"/><rect x="4" y="14" width="48" height="16" rx="8" fill="#4fd1b5"/><path d="M28 14h16a8 8 0 0 1 0 16H28z" fill="#f2f5f3"/></svg>
+        <span class="wordmark"><b>दवा</b> सेतू<small>Dawa Setu</small></span>
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="#check" data-t="navCheck"></a><a href="#how" data-t="navHow"></a><a href="#sources" data-t="navSources"></a><a href="#help" data-t="navHelp"></a>
