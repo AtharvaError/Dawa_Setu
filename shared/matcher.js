@@ -157,7 +157,7 @@ export function makeMatcher({ banned, alerts, h2, nlem, janAushadhi, synonyms, b
     }
     const batch = String(text).match(/\b(?:B\.?\s*No|Batch(?:\s*No)?|Lot(?:\s*No)?)\.?\s*[:.]?\s*([A-Z0-9][A-Z0-9\-\/]{2,15})/i)?.[1] ?? null;
     const manufacturer = String(text).match(/(?:Mfd|Mfg|Manufactured)\.?\s*by\s*[:.]?\s*([^\n]{3,80})/i)?.[1].trim() ?? null;
-    const form = String(text).match(/\b(dispersible tablets?|tablets?|capsules?|syrup|suspension|injection|drops|cream|ointment|gel|lotion|oral liquid)\b/i)?.[1] ?? null;
+    const form = String(text).match(/\b(dispersible(?: tablets?)?|tablets?|capsules?|syrup|suspension|injection|drops|cream|ointment|gel|lotion|oral liquid)\b/i)?.[1] ?? null;
     return { ingredients: [...new Set(found)], batch, manufacturer, form, rest: hay.split(/[\s|]+/).filter(Boolean) };
   }
 

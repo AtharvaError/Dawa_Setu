@@ -27,7 +27,10 @@ const getMatcher = async () => matcher ??= makeMatcher({
 // can confirm (a brand like Crocin) ends at "not sure", never at "safe".
 const GREETING = /^\s*(hi|hii|hello|help|start|namaste|marathi|hindi|english|नमस्कार|नमस्ते|मराठी|हिंदी|हिन्दी|\?)\s*$/i;
 export async function smsReply(text) {
-  const m = await getMatcher(), lang = smsLang(text), found = m.readLabelText(text);
+  const m = await getMatcher(), lang = smsLang(text);
+  // "... english": the language word picks the reply language and is not part of a medicine name
+  text = text.replace(/\b(english|marathi|hindi)\b|इंग्रजी|अंग्रेज़ी|अंग्रेजी|मराठी|हिंदी|हिन्दी/gi, ' ').replace(/\s+/g, ' ').trim() || text;
+  const found = m.readLabelText(text);
   if (found.batch) return smsVerdict(m, lang, { batch: found.batch, maker: found.manufacturer || '' });
   if (GREETING.test(text) || !/\p{L}/u.test(text)) return smsVerdict(m, lang);
   const route = routeCheck(m, text, true);

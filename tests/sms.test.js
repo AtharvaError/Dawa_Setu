@@ -67,3 +67,9 @@ test('a signed webhook sends one reply to the sender and none to a short code', 
     assert.equal(sent[0].auth, 'Basic ' + Buffer.from('u:p').toString('base64'));
   } finally { globalThis.fetch = realFetch; }
 });
+
+test('the language word picks the reply language and never sticks to a medicine name', async () => {
+  const { smsReply } = await import('../api/sms.js');
+  assert.match(await smsReply('Nimesulide + Paracetamol dispersible english'), /Banned medicine: nimesulide \+ paracetamol/);
+  assert.match(await smsReply('Dolo 650 hindi'), /Dolo 650 = paracetamol \(NPPA\)/);
+});

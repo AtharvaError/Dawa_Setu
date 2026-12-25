@@ -227,7 +227,7 @@ export function mountBhai({ matcher, loadAlerts, say, raw, translate, formatDate
     }
     evidence = r.hits.map(h => h.row);
     count('chat', r.level, r.input);
-    const details = evidence.slice(0, 3).map(row => [row.text, row.form, row.condition, row.notice, formatDate(row.date)].filter(Boolean).join(' · '));
+    const details = evidence.slice(0, 3).map(row => [row.text, ...[row.form, row.condition].filter(x => x && !row.text.toLowerCase().includes(x.toLowerCase())), row.notice, formatDate(row.date)].filter(Boolean).join(' · ')); // the form is often already in the text
     answer([names.join(' + '), translate(r.level), translate('say_' + r.level), ...details].join('\n'));
   }
   function confirm(names, type, brands = [], actions = []) {

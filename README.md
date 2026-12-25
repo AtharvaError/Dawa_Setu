@@ -165,7 +165,7 @@ dawa-setu/
 │   ├── build/seo.mjs          Build step: Marathi text, FAQ and schema.org data written into the HTML
 │   └── eval/                  Live evaluations: mixed-language inputs, messy photos
 │
-├── tests/                     node:test suites (61 tests) + fixtures/
+├── tests/                     node:test suites (62 tests) + fixtures/
 ├── docs/
 │   ├── evaluation/            Results of the live evaluations
 │   ├── testing/               Manual QA checklist
@@ -198,7 +198,7 @@ dawa-setu/
 git clone https://github.com/AtharvaError/Dawa_Setu.git
 cd Dawa_Setu
 npm install
-npm test             # 61 tests, offline
+npm test             # 62 tests, offline
 npm run dev          # http://localhost:5173, with /api served by the dev server
 ```
 
